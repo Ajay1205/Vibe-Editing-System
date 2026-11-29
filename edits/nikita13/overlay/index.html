@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+:root { --acc: #8FD3FF; --sh: 0 2px 3px rgba(0,0,0,.55), 0 6px 22px rgba(0,0,0,.55); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 2160px; height: 3840px; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
+.clip { position: absolute; inset: 0; } .layer { position: absolute; inset: 0; }
+.layer > div { position: absolute; }
+.ttl { left: 0; top: 300px; width: 1080px; text-align: center; font: 800 76px/1.1 J; text-shadow: var(--sh); }
+.ttl.small { font-size: 60px; }
+.ttl s { text-decoration-thickness: 7px; opacity: .85; }
+.acc { color: var(--acc); display: inline-block; }
+.sec { left: 0; top: 290px; width: 1080px; text-align: center; font: 800 52px/1 J; letter-spacing: 4px; text-shadow: var(--sh); }
+.sec small { display: block; margin-top: 16px; font: 600 38px/1 J; letter-spacing: 0; opacity: .92; }
+.list { left: 80px; top: 1060px; width: 920px; box-sizing: border-box; padding: 26px 34px 6px; border-radius: 28px; background: #fff;
+  box-shadow: 0 18px 44px rgba(0,0,0,.3); color: #16181D; }
+.it { margin-bottom: 22px; padding-left: 70px; position: relative; }
+.it .en { font: 800 48px/1.15 J; } .it .en b { font-weight: 800; }
+.it .hi { margin-top: 4px; font: 600 32px/1.2 J; color: #6B7280; }
+.it .n { position: absolute; left: 0; top: 2px; width: 50px; height: 50px; border-radius: 50%; background: #EEF2FF; color: #1F5BD8; font: 800 28px/50px J; text-align: center; }
+.it + .it { border-top: 2px solid #EEF0F4; padding-top: 18px; }
+.it + .it .n { top: 20px; }
+.rec { top: 1000px; padding: 24px 34px 18px; }
+.rec .h { font: 800 26px/1 J; letter-spacing: 3px; color: #1F5BD8; margin: 6px 0 10px; }
+.rec p { margin: 0 0 10px; font: 800 36px/1.2 J; } .rec p b { color: #1F5BD8; }
+.save { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1560px; padding: 14px 30px; border-radius: 40px; background: #1F5BD8; color: #fff;
+  font: 800 40px/1 J; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="43.167" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div id="hk" class="clip" data-start="0.000" data-duration="10.000" data-track-index="1"><div class="layer"><div class="ttl" id="h1">Sirf <s>“Thank you”</s> mat bolo<br><span class="acc">6 better ways</span> 👇</div></div></div>
+<div id="sec2" class="clip" data-start="10.000" data-duration="11.800" data-track-index="2"><div class="layer"><div class="sec" id="sh2">💼 OFFICE<small>Professional setting mein</small></div><div class="list" id="L2"><div class="it" id="i0"><span class="n" id="n0">1</span><div class="en">I am <b>grateful</b> for your help.</div><div class="hi">Aapki help ke liye main shukraguzaar hoon</div></div><div class="it" id="i1"><span class="n" id="n1">2</span><div class="en">I <b>appreciate</b> your support.</div><div class="hi">Aapke support ki main kadar karti hoon</div></div><div class="it" id="i2"><span class="n" id="n2">3</span><div class="en">I am <b>thankful</b> for your assistance.</div><div class="hi">Aapki madad ke liye main aabhaari hoon</div></div></div></div></div>
+<div id="sec3" class="clip" data-start="21.800" data-duration="13.267" data-track-index="2"><div class="layer"><div class="sec" id="sh3">💛 FRIENDS &amp; FAMILY<small>Casual setting mein</small></div><div class="list" id="L3"><div class="it" id="i3"><span class="n" id="n3">4</span><div class="en">You are <b>too kind</b>.</div><div class="hi">Aap bahut ache ho</div></div><div class="it" id="i4"><span class="n" id="n4">5</span><div class="en">That's so <b>thoughtful</b> of you.</div><div class="hi">Aapne kitna dhyaan rakha</div></div><div class="it" id="i5"><span class="n" id="n5">6</span><div class="en">Thanks for <b>always being there</b> for me.</div><div class="hi">Hamesha saath dene ke liye shukriya</div></div></div></div></div>
+<div id="rc" class="clip" data-start="35.067" data-duration="8.200" data-track-index="3"><div class="layer"><div class="ttl small" id="rt">Instead of <s>“Thank you”</s> 🔖</div><div class="list rec" id="rl"><div class="h">💼 OFFICE</div><p>I am <b>grateful</b> for your help.</p><p>I <b>appreciate</b> your support.</p><p>I am <b>thankful</b> for your assistance.</p><div class="h">💛 FRIENDS &amp; FAMILY</div><p>You are <b>too kind</b>.</p><p>That's so <b>thoughtful</b> of you.</p><p>Thanks for <b>always being there</b> for me.</p></div></div></div>
+<div id="sv" class="clip" data-start="40.967" data-duration="2.300" data-track-index="4"><div class="layer"><div class="save" id="sv">Save karo 🔖 &amp; use karo!</div></div></div>
+</div></div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#h1 .acc", {scale: 0.9}, {scale: 1, duration: 0.4, ease: "back.out(2)"}, 0.05);
+tl.to("#h1", {opacity: 0, y: -14, duration: 0.2}, 9.800);
+tl.fromTo("#sh2", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 10.150);
+tl.set("#L2", {opacity: 0}, 10.000);
+tl.fromTo("#L2", {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)"}, 15.350);
+tl.set("#i0", {display: "none"}, 10.000);tl.set("#i0", {display: "block"}, 15.450);
+tl.fromTo("#i0", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 15.450);
+tl.fromTo("#i0 b", {color: "#16181D"}, {color: "#1F5BD8", duration: 0.2}, 15.850);
+tl.fromTo("#n0", {backgroundColor: "#EEF2FF", color: "#1F5BD8"}, {backgroundColor: "#1F5BD8", color: "#FFFFFF", duration: 0.2}, 15.450);
+tl.to("#n0", {backgroundColor: "#EEF2FF", color: "#1F5BD8", duration: 0.2}, 17.380);
+tl.set("#i1", {display: "none"}, 10.000);tl.set("#i1", {display: "block"}, 17.380);
+tl.fromTo("#i1", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 17.380);
+tl.fromTo("#i1 b", {color: "#16181D"}, {color: "#1F5BD8", duration: 0.2}, 17.550);
+tl.fromTo("#n1", {backgroundColor: "#EEF2FF", color: "#1F5BD8"}, {backgroundColor: "#1F5BD8", color: "#FFFFFF", duration: 0.2}, 17.380);
+tl.to("#n1", {backgroundColor: "#EEF2FF", color: "#1F5BD8", duration: 0.2}, 19.530);
+tl.set("#i2", {display: "none"}, 10.000);tl.set("#i2", {display: "block"}, 19.530);
+tl.fromTo("#i2", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 19.530);
+tl.fromTo("#i2 b", {color: "#16181D"}, {color: "#1F5BD8", duration: 0.2}, 20.070);
+tl.fromTo("#n2", {backgroundColor: "#EEF2FF", color: "#1F5BD8"}, {backgroundColor: "#1F5BD8", color: "#FFFFFF", duration: 0.2}, 19.530);
+tl.to("#sec2 .layer > div", {opacity: 0, y: -12, duration: 0.18}, 21.610);
+tl.fromTo("#sh3", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 21.900);
+tl.set("#L3", {opacity: 0}, 21.800);
+tl.fromTo("#L3", {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)"}, 28.630);
+tl.set("#i3", {display: "none"}, 21.800);tl.set("#i3", {display: "block"}, 28.730);
+tl.fromTo("#i3", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 28.730);
+tl.fromTo("#i3 b", {color: "#16181D"}, {color: "#1F5BD8", duration: 0.2}, 29.150);
+tl.fromTo("#n3", {backgroundColor: "#EEF2FF", color: "#1F5BD8"}, {backgroundColor: "#1F5BD8", color: "#FFFFFF", duration: 0.2}, 28.730);
+tl.to("#n3", {backgroundColor: "#EEF2FF", color: "#1F5BD8", duration: 0.2}, 30.120);
+tl.set("#i4", {display: "none"}, 21.800);tl.set("#i4", {display: "block"}, 30.120);
+tl.fromTo("#i4", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 30.120);
+tl.fromTo("#i4 b", {color: "#16181D"}, {color: "#1F5BD8", duration: 0.2}, 30.950);
+tl.fromTo("#n4", {backgroundColor: "#EEF2FF", color: "#1F5BD8"}, {backgroundColor: "#1F5BD8", color: "#FFFFFF", duration: 0.2}, 30.120);
+tl.to("#n4", {backgroundColor: "#EEF2FF", color: "#1F5BD8", duration: 0.2}, 32.750);
+tl.set("#i5", {display: "none"}, 21.800);tl.set("#i5", {display: "block"}, 32.750);
+tl.fromTo("#i5", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 32.750);
+tl.fromTo("#i5 b", {color: "#16181D"}, {color: "#1F5BD8", duration: 0.2}, 33.570);
+tl.fromTo("#n5", {backgroundColor: "#EEF2FF", color: "#1F5BD8"}, {backgroundColor: "#1F5BD8", color: "#FFFFFF", duration: 0.2}, 32.750);
+tl.to("#sec3 .layer > div", {opacity: 0, y: -12, duration: 0.18}, 34.877);
+tl.fromTo("#rt", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 35.117);tl.fromTo("#rl", {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)"}, 35.217);
+tl.fromTo("#rl p", {opacity: 0, x: -20}, {opacity: 1, x: 0, duration: 0.25, stagger: 0.12}, 35.367);
+tl.fromTo("#sv", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 40.967);
+  window.__timelines["main"] = tl;
+</script></body></html>
