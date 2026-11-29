@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Nikita 13 -- three new concepts after "I don't like same same designs, no changes in colour scheme, no innovation".
+   A "LEVEL UP": a video-game HUD. "THANK YOU" is a Lv.1 word; every sentence she teaches is an upgrade with an XP bar,
+     +XP pop and a pixel "LEVEL UP!" -- dark glass HUD, electric violet / cyan / lime, pixel font + Bungee.
+   B "NEON SIGNS": each sentence lights up as a glowing neon sign on the wall above her head (pink script, the key word in
+     electric blue, flicker-on); "Thank you" is a neon sign that buzzes and switches OFF. Night-club colours on her warm wall.
+   C "SCRAPBOOK": each sentence is a taped polaroid note in marker handwriting with stickers (💌 ⭐), washi tape in
+     mint / peach / lilac, the meaning on a torn paper strip -- a personal, crafty diary look. */
+@font-face { font-family: Pixel; src: url(fonts/pixel.woff2); }
+@font-face { font-family: Pacifico; src: url(fonts/pacifico.woff2); }
+@font-face { font-family: Bungee; src: url(fonts/bungee.woff2); }
+@font-face { font-family: Marker; src: url(fonts/marker.woff2); }
+@font-face { font-family: Pop; src: url(fonts/pop800.woff2); font-weight: 800; }
+@font-face { font-family: Cav; src: url(fonts/cav700.woff2); font-weight: 700; }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.abs { position: absolute; } .st { opacity: 0; }
+.lab { left: 0; top: 140px; width: 1080px; text-align: center; font: 800 40px/1 Pop; color: #fff; }
+.lab span { display: inline-block; padding: 12px 26px; border-radius: 30px; background: #111; }
+/* A level up */
+.hud { left: 90px; top: 1060px; width: 900px; padding: 26px 30px; border-radius: 22px; background: rgba(14,10,40,.86); border: 3px solid #7B2FF7;
+  box-shadow: 0 0 30px rgba(123,47,247,.6), 0 20px 44px rgba(0,0,0,.4); box-sizing: border-box; }
+.hud .lv { font: 400 24px/1 Pixel; color: #00E5FF; letter-spacing: 1px; }
+.hud .sen { margin-top: 18px; font: 400 58px/1.15 Bungee; color: #fff; }
+.hud .sen b { font-weight: 400; color: #B6FF3B; }
+.xp { margin-top: 18px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.12); overflow: hidden; }
+.xp i { display: block; height: 100%; width: 72%; background: linear-gradient(90deg, #7B2FF7, #00E5FF); }
+.xpl { margin-top: 10px; display: flex; justify-content: space-between; font: 400 18px/1 Pixel; color: #B9B3E6; }
+.lvup { left: 0; top: 330px; width: 1080px; text-align: center; font: 400 64px/1.3 Pixel; color: #B6FF3B; text-shadow: 0 0 18px rgba(182,255,59,.8), 4px 4px 0 #7B2FF7; }
+.plus { left: 760px; top: 1010px; font: 400 34px/1 Pixel; color: #B6FF3B; text-shadow: 3px 3px 0 #000; }
+.boss { left: 0; top: 300px; width: 1080px; text-align: center; }
+.boss .w { display: inline-block; padding: 18px 30px; border-radius: 16px; background: rgba(14,10,40,.86); border: 3px solid #FF3B6B; font: 400 64px/1 Bungee; color: #fff; }
+.boss .t { margin-top: 18px; font: 400 26px/1.4 Pixel; color: #FF3B6B; text-shadow: 3px 3px 0 #000; }
+.hpb { left: 240px; top: 520px; width: 600px; height: 26px; border-radius: 13px; background: rgba(0,0,0,.5); border: 3px solid #fff; overflow: hidden; }
+.hpb i { display: block; width: 12%; height: 100%; background: #FF3B6B; }
+/* B neon */
+.neon { left: 60px; width: 960px; text-align: center; font: 400 92px/1.25 Pacifico; color: #FFE6FA;
+  text-shadow: 0 0 6px #fff, 0 0 16px #FF4FD8, 0 0 34px #FF4FD8, 0 0 60px #FF4FD8; }
+.neon b { font-weight: 400; color: #E6FDFF; text-shadow: 0 0 6px #fff, 0 0 16px #3DF5FF, 0 0 34px #3DF5FF, 0 0 60px #3DF5FF; }
+.neon.off { color: rgba(255,255,255,.35); text-shadow: none; -webkit-text-stroke: 2px rgba(255,79,216,.45); }
+.nsub { left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 12px 26px; border-radius: 40px; border: 3px solid #3DF5FF; color: #E6FDFF;
+  font: 700 54px/1.1 Cav; background: rgba(10,10,30,.6); box-shadow: 0 0 22px rgba(61,245,255,.6); }
+/* C scrapbook */
+.pol { left: 150px; top: 270px; width: 640px; padding: 26px 26px 40px; background: #fff; transform: rotate(-4deg); box-shadow: 0 20px 40px rgba(0,0,0,.35); box-sizing: border-box; }
+.pol .in { background: #FFF4D6; padding: 30px 24px; font: 400 58px/1.15 Marker; color: #222; text-align: center; }
+.pol .in b { font-weight: 400; color: #E23E57; }
+.tape { width: 190px; height: 50px; opacity: .85; }
+.strip { left: 330px; top: 760px; padding: 12px 26px; background: #CDEFD9; transform: rotate(3deg); font: 700 52px/1 Cav; color: #1E4D3A; box-shadow: 0 8px 16px rgba(0,0,0,.25);
+  clip-path: polygon(0 6%, 4% 0, 96% 4%, 100% 0, 98% 94%, 100% 100%, 3% 96%, 0 100%); }
+.stk { font: 90px/1 sans-serif; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920" data-fps="30">
+ <div class="st" id="a1"><div class="abs lab"><span>A · LEVEL UP</span></div>
+  <div class="abs boss"><div class="w">THANK YOU</div><div class="t">LV.1 BASIC WORD</div></div><div class="abs hpb"><i></i></div>
+  <div class="abs hud" style="top:1120px"><div class="lv">▶ MISSION: UPGRADE YOUR THANK YOU</div><div class="sen">6 POWER <b>SENTENCES</b> 🎮</div></div></div>
+ <div class="st" id="a2"><div class="abs lab"><span>A · LEVEL UP</span></div>
+  <div class="abs lvup">LEVEL UP!<br><span style="font-size:30px;color:#00E5FF">LV.5 · FRIENDS &amp; FAMILY</span></div>
+  <div class="abs plus">+100 XP</div>
+  <div class="abs hud"><div class="lv">💛 CASUAL · 5/6</div><div class="sen">THAT'S SO <b>THOUGHTFUL</b> OF YOU</div>
+   <div class="xp"><i></i></div><div class="xpl"><span>LV.1 THANK YOU</span><span>LV.MAX</span></div></div></div>
+ <div class="st" id="b1"><div class="abs lab"><span>B · NEON SIGNS</span></div>
+  <div class="abs neon off" style="top:300px">Thank you</div><div class="abs nsub" style="top:520px">❌ Sirf ye mat bolo… 6 better ways 👇</div></div>
+ <div class="st" id="b2"><div class="abs lab"><span>B · NEON SIGNS</span></div>
+  <div class="abs neon" style="top:270px">That's so <b>thoughtful</b><br>of you</div><div class="abs nsub" style="top:1180px">= Aapne kitna dhyaan rakha 🥹</div></div>
+ <div class="st" id="c1"><div class="abs lab"><span>C · SCRAPBOOK</span></div>
+  <div class="abs pol"><div class="in">“Thank you” se<br><b>aage badho!</b> ✨</div></div>
+  <div class="abs tape" style="left:390px;top:245px;background:#FFC9B5;transform:rotate(-8deg)"></div>
+  <div class="abs stk" style="left:760px;top:560px;transform:rotate(12deg)">💌</div>
+  <div class="abs strip">6 better ways 👇</div></div>
+ <div class="st" id="c2"><div class="abs lab"><span>C · SCRAPBOOK</span></div>
+  <div class="abs pol"><div class="in">That's so<br><b>thoughtful</b><br>of you</div></div>
+  <div class="abs tape" style="left:200px;top:250px;background:#D8C8FF;transform:rotate(-20deg)"></div>
+  <div class="abs tape" style="left:660px;top:250px;background:#CDEFD9;transform:rotate(18deg)"></div>
+  <div class="abs stk" style="left:780px;top:600px;transform:rotate(-10deg)">⭐</div>
+  <div class="abs strip">= Aapne kitna dhyaan rakha 🥹</div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  ["#a1","#a2","#b1","#b2","#c1","#c2"].forEach((s, i) => { tl.set(s, {opacity: 1}, i); tl.set(s, {opacity: 0}, i + 0.999); });
+  window.__timelines["main"] = tl;
+</script></body></html>
