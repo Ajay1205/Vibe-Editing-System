@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Nikita 13 style board -- "Thank You Upgrade": 3 professional + 3 casual ways to say thank you.
+   Above her head: the section tab (💼 OFFICE / 💛 FRIENDS & FAMILY) and a crossed-out "Thank you" -> the upgrade.
+   At chest level: each sentence on a cream thank-you card with the key word highlighted, Hinglish meaning handwritten
+   under it, and a 1-6 counter of little hearts. Ending: all 6 on one recap card (save-worthy).
+   Palette (warm wall, black cardigan, checked shirt): ink #2B1E1A, cream #FFF7EC, rose #E8657A, gold #F2B544.
+   Playfair Display Black Italic ("Thank you"), Poppins (sentences, labels), Caveat (meanings). Big, simple, readable. */
+@font-face { font-family: PF; src: url(fonts/pf900i.woff2); font-weight: 900; font-style: italic; }
+@font-face { font-family: Pop; src: url(fonts/pop800.woff2); font-weight: 800; }
+@font-face { font-family: Pop; src: url(fonts/pop600.woff2); font-weight: 600; }
+@font-face { font-family: Cav; src: url(fonts/cav700.woff2); font-weight: 700; }
+:root { --ink: #2B1E1A; --cream: #FFF7EC; --rose: #E8657A; --gold: #F2B544; --sh: 0 2px 3px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.4); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.abs { position: absolute; } .st { opacity: 0; }
+.ty { left: 0; top: 300px; width: 1080px; text-align: center; font: italic 900 120px/1 PF; color: #fff; text-shadow: var(--sh); }
+.ty span { position: relative; display: inline-block; }
+.ty span::after { content: ""; position: absolute; left: -16px; right: -16px; top: 52%; height: 14px; border-radius: 7px; background: var(--rose); transform: rotate(-6deg); }
+.hk2 { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 470px; padding: 14px 28px; border-radius: 22px; background: rgba(43,30,26,.88);
+  font: 800 52px/1.1 Pop; color: #fff; }
+.hk2 em { font-style: normal; color: var(--gold); }
+.tab { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 280px; padding: 14px 28px; border-radius: 40px; font: 800 40px/1 Pop; letter-spacing: 2px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.tab.off { background: var(--ink); color: var(--gold); } .tab.cas { background: var(--rose); color: #fff; }
+.small { left: 0; top: 380px; width: 1080px; text-align: center; font: italic 900 64px/1 PF; color: #fff; text-shadow: var(--sh); }
+.small span { position: relative; display: inline-block; opacity: .9; }
+.small span::after { content: ""; position: absolute; left: -10px; right: -10px; top: 52%; height: 9px; border-radius: 5px; background: var(--rose); transform: rotate(-6deg); }
+.hearts { left: 0; top: 470px; width: 1080px; text-align: center; font: 44px/1 sans-serif; letter-spacing: 8px; }
+.card { left: 90px; top: 1120px; width: 900px; padding: 30px 30px 26px; border-radius: 30px; background: var(--cream); text-align: center;
+  box-shadow: 0 22px 50px rgba(0,0,0,.35); border: 4px solid rgba(242,181,68,.6); box-sizing: border-box; }
+.card .en { font: 800 64px/1.15 Pop; color: var(--ink); }
+.card .en b { padding: 0 12px 4px; border-radius: 14px; background: var(--gold); }
+.card .hi { margin-top: 12px; font: 700 50px/1.1 Cav; color: var(--rose); }
+.recap { left: 70px; top: 270px; width: 940px; padding: 28px 30px; border-radius: 30px; background: rgba(255,247,236,.96); box-shadow: 0 22px 50px rgba(0,0,0,.35); box-sizing: border-box; }
+.recap h3 { margin: 0 0 14px; text-align: center; font: italic 900 56px/1 PF; color: var(--ink); }
+.recap h3 em { color: var(--rose); }
+.cols { display: flex; gap: 18px; }
+.col { flex: 1; } .col h4 { margin: 0 0 10px; font: 800 26px/1 Pop; letter-spacing: 2px; }
+.col p { margin: 0 0 10px; font: 600 28px/1.2 Pop; color: var(--ink); }
+.cta { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1330px; padding: 16px 30px; border-radius: 40px; background: var(--rose); color: #fff; font: 800 44px/1 Pop; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920" data-fps="30">
+ <div class="st" id="s1">
+  <div class="abs ty"><span>Thank you</span> ❌</div>
+  <div class="abs hk2">Iski jagah ye <em>6 sentences</em> bolo ✨</div></div>
+ <div class="st" id="s2">
+  <div class="abs tab off">💼 OFFICE</div><div class="abs small"><span>Thank you</span> → ✨</div><div class="abs hearts">❤️❤️🤍🤍🤍🤍</div>
+  <div class="abs card"><div class="en">I <b>appreciate</b> your support.</div><div class="hi">= Aapke support ki main kadar karti hoon</div></div></div>
+ <div class="st" id="s3">
+  <div class="abs tab cas">💛 FRIENDS &amp; FAMILY</div><div class="abs small"><span>Thank you</span> → ✨</div><div class="abs hearts">❤️❤️❤️❤️❤️🤍</div>
+  <div class="abs card"><div class="en">That's so <b>thoughtful</b> of you.</div><div class="hi">= Aapne kitna dhyaan rakha 🥹</div></div></div>
+ <div class="st" id="s4">
+  <div class="abs recap"><h3>Instead of <em>“Thank you”</em> 🔖</h3><div class="cols">
+   <div class="col"><h4 style="color:#2B1E1A">💼 OFFICE</h4><p>I am grateful for your help</p><p>I appreciate your support</p><p>I am thankful for your assistance</p></div>
+   <div class="col"><h4 style="color:#E8657A">💛 FRIENDS</h4><p>You are too kind</p><p>That's so thoughtful of you</p><p>Thanks for always being there for me</p></div></div></div>
+  <div class="abs cta">Save karo 🔖 & use karo!</div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  ["#s1","#s2","#s3","#s4"].forEach((s, i) => { tl.set(s, {opacity: 1}, i); tl.set(s, {opacity: 0}, i + 0.999); });
+  window.__timelines["main"] = tl;
+</script></body></html>
