@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Nikita 13 board v3 -- "Clean List" after "readable, not too many colours, no neon, we are teaching here".
+   One font (Plus Jakarta Sans), white text with a strong soft shadow straight on the wall, ONE accent (sky blue) for
+   the key word. The idea: the sentences STAY and build into a list as she teaches (people can read / write them down),
+   OFFICE list first, then FRIENDS & FAMILY; meaning in small grey-white under each line. Section title above her head. */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+:root { --acc: #8FD3FF; --sh: 0 2px 3px rgba(0,0,0,.55), 0 6px 22px rgba(0,0,0,.55); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: J; color: #fff; }
+.abs { position: absolute; } .st { opacity: 0; }
+.ttl { left: 0; top: 300px; width: 1080px; text-align: center; font: 800 76px/1.1 J; text-shadow: var(--sh); }
+.ttl s { text-decoration-color: #fff; text-decoration-thickness: 7px; opacity: .85; }
+.sec { left: 0; top: 290px; width: 1080px; text-align: center; font: 800 44px/1 J; letter-spacing: 4px; text-shadow: var(--sh); }
+.sec small { display: block; margin-top: 14px; font: 600 34px/1 J; letter-spacing: 0; opacity: .9; }
+.list { left: 80px; top: 1080px; width: 920px; box-sizing: border-box; padding: 26px 34px 6px; border-radius: 28px; background: #fff;
+  box-shadow: 0 18px 44px rgba(0,0,0,.3); color: #16181D; }
+.it { margin-bottom: 22px; padding-left: 70px; position: relative; }
+.it .en { font: 800 48px/1.15 J; } .it .en b { color: #1F5BD8; }
+.it .hi { margin-top: 4px; font: 600 32px/1.2 J; color: #6B7280; }
+.it .n { position: absolute; left: 0; top: 2px; width: 50px; height: 50px; border-radius: 50%; background: #EEF2FF; color: #1F5BD8; font: 800 28px/50px J; text-align: center; }
+.it.cur .n { background: #1F5BD8; color: #fff; }
+.it + .it { border-top: 2px solid #EEF0F4; padding-top: 18px; }
+.it + .it .n { top: 20px; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920" data-fps="30">
+ <div class="st" id="s1">
+  <div class="abs ttl">Sirf <s>“Thank you”</s> mat bolo<br><span style="color:var(--acc)">6 better ways</span> 👇</div></div>
+ <div class="st" id="s2">
+  <div class="abs sec">💼 OFFICE<small>Professional setting mein</small></div>
+  <div class="abs list">
+   <div class="it"><div class="en"><span class="n">1</span>I am <b>grateful</b> for your help.</div><div class="hi">Aapki help ke liye main shukraguzaar hoon</div></div>
+   <div class="it cur"><div class="en"><span class="n">2</span>I <b>appreciate</b> your support.</div><div class="hi">Aapke support ki main kadar karti hoon</div></div></div></div>
+ <div class="st" id="s3">
+  <div class="abs sec">💛 FRIENDS &amp; FAMILY<small>Casual setting mein</small></div>
+  <div class="abs list" style="top:1050px">
+   <div class="it"><div class="en"><span class="n">4</span>You are <b>too kind</b>.</div><div class="hi">Aap bahut ache ho</div></div>
+   <div class="it"><div class="en"><span class="n">5</span>That's so <b>thoughtful</b> of you.</div><div class="hi">Aapne kitna dhyaan rakha</div></div>
+   <div class="it cur"><div class="en"><span class="n">6</span>Thanks for <b>always being there</b> for me.</div><div class="hi">Hamesha saath dene ke liye shukriya</div></div></div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  ["#s1","#s2","#s3"].forEach((s, i) => { tl.set(s, {opacity: 1}, i); tl.set(s, {opacity: 0}, i + 0.999); });
+  window.__timelines["main"] = tl;
+</script></body></html>

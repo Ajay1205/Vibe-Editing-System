@@ -44,3 +44,7 @@ edits/*/board_opts/snaps/
 edits/*/board_opts/vendor/
 edits/*/board_opts/.hyperframes/
 edits/*/board_opts/*.png
+edits/*/board_v3/snaps/
+edits/*/board_v3/vendor/
+edits/*/board_v3/.hyperframes/
+edits/*/board_v3/*.png
