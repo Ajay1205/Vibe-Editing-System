@@ -288,6 +288,19 @@ Nine takes, two alternates (take 2 over 1, takes 5+6 over 4). `cut.py` -> `overl
   hit on each statement, chime at the end. Light lift only (eq gamma 1.10, sat 1.03) after "looking a bit dark".
   69 s HEVC CRF 17: 179 / 182 MiB.
 
+## Nikita 13 "Thank You: 6 better ways" (`edits/nikita13`, Clean List, 29 Nov) -- TEACHING STYLE RULE
+
+Four takes. `cut.py` -> `overlay.py` -> `build.py cues|compose` + `mix.py`. Board history: v1 cream cards (rejected: "same
+same designs, no changes in colour scheme, no innovation"), board_opts game HUD / neon signs / scrapbook (rejected:
+"should be readable, not too many stupid colours or neons, we are teaching here"), board_v3 "Clean List" (approved).
+- RULE for teaching reels: readability first. One font (Plus Jakarta Sans), white text + soft shadow above her head, a
+  plain WHITE card at chest with black text, ONE accent (blue #1F5BD8) on the key word, grey meaning under each line.
+  Innovation comes from the layout/idea, not from colours: here the sentences STAY and build into a numbered list
+  (OFFICE 1-3, FRIENDS & FAMILY 4-6, current number turns blue), recap card with all 6 + "Save karo". Text straight on a
+  busy shirt (checks) is unreadable -- give lists a card.
+- "Make the speaker's face look bright": eq gamma 1.18 + saturation 1.04 (compared with the raw: brighter, not white).
+  43 s H.264 CRF 15 = 208 MiB; -14.0 LUFS.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
