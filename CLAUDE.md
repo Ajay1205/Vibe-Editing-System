@@ -314,6 +314,21 @@ Start take + take 2 0:05-0:20 (user) + end take; wide framing punched in (1.40 /
   in a yellow box: "SIMPLE ENGLISH KO BETTER BANAO ✨") + a white card with the QUESTION she asks + "Comment karo 👇"
   ("'Be careful' ki jagah kya bologe? 🤔"). Keep all text inside the 4:5 grid crop (y 285-1635 of 1920).
 
+## Manisha 12 "Could · Would · Should" (`edits/manisha12`, 3 modals x 2-3 uses, 2 Dec) -- VIRAL + FOLLOW RULES
+
+11 takes (take 1 is 1080p; several are 600/19 fps). `cut.py` (M12_VERSION a = full 2:53 with every example + her
+Hinglish; b = viral cut 1:39, one example per use, English line only) -> `overlay.py` -> `build.py cues|compose` + `mix.py`.
+Order: intro t1, retention t10 ("end tak dekhiye, quiz hai"), COULD t2-4, WOULD t5-7, SHOULD t8-9, quiz t11. User: "I love it".
+- Viral levers: frame-1 open loop = her END QUIZ ("___ YOU HELP ME?" + 3 option pills + "90% log yahan galti karte
+  hain 😬 · Answer end mein 👀"); retention line on t10; colour-coded modals (could blue #2563EB, would violet #7C3AED,
+  should green #059669) with a tab strip, "MODAL · USE n/3" + title + Hinglish above her head, example on a white card;
+  END SCREEN over her blurred last frame = 3x3 cheat sheet + "Screenshot / Save karo" + "Quiz ka answer comment karo".
+- FOLLOW (user, 2 Dec: "add Follow Karo -- remember this, I need followers"): EVERY reel from now gets (1) a small
+  mid-reel nudge "🔔 Follow karo for daily English" (~2.5 s, at a section change past the halfway point) and (2) an
+  end-screen pink #E1306C button "👉 Follow karo · roz ek English trick" that a hand taps -> "Following ✓".
+- Cover: topic in the modal colours + the quiz card (options + "Comment karo"), frame take 2 @ 1.5 s.
+- Sizes (HEVC): b 262 MiB at CRF 17; a was 425 MiB at CRF 17 -> CRF 18 = 365 MiB (one file). Reels > ~2:30 go CRF 18.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
