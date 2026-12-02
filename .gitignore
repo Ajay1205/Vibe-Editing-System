@@ -53,3 +53,7 @@ edits/*/cover/vendor/
 edits/*/cover/.hyperframes/
 edits/*/cover/*.png
 edits/*/cover/*.jpg
+edits/*/board_opts/_*.html
+edits/*/board_opts/bg/
+edits/*/board_opts/board.jpg
+edits/*/board_opts/fonts/
