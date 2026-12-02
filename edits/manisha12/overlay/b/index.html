@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+@font-face { font-family: Anton; src: url(fonts/anton.woff2); }
+:root { --sh: 0 2px 3px rgba(0,0,0,.55), 0 8px 26px rgba(0,0,0,.5); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 2160px; height: 3840px; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
+.clip { position: absolute; inset: 0; } .layer { position: absolute; inset: 0; }
+.layer > div { position: absolute; }
+.hq { left: 0; top: 300px; width: 1080px; text-align: center; font: 400 120px/1 Anton; text-transform: uppercase; text-shadow: var(--sh); }
+.hq .bl { display: inline-block; width: 220px; border-bottom: 12px solid #FFD43B; margin-right: 18px; }
+.opts { left: 0; top: 460px; width: 1080px; display: flex; justify-content: center; gap: 18px; }
+.opts span { display: inline-block; padding: 16px 30px; border-radius: 40px; font: 800 44px/1 J; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.hs { left: 0; top: 580px; width: 1080px; text-align: center; font: 800 46px/1.25 J; text-shadow: var(--sh); }
+.hs em { font-style: normal; color: #FFD43B; }
+.ttl { left: 0; top: 320px; width: 1080px; text-align: center; font: 400 92px/1 Anton; letter-spacing: 1px; text-shadow: var(--sh); }
+.tabs { left: 140px; top: 268px; width: 800px; display: flex; gap: 12px; }
+.tabs span { flex: 1; text-align: center; padding: 12px 0; border-radius: 30px; background: rgba(0,0,0,.4); font: 800 32px/1 J; letter-spacing: 2px; color: rgba(255,255,255,.75); }
+.use { left: 0; top: 355px; width: 1080px; text-align: center; }
+.use .n { display: inline-block; padding: 10px 22px; border-radius: 30px; background: #fff; font: 800 30px/1 J; letter-spacing: 2px; }
+.use .t { margin-top: 16px; font: 800 72px/1.1 J; text-shadow: var(--sh); }
+.use .h { margin-top: 10px; font: 600 42px/1.2 J; text-shadow: var(--sh); }
+.card { left: 70px; top: 1190px; width: 940px; box-sizing: border-box; padding: 26px 30px; border-radius: 28px; background: #fff; color: #16181D; text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.3); }
+.card .en { font: 800 54px/1.18 J; } .card .en b { display: inline-block; font-weight: 800; }
+.card .hi { margin-top: 10px; font: 600 36px/1.25 J; color: #6B7280; }
+.cta { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1440px; padding: 18px 36px; border-radius: 44px; background: #FFD43B; color: #111; font: 800 52px/1 J; box-shadow: 0 12px 28px rgba(0,0,0,.3); }
+.grid { left: 50px; top: 270px; width: 980px; box-sizing: border-box; padding: 24px; border-radius: 28px; background: #fff; color: #16181D; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.grid h3 { margin: 0 0 16px; text-align: center; font: 400 60px/1 Anton; letter-spacing: 1px; }
+.gr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.col h4 { margin: 0 0 12px; padding: 14px 0; border-radius: 14px; text-align: center; color: #fff; font: 800 38px/1 J; letter-spacing: 2px; }
+.col p { margin: 0 0 12px; padding: 16px 10px; border-radius: 14px; background: #F3F4F6; font: 800 32px/1.15 J; text-align: center; }
+.col p small { display: block; margin-top: 8px; font: 700 27px/1.2 J; color: #4B5563; }
+.save { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1100px; padding: 18px 36px; border-radius: 44px; background: #FFD43B; color: #111; font: 800 50px/1 J; }
+.fol { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1330px; padding: 20px 36px; border-radius: 44px; background: #E1306C; color: #fff;
+  font: 800 44px/1 J; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+.hand { left: 700px; top: 1370px; font: 96px/1 sans-serif; }
+.nudge { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1520px; padding: 12px 26px; border-radius: 30px; background: rgba(17,24,39,.85); color: #fff; font: 800 34px/1 J; }
+.cmt { left: 0; top: 1215px; width: 1080px; text-align: center; font: 800 46px/1 J; text-shadow: var(--sh); }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="98.533" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div id="hk" class="clip" data-start="0.000" data-duration="8.100" data-track-index="1"><div class="layer"><div class="hq" id="hq"><span class="bl"></span>you help me?</div><div class="opts" style="top:460px"><span style="background:#2563EB">COULD</span><span style="background:#059669">SHOULD</span><span style="background:#7C3AED">WOULD</span></div><div class="hs" id="hs">90% log yahan <em>galti</em> karte hain 😬<br>Answer end mein 👀</div></div></div>
+<div id="rt" class="clip" data-start="8.100" data-duration="5.467" data-track-index="1"><div class="layer"><div class="ttl" id="r1">COULD · WOULD · SHOULD</div><div class="hs" id="r2" style="top:430px">End mein ek <em>QUIZ</em> hai…<br>last tak dekhna 👀</div></div></div>
+<div id="tabs" class="clip" data-start="13.567" data-duration="72.267" data-track-index="2"><div class="layer"><div class="tabs"><span id="tbCOULD">COULD</span><span id="tbWOULD">WOULD</span><span id="tbSHOULD">SHOULD</span></div></div></div>
+<div id="u0" class="clip" data-start="13.567" data-duration="11.700" data-track-index="3"><div class="layer"><div class="use" id="us0"><span class="n" style="color:#2563EB">COULD · USE 1 / 3</span><div class="t">Past ability 💪</div><div class="h">Jo hum pehle kar sakte the</div></div></div></div>
+<div id="x00" class="clip" data-start="21.207" data-duration="4.060" data-track-index="4"><div class="layer"><div class="card" id="c00"><div class="en">I <b style="color:#2563EB">could</b> ride a bicycle<br>when I was 7.</div><div class="hi">Jab main 7 saal ki thi, tab cycle chala sakti thi</div></div></div></div>
+<div id="u1" class="clip" data-start="25.267" data-duration="9.100" data-track-index="3"><div class="layer"><div class="use" id="us1"><span class="n" style="color:#2563EB">COULD · USE 2 / 3</span><div class="t">Future possibility 🔮</div><div class="h">Future mein kya ho sakta hai</div></div></div></div>
+<div id="x10" class="clip" data-start="31.597" data-duration="2.770" data-track-index="4"><div class="layer"><div class="card" id="c10"><div class="en">We <b style="color:#2563EB">could</b> miss the bus.</div><div class="hi">Hamari bus chhoot sakti hai</div></div></div></div>
+<div id="u2" class="clip" data-start="34.367" data-duration="8.900" data-track-index="3"><div class="layer"><div class="use" id="us2"><span class="n" style="color:#2563EB">COULD · USE 3 / 3</span><div class="t">Polite request 🙏</div><div class="h">Politely help maangna</div></div></div></div>
+<div id="x20" class="clip" data-start="40.777" data-duration="2.490" data-track-index="4"><div class="layer"><div class="card" id="c20"><div class="en"><b style="color:#2563EB">Could</b> you do this for me?</div><div class="hi">Kya ye kaam aap mere liye kar sakte ho?</div></div></div></div>
+<div id="u3" class="clip" data-start="43.267" data-duration="9.667" data-track-index="3"><div class="layer"><div class="use" id="us3"><span class="n" style="color:#7C3AED">WOULD · USE 1 / 3</span><div class="t">Offer 🎁</div><div class="h">Kisi ko kuch offer karna</div></div></div></div>
+<div id="x30" class="clip" data-start="49.827" data-duration="3.106" data-track-index="4"><div class="layer"><div class="card" id="c30"><div class="en"><b style="color:#7C3AED">Would</b> you like to watch<br>a movie with me?</div><div class="hi">Kya mere saath movie dekhna pasand karoge?</div></div></div></div>
+<div id="u4" class="clip" data-start="52.933" data-duration="8.800" data-track-index="3"><div class="layer"><div class="use" id="us4"><span class="n" style="color:#7C3AED">WOULD · USE 2 / 3</span><div class="t">Past habit 🔁</div><div class="h">Pehle ki aadat batana</div></div></div></div>
+<div id="x40" class="clip" data-start="56.793" data-duration="4.940" data-track-index="4"><div class="layer"><div class="card" id="c40"><div class="en">I <b style="color:#7C3AED">would</b> visit my grandparents<br>every summer.</div><div class="hi">Har summer vacation mein grandparents ke ghar jaati thi</div></div></div></div>
+<div id="u5" class="clip" data-start="61.733" data-duration="6.100" data-track-index="3"><div class="layer"><div class="use" id="us5"><span class="n" style="color:#7C3AED">WOULD · USE 3 / 3</span><div class="t">Choice 💭</div><div class="h">Apni choice batana</div></div></div></div>
+<div id="x50" class="clip" data-start="64.933" data-duration="2.900" data-track-index="4"><div class="layer"><div class="card" id="c50"><div class="en">I <b style="color:#7C3AED">would</b> like to learn French.</div><div class="hi">Main French seekhna chahungi</div></div></div></div>
+<div id="u6" class="clip" data-start="67.833" data-duration="10.200" data-track-index="3"><div class="layer"><div class="use" id="us6"><span class="n" style="color:#059669">SHOULD · USE 1 / 2</span><div class="t">Advice 💡</div><div class="h">Advice ya suggestion dena</div></div></div></div>
+<div id="x60" class="clip" data-start="74.353" data-duration="3.680" data-track-index="4"><div class="layer"><div class="card" id="c60"><div class="en">You <b style="color:#059669">should</b> drink more water<br>every day.</div><div class="hi">Aapko roz zyada paani peena chahiye</div></div></div></div>
+<div id="u7" class="clip" data-start="78.033" data-duration="7.800" data-track-index="3"><div class="layer"><div class="use" id="us7"><span class="n" style="color:#059669">SHOULD · USE 2 / 2</span><div class="t">Responsibility ✅</div><div class="h">Zimmedari batana</div></div></div></div>
+<div id="x70" class="clip" data-start="82.223" data-duration="3.610" data-track-index="4"><div class="layer"><div class="card" id="c70"><div class="en">We <b style="color:#059669">should</b> keep our<br>surroundings clean.</div><div class="hi">Hamein aas-paas safai rakhni chahiye</div></div></div></div>
+<div id="qz" class="clip" data-start="85.833" data-duration="8.300" data-track-index="5"><div class="layer"><div class="ttl" id="q0" style="top:270px;font-size:54px">YOUR TURN ✍️</div><div class="hq" id="q1" style="top:350px"><span class="bl"></span>you help me?</div><div class="opts" style="top:500px"><span style="background:#2563EB">COULD</span><span style="background:#059669">SHOULD</span><span style="background:#7C3AED">WOULD</span></div><div class="hs" id="q2" style="top:630px">Kisi se help maang rahe ho 🙋</div><div class="cta" id="q3">Comment karo 👇</div></div></div>
+<div id="cs" class="clip" data-start="94.133" data-duration="4.500" data-track-index="6"><div class="layer"><div class="grid" id="gd"><h3>COULD · WOULD · SHOULD 🔖</h3><div class="gr"><div class="col"><h4 style="background:#2563EB">COULD</h4><p>Past ability<small>could ride at 7</small></p><p>Future possibility<small>could miss the bus</small></p><p>Polite request<small>could you pass…?</small></p></div><div class="col"><h4 style="background:#7C3AED">WOULD</h4><p>Offer<small>would you like…?</small></p><p>Past habit<small>would visit every summer</small></p><p>Choice<small>would like to learn</small></p></div><div class="col"><h4 style="background:#059669">SHOULD</h4><p>Advice<small>should drink water</small></p><p>Responsibility<small>should keep it clean</small></p></div></div></div><div class="save" id="sv">Screenshot / Save karo 🔖</div><div class="cmt" id="cm">Quiz ka answer comment karo 👇</div></div></div>
+<div id="fl" class="clip" data-start="95.933" data-duration="2.700" data-track-index="7"><div class="layer"><div class="fol" id="fb">👉 Follow karo · roz ek English trick</div><div class="hand" id="hd">👆</div></div></div>
+<div id="nd" class="clip" data-start="68.133" data-duration="2.600" data-track-index="7"><div class="layer"><div class="nudge" id="nu">🔔 Follow karo for daily English</div></div></div>
+</div></div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#hk .opts span", {scale: 0.85}, {scale: 1, duration: 0.4, ease: "back.out(2.6)", stagger: 0.06}, 0.05);
+tl.to("#hk .layer > div", {opacity: 0, y: -14, duration: 0.2}, 7.900);
+tl.fromTo("#r1", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 8.150);tl.fromTo("#r2", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 8.600);
+tl.to("#rt .layer > div", {opacity: 0, duration: 0.2}, 13.367);
+tl.fromTo("#tabs .tabs", {opacity: 0, y: -20}, {opacity: 1, y: 0, duration: 0.3}, 13.567);
+tl.to("#tbCOULD", {backgroundColor: "#2563EB", color: "#FFFFFF", scale: 1.06, duration: 0.25}, 13.567);
+tl.to("#tbCOULD", {backgroundColor: "rgba(0,0,0,.4)", color: "rgba(255,255,255,.75)", scale: 1, duration: 0.25}, 43.267);
+tl.to("#tbWOULD", {backgroundColor: "#7C3AED", color: "#FFFFFF", scale: 1.06, duration: 0.25}, 43.267);
+tl.to("#tbWOULD", {backgroundColor: "rgba(0,0,0,.4)", color: "rgba(255,255,255,.75)", scale: 1, duration: 0.25}, 67.833);
+tl.to("#tbSHOULD", {backgroundColor: "#059669", color: "#FFFFFF", scale: 1.06, duration: 0.25}, 67.833);
+tl.fromTo("#us0 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 13.617);tl.fromTo("#us0 .t, #us0 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 13.817);
+tl.to("#us0", {opacity: 0, duration: 0.18}, 25.087);
+tl.fromTo("#c00", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 21.207);
+tl.fromTo("#c00 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 21.607);
+tl.to("#c00", {opacity: 0, y: -10, duration: 0.18}, 25.087);
+tl.fromTo("#us1 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 25.317);tl.fromTo("#us1 .t, #us1 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 25.517);
+tl.to("#us1", {opacity: 0, duration: 0.18}, 34.187);
+tl.fromTo("#c10", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 31.597);
+tl.fromTo("#c10 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 31.997);
+tl.to("#c10", {opacity: 0, y: -10, duration: 0.18}, 34.187);
+tl.fromTo("#us2 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 34.417);tl.fromTo("#us2 .t, #us2 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 34.617);
+tl.to("#us2", {opacity: 0, duration: 0.18}, 43.087);
+tl.fromTo("#c20", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 40.777);
+tl.fromTo("#c20 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 41.177);
+tl.to("#c20", {opacity: 0, y: -10, duration: 0.18}, 43.087);
+tl.fromTo("#us3 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 43.317);tl.fromTo("#us3 .t, #us3 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 43.517);
+tl.to("#us3", {opacity: 0, duration: 0.18}, 52.753);
+tl.fromTo("#c30", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 49.827);
+tl.fromTo("#c30 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 50.227);
+tl.to("#c30", {opacity: 0, y: -10, duration: 0.18}, 52.753);
+tl.fromTo("#us4 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 52.983);tl.fromTo("#us4 .t, #us4 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 53.183);
+tl.to("#us4", {opacity: 0, duration: 0.18}, 61.553);
+tl.fromTo("#c40", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 56.793);
+tl.fromTo("#c40 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 57.193);
+tl.to("#c40", {opacity: 0, y: -10, duration: 0.18}, 61.553);
+tl.fromTo("#us5 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 61.783);tl.fromTo("#us5 .t, #us5 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 61.983);
+tl.to("#us5", {opacity: 0, duration: 0.18}, 67.653);
+tl.fromTo("#c50", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 64.933);
+tl.fromTo("#c50 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 65.333);
+tl.to("#c50", {opacity: 0, y: -10, duration: 0.18}, 67.653);
+tl.fromTo("#us6 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 67.883);tl.fromTo("#us6 .t, #us6 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 68.083);
+tl.to("#us6", {opacity: 0, duration: 0.18}, 77.853);
+tl.fromTo("#c60", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 74.353);
+tl.fromTo("#c60 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 74.753);
+tl.to("#c60", {opacity: 0, y: -10, duration: 0.18}, 77.853);
+tl.fromTo("#us7 .n", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 78.083);tl.fromTo("#us7 .t, #us7 .h", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 78.283);
+tl.to("#us7", {opacity: 0, duration: 0.18}, 85.653);
+tl.fromTo("#c70", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)"}, 82.223);
+tl.fromTo("#c70 b", {scale: 1}, {scale: 1.15, duration: 0.18, yoyo: true, repeat: 1}, 82.623);
+tl.to("#c70", {opacity: 0, y: -10, duration: 0.18}, 85.653);
+tl.fromTo("#q0", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 85.883);tl.fromTo("#q1", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 86.423);
+tl.fromTo("#q2", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 87.863);
+tl.fromTo("#qz .opts span", {opacity: 0, y: 30, scale: 0.6}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.6)", stagger: 0.25}, 92.213);
+tl.fromTo("#q3", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 90.383);
+tl.to("#q3", {scale: 1.07, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut"}, 90.983);
+tl.fromTo("#gd", {opacity: 0, y: 40, scale: 0.94}, {opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)"}, 94.133);
+tl.fromTo("#gd p", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.2, stagger: 0.07}, 94.433);
+tl.fromTo("#sv", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 95.133);tl.fromTo("#cm", {opacity: 0, y: 24, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 95.533);
+tl.fromTo("#fb", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 95.933);
+tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}, 96.533);
+tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 97.083);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow 💛", backgroundColor: "#111827", color: "#FFFFFF"}, 97.183);
+tl.to("#hd", {opacity: 0, duration: 0.3}, 97.533);
+tl.fromTo("#nu", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 68.133);
+tl.to("#nu", {opacity: 0, y: 20, duration: 0.25}, 70.433);
+  window.__timelines["main"] = tl;
+</script></body></html>

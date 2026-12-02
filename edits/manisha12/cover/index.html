@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Manisha 12 reel cover: her frame take 2 @ 1.5 s (punched in), topic as the big title (Anton, each modal in its colour)
+   + a white card with her quiz question, the 3 options and "Comment karo". Text inside the 4:5 grid (y 285-1635). */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+@font-face { font-family: Anton; src: url(fonts/anton.woff2); }
+html, body { margin: 0; }
+#root { position: relative; width: 2160px; height: 3840px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
+.bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.top { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+.pill { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 295px; padding: 12px 28px; border-radius: 40px; background: #fff; color: #111; font: 800 38px/1 J; }
+.big { position: absolute; left: 0; top: 365px; width: 1080px; text-align: center; font: 400 136px/0.98 Anton; text-shadow: 0 3px 4px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.5); }
+.big .c { color: #6EA8FF; } .big .w { color: #B794FF; } .big .s { color: #4ADE9B; }
+.big small { display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 24px; background: rgba(0,0,0,.55); font: 800 44px/1 J; color: #fff; }
+.card { position: absolute; left: 120px; top: 1250px; width: 840px; box-sizing: border-box; padding: 24px 30px 26px; border-radius: 30px; background: #fff; color: #111; text-align: center;
+  box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.card .q { font: 400 76px/1 Anton; letter-spacing: 1px; } .card .q .bl { display: inline-block; width: 150px; border-bottom: 9px solid #FFD43B; margin-right: 12px; }
+.card .o { margin-top: 18px; display: flex; justify-content: center; gap: 12px; }
+.card .o span { padding: 12px 22px; border-radius: 30px; color: #fff; font: 800 34px/1 J; }
+.card .c2 { display: inline-block; margin-top: 18px; padding: 12px 28px; border-radius: 30px; background: #FFD43B; font: 800 40px/1 J; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+ <img class="bg" src="bg.png"><div class="top"></div>
+ <div class="pill">90% log yahan galti karte hain 😬</div>
+ <div class="big"><span class="c">COULD</span> · <span class="w">WOULD</span><br><span class="s">SHOULD</span><br><small>Asli difference samjho 💡</small></div>
+ <div class="card"><div class="q"><span class="bl"></span>YOU HELP ME? 🤔</div>
+  <div class="o"><span style="background:#2563EB">COULD</span><span style="background:#059669">SHOULD</span><span style="background:#7C3AED">WOULD</span></div>
+  <div class="c2">Comment karo 👇</div></div>
+</div></div>
+<script>const tl = gsap.timeline({ paused: true }); tl.set("#stage", {opacity: 1}, 0); window.__timelines["main"] = tl;</script></body></html>
