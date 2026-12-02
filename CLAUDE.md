@@ -338,6 +338,22 @@ Order: intro t1, retention t10 ("end tak dekhiye, quiz hai"), COULD t2-4, WOULD 
   wall/top when she is far or out of frame, LOW (on her skirt, y ~1175-1450) when she is close to camera (`LOW` set).
 - Cover: title + question card placed low (her face clear), frame take 1 @ 2.2 s.
 
+## Nikita 16 "LEVEL: 1 word, 3 meanings" (`edits/nikita16`, word series part 1, 2 Dec)
+
+Takes 2-7 (take 1 dropped; take 7 = her FIRST meaning "stress level", sent later). Order: take 2 line 2 ("One word but
+three different meanings") -> take 2 line 1 ("...one such word, Level") -> 7 -> 3 -> 4 -> recap 5 -> series line 6;
+"First,/Second,/Third," cut. `build.py all|compose` + `mix.py`, punch-in 1.30/1.36 alternating, light lift gamma 1.14
+sat 1.03 on her picture only (user: "looking dark").
+- Design history: v1 (title + white card, yellow) "I HATE THE DESIGN"; boards A dictionary / B meaning map rejected;
+  user liked only bold C (board_opts/make_c.py) -> C2 in SKY BLUE #5BC0FF (compared 6 accents on her warm wall).
+- C2: Anton title with "LEVEL" in a tilted blue box, dark meaning pill, LEVEL 1/3 progress bar, one small graphic per
+  meaning (stress meter / steps / ME badge), and HER EXAMPLE SENTENCE BIG + BOLD with the phrase on a blue highlight box
+  (user: "the usage in sentence should also be bold and highlighted"). Hook on frame 1: "1 WORD / 3 MEANINGS 🤯 /
+  Teesra wala 90% log nahi jaante". End: 3 phrases + "Apna sentence comment karo" + follow tap.
+- RULE (user, 2 Dec): after a design is disliked, never build 4K without approval -- send boards first.
+- Cover: LEVEL in the blue box + "1 WORD = 3 MEANINGS" + white question card with STRESS / NEXT / ??? chips + pink
+  "Comment karo", frame take 3 @ 3.9 s. 53.6 s H.264 CRF 15 = 260 MiB, -14.0 LUFS.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
