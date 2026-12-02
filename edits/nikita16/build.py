@@ -22,6 +22,7 @@ ACC = "#5BC0FF"
 SEGS = [(2, 2.94, 5.30, 1.30), (2, 0.15, 2.58, 1.36), (7, 0.55, 12.30, 1.30), (3, 0.80, 10.65, 1.36),
         (4, 0.65, 9.75, 1.30), (5, 0.00, 8.10, 1.36), (6, 0.05, 5.40, 1.30)]
 FACE_Y = 0.47
+GRADE = "eq=gamma=1.14:saturation=1.03"  # user, 2 Dec: "nikita is looking dark" -- gentle lift on HER picture only (compared with the raw)
 
 
 def edl():
@@ -210,7 +211,7 @@ def compose():
     for i, e in enumerate(edl()):
         z = e["z"]
         ins += ["-ss", f"{e['a']}", "-t", f"{e['n'] / FPS + 0.3:.3f}", "-i", str(RAW / f"take_{e['take']}.mov")]
-        parts.append(f"[{i}:v]fps={FPS},crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:ih*{FACE_Y}-ih/{z}*{FACE_Y},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,"
+        parts.append(f"[{i}:v]fps={FPS},crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:ih*{FACE_Y}-ih/{z}*{FACE_Y},scale={W}:{H}:flags=lanczos,setsar=1,{GRADE},format=yuv420p,"
                      f"trim=end_frame={e['n']},setpts=PTS-STARTPTS[v{i}]")
     k = len(SEGS)
     fc = (";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,tpad=stop_mode=clone:stop_duration={TAIL},"
