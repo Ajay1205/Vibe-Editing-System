@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: Anton; src: url(fonts/anton.woff2); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 2160px; height: 3840px; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #111; }
+#stage > div { position: absolute; }
+.chip { left: 120px; top: 1040px; padding: 12px 22px; border-radius: 30px; background: #FFD43B; font: 800 32px/1 J; letter-spacing: 2px; }
+.card { left: 90px; top: 1110px; width: 900px; box-sizing: border-box; padding: 30px 30px; border-radius: 30px; background: #fff; text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.35);
+  font: 800 60px/1.25 J; }
+.w { display: inline-block; }
+.bl { display: inline-block; width: 150px; height: 58px; vertical-align: -10px; border-radius: 14px; border: 5px dashed #E1306C; background: rgba(225,48,108,.1); }
+.op { left: 0; top: 1385px; width: 1080px; display: flex; justify-content: center; gap: 24px; }
+.op span { display: inline-block; padding: 16px 40px; border-radius: 40px; background: #111827; color: #fff; font: 800 52px/1 J; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.op span em { font-style: normal; color: #FFD43B; margin-right: 12px; font-size: 36px; }
+.ct { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1500px; padding: 14px 30px; border-radius: 40px; background: #FFD43B; font: 800 44px/1 J; }
+.fb { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1500px; padding: 16px 32px; border-radius: 44px; background: #E1306C; color: #fff; font: 800 42px/1 J; opacity: 0; }
+.hand { left: 700px; top: 1520px; font: 96px/1 sans-serif; opacity: 0; }
+</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="10.267" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div class="chip" id="chip">QUIZ 🧠 · A ya THE?</div>
+<div class="card" id="cd"><span class="w" id="w0">I</span> <span class="w" id="w1">saw</span> <span class="bl" id="bl"></span> <span class="w" id="w3">sun</span> <span class="w" id="w4">shining</span> <span class="w" id="w5">brightly</span> <span class="w" id="w6">in</span> <span class="w" id="w7">the</span> <span class="w" id="w8">sky.</span></div>
+<div class="op" id="op"><span id="oA"><em>A</em>a</span><span id="oTHE"><em>B</em>the</span></div>
+<div class="ct" id="ct">Sahi answer comment karo 👇</div>
+<div class="fb" id="fb">👉 Follow karo · roz ek English trick</div><div class="hand" id="hd">👆</div>
+</div></div><script>const tl = gsap.timeline({ paused: true });
+tl.fromTo("#chip", {scale: 0.8}, {scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 0);
+tl.fromTo("#cd", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.2}, 0.020);
+tl.fromTo("#w0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.090);
+tl.fromTo("#w1", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.270);
+tl.fromTo("#bl", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.570);
+tl.fromTo("#w3", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 1.110);
+tl.fromTo("#w4", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 1.570);
+tl.fromTo("#w5", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.210);
+tl.fromTo("#w6", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.670);
+tl.fromTo("#w7", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.950);
+tl.fromTo("#w8", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 3.110);
+tl.to("#bl", {scale: 1.08, duration: 0.4, yoyo: true, repeat: 15, ease: "sine.inOut"}, 1.200);
+tl.fromTo("#op", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.25}, 3.480);
+tl.fromTo("#oA", {opacity: 0.35, scale: 0.85}, {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 3.850);
+tl.to("#oA", {scale: 1, duration: 0.2}, 4.100);
+tl.fromTo("#oTHE", {opacity: 0.35, scale: 0.85}, {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 5.490);
+tl.to("#oTHE", {scale: 1, duration: 0.2}, 5.740);
+tl.fromTo("#ct", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 6.200);
+tl.fromTo("#fb", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 7.367);
+tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}, 8.167);
+tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 8.667);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow 💛", backgroundColor: "#111827"}, 8.767);
+tl.to("#hd", {opacity: 0, duration: 0.3}, 9.167);
+tl.to("#ct", {opacity: 0, duration: 0.2}, 7.317);
+window.__timelines["main"] = tl;</script></body></html>
