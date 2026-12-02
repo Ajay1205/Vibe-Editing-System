@@ -184,11 +184,11 @@ def overlay():
     # end screen over her blurred last frame
     s = CLIP
     stack = "".join(f'<div class="big c sh" style="top:{262 + i * 118}px;font-size:90px">{i + 1}. {m["w"]} <b>LEVEL</b></div>' for i, m in enumerate(M))
-    clip("end", s, DUR + 0.1, 3, f'<div id="es">{stack}</div>'
+    clip("end", s, DUR + 0.1, 3, f'{stack}'
          f'<div class="cta c" id="c1" style="top:1080px;background:{ACC};color:#0B1220">Apna sentence comment karo 👇</div>'
          '<div class="cta c" id="fb" style="top:1200px;background:#E1306C">👉 Follow karo · roz ek naya word</div>'
          '<div id="hd" style="left:720px;top:1250px;font:96px/1 sans-serif">👆</div>')
-    js.extend([f'tl.fromTo("#es .big", {{opacity: 0, x: -30}}, {{opacity: 1, x: 0, duration: 0.25, stagger: 0.15}}, {s:.3f});',
+    js.extend([f'tl.fromTo("#end .big", {{opacity: 0, x: -30}}, {{opacity: 1, x: 0, duration: 0.25, stagger: 0.15}}, {s:.3f});',
                f'tl.fromTo("#c1", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {s + 0.9:.3f});',
                f'tl.fromTo("#fb", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {s + 1.7:.3f});',
                f'tl.fromTo("#hd", {{opacity: 0, x: 140, y: 140}}, {{opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}}, {s + 2.4:.3f});',
