@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Manisha 11 -- new directions after "not liking the edit style or the cover; cover should have the question and the
+   topic name". Readable (teaching rule), one accent each.
+   A "AUTOCORRECT": a phone message box; her basic phrase is typed, then an iOS-style suggestion "After you ✨" pops above
+     the keyboard and replaces it (tap). Relatable: everyone texts.
+   B "BASIC vs BETTER": one pair at a time, BIG, above her head: small grey "😐 BASIC  You first" then huge "😎 BETTER
+     After you". No table, no clutter.
+   C covers: topic + her question, two layouts. */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+@font-face { font-family: Anton; src: url(fonts/anton.woff2); }
+:root { --sh: 0 2px 3px rgba(0,0,0,.55), 0 8px 26px rgba(0,0,0,.5); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: J; color: #fff; }
+.abs { position: absolute; } .st { opacity: 0; }
+.lab { left: 0; top: 140px; width: 1080px; text-align: center; font: 800 38px/1 J; }
+.lab span { display: inline-block; padding: 12px 26px; border-radius: 30px; background: #111; }
+/* A */
+.phone { left: 140px; top: 1080px; width: 800px; border-radius: 34px; background: #F2F2F7; box-shadow: 0 20px 50px rgba(0,0,0,.35); overflow: hidden; color: #111; }
+.inp { margin: 22px; padding: 20px 26px; border-radius: 30px; background: #fff; font: 600 46px/1 J; display: flex; align-items: center; gap: 14px; }
+.inp .old { color: #9CA3AF; text-decoration: line-through; }
+.sugg { display: flex; border-top: 1px solid #D1D5DB; background: #E5E7EB; }
+.sugg div { flex: 1; padding: 22px 0; text-align: center; font: 600 34px/1 J; color: #6B7280; border-right: 1px solid #D1D5DB; }
+.sugg div.on { background: #fff; color: #0A7AFF; font-weight: 800; font-size: 40px; }
+.tip { left: 0; top: 300px; width: 1080px; text-align: center; font: 800 62px/1.15 J; text-shadow: var(--sh); }
+.tip em { font-style: normal; color: #7CC4FF; }
+/* B */
+.bas { left: 0; top: 300px; width: 1080px; text-align: center; }
+.pill { display: inline-block; padding: 10px 22px; border-radius: 30px; font: 800 30px/1 J; letter-spacing: 3px; }
+.pill.g { background: rgba(0,0,0,.45); color: #E5E7EB; } .pill.y { background: #FFD43B; color: #111; }
+.bas .t1 { margin-top: 14px; font: 600 64px/1 J; color: #E5E7EB; text-decoration: line-through; text-decoration-thickness: 5px; text-shadow: var(--sh); }
+.bas .t2 { margin-top: 34px; font: 800 120px/1 J; color: #fff; text-shadow: var(--sh); }
+.cnt { left: 0; top: 1500px; width: 1080px; text-align: center; font: 800 34px/1 J; letter-spacing: 4px; text-shadow: var(--sh); }
+/* covers */
+.cv1 { left: 0; top: 300px; width: 1080px; text-align: center; }
+.cv1 .topic { display: inline-block; padding: 12px 28px; border-radius: 40px; background: #fff; color: #111; font: 800 40px/1 J; letter-spacing: 1px; }
+.cv1 .big { margin-top: 26px; font: 400 128px/0.98 Anton; text-transform: uppercase; text-shadow: var(--sh); }
+.cv1 .big em { font-style: normal; color: #FFD43B; }
+.qc { left: 110px; top: 1300px; width: 860px; box-sizing: border-box; padding: 26px 30px; border-radius: 28px; background: #fff; color: #111; text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.qc .q { font: 800 50px/1.15 J; } .qc .q em { font-style: normal; color: #0A7AFF; }
+.qc .c { margin-top: 12px; font: 800 32px/1 J; color: #6B7280; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920" data-fps="30">
+ <div class="st" id="a"><div class="abs lab"><span>A · AUTOCORRECT</span></div>
+  <div class="abs tip">Ye bolo… <em>better</em> lagega ✨</div>
+  <div class="abs phone"><div class="inp"><span class="old">You first</span></div>
+   <div class="sugg"><div>You</div><div class="on">After you ✨</div><div>First</div></div></div></div>
+ <div class="st" id="b"><div class="abs lab"><span>B · BASIC vs BETTER</span></div>
+  <div class="abs bas"><span class="pill g">😐 BASIC</span><div class="t1">I am busy</div>
+   <div style="margin-top:40px"><span class="pill y">😎 BETTER</span></div><div class="t2">I'm tied up</div></div>
+  <div class="abs cnt">4 / 6</div></div>
+ <div class="st" id="c1"><div class="abs lab"><span>COVER 1</span></div>
+  <div class="abs cv1"><span class="topic">Basic ❌ vs Better ✅ English</span><div class="big">Stop saying<br><em>“Be careful”</em></div></div>
+  <div class="abs qc"><div class="q">Iski jagah <em>kya bologe?</em> 🤔</div><div class="c">Comment karo 👇 + 6 better phrases</div></div></div>
+ <div class="st" id="c2"><div class="abs lab"><span>COVER 2</span></div>
+  <div class="abs cv1"><span class="topic">🗣️ Sound More Fluent</span><div class="big"><em>“Be careful”</em><br>ki jagah<br>kya bologe? 🤔</div></div>
+  <div class="abs qc"><div class="q">You first → <em>After you</em></div><div class="c">+ 5 more upgrades inside 👆</div></div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  ["#a","#b","#c1","#c2"].forEach((s, i) => { tl.set(s, {opacity: 1}, i); tl.set(s, {opacity: 0}, i + 0.999); });
+  window.__timelines["main"] = tl;
+</script></body></html>
