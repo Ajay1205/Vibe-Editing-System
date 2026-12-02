@@ -329,6 +329,15 @@ Order: intro t1, retention t10 ("end tak dekhiye, quiz hai"), COULD t2-4, WOULD 
 - Cover: topic in the modal colours + the quiz card (options + "Comment karo"), frame take 2 @ 1.5 s.
 - Sizes (HEVC): b 262 MiB at CRF 17; a was 425 MiB at CRF 17 -> CRF 18 = 365 MiB (one file). Reels > ~2:30 go CRF 18.
 
+## Nikita 14 "Phrasal Verbs at Home" (`edits/nikita14`, she ACTS 9 phrasal verbs in 8 short clips, 2 Dec)
+
+`build.py all|compose` (+ mix.py), raw framing (actions need context), no grade, 22 s H.264 CRF 15.
+- User: no title hook ("ghar ke kaam... not required, start with come in"). Each action: big Anton verb + particle in a
+  yellow box + emoji, Hindi meaning pill, "PHRASAL VERBS · n/9" counter; end screen = 3x3 recap + comment + follow tap.
+- RULE (user, strongly): NEVER put text on her face; pick the label position PER SHOT from a face check (gridded frames):
+  wall/top when she is far or out of frame, LOW (on her skirt, y ~1175-1450) when she is close to camera (`LOW` set).
+- Cover: title + question card placed low (her face clear), frame take 1 @ 2.2 s.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new

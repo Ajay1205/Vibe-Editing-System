@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>
+/* Nikita 14 board -- "Phrasal Verbs at Home": she ACTS 9 phrasal verbs (come in, go out, plug in, unplug, turn on/off,
+   fill up, put on, put away). Teaching rule: readable, one font + Anton, ONE accent (yellow) for the particle.
+   Each action: big white verb + the particle in a yellow box (COME [IN]) with a direction arrow (→ in, ← out, ↑ up...),
+   Hindi meaning on a small dark pill under it, counter n/9 at the top. Hook frame 1: "Ghar ke 9 kaam = 9 English
+   phrasal verbs 🏠". End: 3x3 recap card (save) + "Aur kaunsa? Comment karo" + Follow tap. */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+@font-face { font-family: Anton; src: url(fonts/anton.woff2); }
+:root { --y: #FFD43B; --sh: 0 2px 3px rgba(0,0,0,.6), 0 8px 26px rgba(0,0,0,.55); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: J; color: #fff; }
+.abs { position: absolute; } .st { opacity: 0; }
+.hk { left: 0; top: 300px; width: 1080px; text-align: center; font: 400 112px/1.02 Anton; text-transform: uppercase; text-shadow: var(--sh); }
+.hk .b { display: inline-block; padding: 0 18px; background: var(--y); color: #111; text-shadow: none; transform: rotate(-2deg); }
+.hk small { display: block; margin-top: 18px; font: 800 44px/1.2 J; text-transform: none; }
+.cnt { left: 0; top: 270px; width: 1080px; text-align: center; font: 800 32px/1 J; letter-spacing: 4px; text-shadow: var(--sh); }
+.pv { left: 0; width: 1080px; text-align: center; font: 400 150px/1 Anton; text-shadow: var(--sh); }
+.pv .b { display: inline-block; padding: 0 20px; background: var(--y); color: #111; text-shadow: none; }
+.pv .ar { display: inline-block; margin-left: 14px; font: 800 96px/1 J; color: var(--y); }
+.mn { left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 12px 26px; border-radius: 30px; background: rgba(0,0,0,.6); font: 800 44px/1 J; }
+.rec { left: 70px; top: 280px; width: 940px; box-sizing: border-box; padding: 26px; border-radius: 28px; background: #fff; color: #111; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.rec h3 { margin: 0 0 16px; text-align: center; font: 400 60px/1 Anton; }
+.g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.g div { padding: 16px 8px; border-radius: 16px; background: #F3F4F6; text-align: center; font: 800 34px/1.1 J; }
+.g div b { color: #B45309; } .g div small { display: block; margin-top: 6px; font: 600 24px/1.1 J; color: #6B7280; }
+.cta { left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 16px 32px; border-radius: 44px; font: 800 44px/1 J; }
+
+#root { width: 2160px; height: 3840px; } #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
+.clip { position: absolute; inset: 0; } .layer { position: absolute; inset: 0; } .layer > div { position: absolute; }
+.cnt { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 262px; padding: 10px 22px; border-radius: 26px; background: rgba(0,0,0,.55); font: 800 32px/1 J; letter-spacing: 3px; text-shadow: none; } .cnt b { color: var(--y); } .pv { top: 345px; } .pv .em { display: inline-block; margin-left: 16px; font: 96px/1 sans-serif; }
+.mn { top: 515px; } .cta { top: 1120px; } .cta.y { background: var(--y); color: #111; } .cta.f { top: 1230px; background: #E1306C; color: #fff; }
+.hand { left: 700px; top: 1270px; font: 96px/1 sans-serif; }
+</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="22.433" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div id="p0" class="clip" data-start="0.650" data-duration="1.657" data-track-index="2"><div class="layer"><div class="cnt" style="top:1175px">PHRASAL VERBS · <b>1</b> / 9</div><div class="pv" id="v0" style="top:1240px">COME <span class="b">IN</span><span class="em">🚪</span></div><div class="mn" id="m0" style="top:1410px">= andar aana</div></div></div>
+<div id="p1" class="clip" data-start="2.357" data-duration="1.770" data-track-index="2"><div class="layer"><div class="cnt" style="top:262px">PHRASAL VERBS · <b>2</b> / 9</div><div class="pv" id="v1" style="top:345px">GO <span class="b">OUT</span><span class="em">👋</span></div><div class="mn" id="m1" style="top:515px">= bahar jaana</div></div></div>
+<div id="p2" class="clip" data-start="4.177" data-duration="1.920" data-track-index="2"><div class="layer"><div class="cnt" style="top:262px">PHRASAL VERBS · <b>3</b> / 9</div><div class="pv" id="v2" style="top:345px">PLUG <span class="b">IN</span><span class="em">🔌</span></div><div class="mn" id="m2" style="top:515px">= plug lagana</div></div></div>
+<div id="p3" class="clip" data-start="6.147" data-duration="1.500" data-track-index="2"><div class="layer"><div class="cnt" style="top:262px">PHRASAL VERBS · <b>4</b> / 9</div><div class="pv" id="v3" style="top:345px"><span class="b">UN</span>PLUG<span class="em">🔌</span></div><div class="mn" id="m3" style="top:515px">= plug nikaalna</div></div></div>
+<div id="p4" class="clip" data-start="7.697" data-duration="1.420" data-track-index="2"><div class="layer"><div class="cnt" style="top:262px">PHRASAL VERBS · <b>5</b> / 9</div><div class="pv" id="v4" style="top:345px">TURN <span class="b">ON</span><span class="em">💧</span></div><div class="mn" id="m4" style="top:515px">= chalu karna</div></div></div>
+<div id="p5" class="clip" data-start="9.167" data-duration="1.476" data-track-index="2"><div class="layer"><div class="cnt" style="top:262px">PHRASAL VERBS · <b>6</b> / 9</div><div class="pv" id="v5" style="top:345px">TURN <span class="b">OFF</span><span class="em">🚫</span></div><div class="mn" id="m5" style="top:515px">= band karna</div></div></div>
+<div id="p6" class="clip" data-start="10.693" data-duration="2.310" data-track-index="2"><div class="layer"><div class="cnt" style="top:262px">PHRASAL VERBS · <b>7</b> / 9</div><div class="pv" id="v6" style="top:345px">FILL <span class="b">UP</span><span class="em">🫗</span></div><div class="mn" id="m6" style="top:515px">= poora bharna</div></div></div>
+<div id="p7" class="clip" data-start="13.053" data-duration="1.917" data-track-index="2"><div class="layer"><div class="cnt" style="top:1175px">PHRASAL VERBS · <b>8</b> / 9</div><div class="pv" id="v7" style="top:1240px">PUT <span class="b">ON</span><span class="em">🧴</span></div><div class="mn" id="m7" style="top:1410px">= (dhakkan) lagana</div></div></div>
+<div id="p8" class="clip" data-start="15.020" data-duration="2.813" data-track-index="2"><div class="layer"><div class="cnt" style="top:1175px">PHRASAL VERBS · <b>9</b> / 9</div><div class="pv" id="v8" style="top:1240px">PUT <span class="b">AWAY</span><span class="em">🧊</span></div><div class="mn" id="m8" style="top:1410px">= rakh dena</div></div></div>
+<div id="end" class="clip" data-start="17.833" data-duration="4.700" data-track-index="3"><div class="layer"><div class="rec" id="rc"><h3>9 PHRASAL VERBS AT HOME 🔖</h3><div class="g"><div>Come <b>in</b><small>andar aana</small></div><div>Go <b>out</b><small>bahar jaana</small></div><div>Plug <b>in</b><small>plug lagana</small></div><div><b>Un</b>plug<small>plug nikaalna</small></div><div>Turn <b>on</b><small>chalu karna</small></div><div>Turn <b>off</b><small>band karna</small></div><div>Fill <b>up</b><small>poora bharna</small></div><div>Put <b>on</b><small>(dhakkan) lagana</small></div><div>Put <b>away</b><small>rakh dena</small></div></div></div><div class="cta y" id="c1">Aur kaunsa? Comment karo 👇</div><div class="cta f" id="fb">👉 Follow karo · roz ek English trick</div><div class="hand" id="hd">👆</div></div></div>
+</div></div><script>const tl = gsap.timeline({ paused: true });
+tl.fromTo("#v0", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 0.650);
+tl.fromTo("#v0 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 0.850);
+tl.fromTo("#m0", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 0.850);
+tl.to("#p0 .layer > div", {opacity: 0, duration: 0.12}, 2.187);
+tl.fromTo("#v1", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 2.357);
+tl.fromTo("#v1 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 2.557);
+tl.fromTo("#m1", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 2.557);
+tl.to("#p1 .layer > div", {opacity: 0, duration: 0.12}, 4.007);
+tl.fromTo("#v2", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 4.177);
+tl.fromTo("#v2 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 4.377);
+tl.fromTo("#m2", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 4.377);
+tl.to("#p2 .layer > div", {opacity: 0, duration: 0.12}, 5.977);
+tl.fromTo("#v3", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 6.147);
+tl.fromTo("#v3 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 6.347);
+tl.fromTo("#m3", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 6.347);
+tl.to("#p3 .layer > div", {opacity: 0, duration: 0.12}, 7.527);
+tl.fromTo("#v4", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 7.697);
+tl.fromTo("#v4 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 7.897);
+tl.fromTo("#m4", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 7.897);
+tl.to("#p4 .layer > div", {opacity: 0, duration: 0.12}, 8.997);
+tl.fromTo("#v5", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 9.167);
+tl.fromTo("#v5 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 9.367);
+tl.fromTo("#m5", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 9.367);
+tl.to("#p5 .layer > div", {opacity: 0, duration: 0.12}, 10.523);
+tl.fromTo("#v6", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 10.693);
+tl.fromTo("#v6 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 10.893);
+tl.fromTo("#m6", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 10.893);
+tl.to("#p6 .layer > div", {opacity: 0, duration: 0.12}, 12.883);
+tl.fromTo("#v7", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 13.053);
+tl.fromTo("#v7 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 13.253);
+tl.fromTo("#m7", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 13.253);
+tl.to("#p7 .layer > div", {opacity: 0, duration: 0.12}, 14.850);
+tl.fromTo("#v8", {opacity: 0, scale: 1.6, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out"}, 15.020);
+tl.fromTo("#v8 .b", {rotation: 0}, {rotation: -3, duration: 0.2, ease: "back.out(3)"}, 15.220);
+tl.fromTo("#m8", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 15.220);
+tl.to("#p8 .layer > div", {opacity: 0, duration: 0.12}, 17.713);
+tl.fromTo("#rc", {opacity: 0, y: 40, scale: 0.94}, {opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)"}, 17.833);
+tl.fromTo("#rc .g div", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.2, stagger: 0.06}, 18.083);
+tl.fromTo("#c1", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 18.833);
+tl.fromTo("#fb", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 19.633);
+tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}, 20.233);
+tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 20.783);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow 💛", backgroundColor: "#111827"}, 20.883);
+tl.to("#hd", {opacity: 0, duration: 0.3}, 21.233);
+window.__timelines["main"] = tl;</script></body></html>
