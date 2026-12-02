@@ -57,3 +57,5 @@ edits/*/board_opts/_*.html
 edits/*/board_opts/bg/
 edits/*/board_opts/board.jpg
 edits/*/board_opts/fonts/
+edits/*/board_opts/*.png
+edits/*/board_opts/board_c.jpg
