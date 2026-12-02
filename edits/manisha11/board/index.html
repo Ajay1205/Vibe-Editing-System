@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Manisha 11 board -- "Upgrade Table": 6 simple phrases -> better ones. Teaching rule (Nikita 13): one font, white card,
+   ONE accent (emerald #0E8A6B for BETTER), basic phrase in grey and struck. Innovation in the layout: every phrase
+   "upgrades" in place (grey basic -> strike -> the better phrase slides in beside it with ↑) and the rows STAY, building
+   a 6-row BASIC | BETTER table at chest level (her busy chevron top is covered by the white card, face never).
+   Above her head: "Level up" counter 3/6. Quiz: "Be careful" -> "?" -> Comment karo. */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+:root { --acc: #0E8A6B; --sh: 0 2px 3px rgba(0,0,0,.55), 0 6px 22px rgba(0,0,0,.5); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: J; color: #fff; }
+.abs { position: absolute; } .st { opacity: 0; }
+.ttl { left: 0; top: 300px; width: 1080px; text-align: center; font: 800 74px/1.12 J; text-shadow: var(--sh); }
+.ttl .g { color: #D1D5DB; text-decoration: line-through; text-decoration-thickness: 6px; }
+.ttl .b { display: inline-block; padding: 2px 18px 6px; border-radius: 16px; background: var(--acc); text-shadow: none; }
+.lvl { left: 0; top: 290px; width: 1080px; text-align: center; font: 800 40px/1 J; letter-spacing: 3px; text-shadow: var(--sh); }
+.bar { left: 290px; top: 360px; width: 500px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.35); overflow: hidden; }
+.bar i { display: block; height: 100%; background: #34D399; }
+.card { left: 70px; top: 1020px; width: 940px; box-sizing: border-box; padding: 20px 28px 10px; border-radius: 28px; background: #fff; box-shadow: 0 18px 44px rgba(0,0,0,.3); color: #16181D; }
+.hd { display: grid; grid-template-columns: 1fr 60px 1fr; font: 800 24px/1 J; letter-spacing: 3px; padding-bottom: 12px; border-bottom: 2px solid #EEF0F4; }
+.hd span:first-child { color: #9CA3AF; } .hd span:last-child { color: var(--acc); }
+.row { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: center; padding: 14px 0; border-bottom: 2px solid #F3F4F6; }
+.row:last-child { border-bottom: 0; }
+.row .s { font: 600 40px/1.1 J; color: #9CA3AF; text-decoration: line-through; text-decoration-color: #D1D5DB; text-decoration-thickness: 3px; }
+.row .a { font: 800 36px/1 J; color: var(--acc); text-align: center; }
+.row .bt { font: 800 42px/1.1 J; color: #16181D; }
+.row.cur { background: #ECFDF5; margin: 0 -28px; padding: 14px 28px; }
+.row.cur .bt { color: var(--acc); }
+.q { left: 110px; top: 1120px; width: 860px; box-sizing: border-box; padding: 30px; border-radius: 28px; background: #fff; text-align: center; color: #16181D; box-shadow: 0 18px 44px rgba(0,0,0,.3); }
+.q .s { font: 600 46px/1 J; color: #9CA3AF; text-decoration: line-through; } .q .bl { display: inline-block; width: 300px; height: 70px; vertical-align: middle; border-radius: 16px; border: 5px dashed var(--acc); }
+.cta { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1370px; padding: 14px 30px; border-radius: 40px; background: var(--acc); font: 800 44px/1 J; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920" data-fps="30">
+ <div class="st" id="s1"><div class="abs ttl">Simple English ko<br><span class="b">BETTER</span> banao ✨<br><span style="font-size:48px">6 easy upgrades 👇</span></div></div>
+ <div class="st" id="s2">
+  <div class="abs lvl">LEVEL UP · 4 / 6</div><div class="abs bar"><i style="width:66%"></i></div>
+  <div class="abs card"><div class="hd"><span>BASIC</span><span></span><span>BETTER ✨</span></div>
+   <div class="row"><span class="s">You first</span><span class="a">→</span><span class="bt">After you</span></div>
+   <div class="row"><span class="s">Don't worry</span><span class="a">→</span><span class="bt">No worries</span></div>
+   <div class="row"><span class="s">I think</span><span class="a">→</span><span class="bt">I suppose</span></div>
+   <div class="row cur"><span class="s">I am busy</span><span class="a">→</span><span class="bt">I am tied up</span></div></div></div>
+ <div class="st" id="s3">
+  <div class="abs ttl" style="font-size:64px">YOUR TURN ✍️</div>
+  <div class="abs q"><div class="s">Be careful</div><div style="margin:18px 0 8px;font:800 40px/1 J;color:var(--acc)">↓ BETTER ↓</div><span class="bl"></span></div>
+  <div class="abs cta" style="top:1480px">Comment karo 👇</div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  ["#s1","#s2","#s3"].forEach((s, i) => { tl.set(s, {opacity: 1}, i); tl.set(s, {opacity: 0}, i + 0.999); });
+  window.__timelines["main"] = tl;
+</script></body></html>

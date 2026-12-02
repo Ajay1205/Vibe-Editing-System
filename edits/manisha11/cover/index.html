@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Manisha 11 reel cover (Instagram): her frame at take 2 @ 8.7 s (user pick), 1.25x; text inside the 4:5 grid crop
+   (y 285-1635 of 1920). Same teaching look as the reel: white text + soft shadow, white card, emerald accent. */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+html, body { margin: 0; }
+#root { position: relative; width: 2160px; height: 3840px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
+.bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.top { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); }
+.ttl { position: absolute; left: 0; top: 320px; width: 1080px; text-align: center; font: 800 92px/1.08 J; text-shadow: 0 3px 4px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.5); }
+.ttl .b { display: inline-block; padding: 4px 22px 10px; border-radius: 20px; background: #0E8A6B; text-shadow: none; transform: rotate(-2deg); }
+.sub { position: absolute; left: 0; top: 575px; width: 1080px; text-align: center; font: 800 46px/1 J; text-shadow: 0 3px 4px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.5); }
+.card { position: absolute; left: 170px; top: 1350px; width: 740px; box-sizing: border-box; padding: 20px 30px 22px; border-radius: 28px; background: #fff; color: #16181D;
+  box-shadow: 0 18px 44px rgba(0,0,0,.35); text-align: center; }
+.card .s { font: 600 44px/1 J; color: #9CA3AF; text-decoration: line-through; text-decoration-thickness: 4px; }
+.card .ar { margin: 10px 0; font: 800 34px/1 J; color: #0E8A6B; }
+.card .bt { font: 800 64px/1 J; color: #0E8A6B; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+ <img class="bg" src="bg.png"><div class="top"></div>
+ <div class="ttl">Simple English ko<br><span class="b">BETTER</span> banao ✨</div>
+ <div class="sub">6 easy upgrades 👇</div>
+ <div class="card"><div class="s">You first</div><div class="ar">↓ BETTER ↓</div><div class="bt">After you ✨</div></div>
+</div></div>
+<script>const tl = gsap.timeline({ paused: true }); tl.set("#stage", {opacity: 1}, 0); window.__timelines["main"] = tl;</script></body></html>

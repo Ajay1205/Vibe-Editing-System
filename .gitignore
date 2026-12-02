@@ -48,3 +48,8 @@ edits/*/board_v3/snaps/
 edits/*/board_v3/vendor/
 edits/*/board_v3/.hyperframes/
 edits/*/board_v3/*.png
+edits/*/cover/snaps/
+edits/*/cover/vendor/
+edits/*/cover/.hyperframes/
+edits/*/cover/*.png
+edits/*/cover/*.jpg
