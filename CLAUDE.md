@@ -352,7 +352,7 @@ sat 1.03 on her picture only (user: "looking dark").
   Teesra wala 90% log nahi jaante". End: 3 phrases + "Apna sentence comment karo" + follow tap.
 - RULE (user, 2 Dec): after a design is disliked, never build 4K without approval -- send boards first.
 - Cover: LEVEL in the blue box + "1 WORD = 3 MEANINGS" + white question card with STRESS / NEXT / ??? chips + pink
-  "Comment karo", frame take 3 @ 3.9 s. 53.6 s H.264 CRF 15 = 260 MiB, -14.0 LUFS.
+  "Comment karo", frame take 5 @ 9.10 s (user: "a little smiling face"), with the lift + subtle beauty pass. 53.6 s H.264 CRF 15 = 260 MiB, -14.0 LUFS.
 
 ## Working rules (from the guide)
 

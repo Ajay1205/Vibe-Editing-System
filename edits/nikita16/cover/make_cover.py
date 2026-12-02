@@ -1,4 +1,4 @@
-"""Nikita 16 cover (bg.png = take 3 @ 3.9 s, crop 1.35 top 0.10, + the video lift gamma 1.14 sat 1.03 + subtle beauty pass): topic (LEVEL, 3 meanings) + question + comment CTA, all inside the 4:5 grid crop (y 285-1635)."""
+"""Nikita 16 cover (bg.png = take 5 @ 9.10 s (smiling, user asked), crop 1.35 top 0.10, + the video lift gamma 1.14 sat 1.03 + subtle beauty pass): topic (LEVEL, 3 meanings) + question + comment CTA, all inside the 4:5 grid crop (y 285-1635)."""
 import pathlib, subprocess, json
 H = pathlib.Path(__file__).resolve().parent
 ACC = "#5BC0FF"
