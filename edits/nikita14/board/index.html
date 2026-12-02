@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+/* Nikita 14 board -- "Phrasal Verbs at Home": she ACTS 9 phrasal verbs (come in, go out, plug in, unplug, turn on/off,
+   fill up, put on, put away). Teaching rule: readable, one font + Anton, ONE accent (yellow) for the particle.
+   Each action: big white verb + the particle in a yellow box (COME [IN]) with a direction arrow (→ in, ← out, ↑ up...),
+   Hindi meaning on a small dark pill under it, counter n/9 at the top. Hook frame 1: "Ghar ke 9 kaam = 9 English
+   phrasal verbs 🏠". End: 3x3 recap card (save) + "Aur kaunsa? Comment karo" + Follow tap. */
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+@font-face { font-family: Anton; src: url(fonts/anton.woff2); }
+:root { --y: #FFD43B; --sh: 0 2px 3px rgba(0,0,0,.6), 0 8px 26px rgba(0,0,0,.55); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: J; color: #fff; }
+.abs { position: absolute; } .st { opacity: 0; }
+.hk { left: 0; top: 300px; width: 1080px; text-align: center; font: 400 112px/1.02 Anton; text-transform: uppercase; text-shadow: var(--sh); }
+.hk .b { display: inline-block; padding: 0 18px; background: var(--y); color: #111; text-shadow: none; transform: rotate(-2deg); }
+.hk small { display: block; margin-top: 18px; font: 800 44px/1.2 J; text-transform: none; }
+.cnt { left: 0; top: 270px; width: 1080px; text-align: center; font: 800 32px/1 J; letter-spacing: 4px; text-shadow: var(--sh); }
+.pv { left: 0; width: 1080px; text-align: center; font: 400 150px/1 Anton; text-shadow: var(--sh); }
+.pv .b { display: inline-block; padding: 0 20px; background: var(--y); color: #111; text-shadow: none; }
+.pv .ar { display: inline-block; margin-left: 14px; font: 800 96px/1 J; color: var(--y); }
+.mn { left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 12px 26px; border-radius: 30px; background: rgba(0,0,0,.6); font: 800 44px/1 J; }
+.rec { left: 70px; top: 280px; width: 940px; box-sizing: border-box; padding: 26px; border-radius: 28px; background: #fff; color: #111; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.rec h3 { margin: 0 0 16px; text-align: center; font: 400 60px/1 Anton; }
+.g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.g div { padding: 16px 8px; border-radius: 16px; background: #F3F4F6; text-align: center; font: 800 34px/1.1 J; }
+.g div b { color: #B45309; } .g div small { display: block; margin-top: 6px; font: 600 24px/1.1 J; color: #6B7280; }
+.cta { left: 0; right: 0; margin: 0 auto; width: fit-content; padding: 16px 32px; border-radius: 44px; font: 800 44px/1 J; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920" data-fps="30">
+ <div class="st" id="s1"><div class="abs hk">Ghar ke 9 kaam<br>= <span class="b">English</span> 🏠<small>Phrasal verbs, real life mein 👀</small></div></div>
+ <div class="st" id="s2"><div class="abs cnt">3 / 9</div><div class="abs pv" style="top:330px">PLUG <span class="b">IN</span><span class="ar">🔌</span></div>
+  <div class="abs mn" style="top:500px">= plug lagana</div></div>
+ <div class="st" id="s3"><div class="abs cnt">6 / 9</div><div class="abs pv" style="top:330px">TURN <span class="b">OFF</span><span class="ar">🚫</span></div>
+  <div class="abs mn" style="top:500px">= band karna</div></div>
+ <div class="st" id="s4"><div class="abs rec"><h3>9 PHRASAL VERBS AT HOME 🔖</h3><div class="g">
+  <div>Come <b>in</b><small>andar aana</small></div><div>Go <b>out</b><small>bahar jaana</small></div><div>Plug <b>in</b><small>plug lagana</small></div>
+  <div><b>Un</b>plug<small>plug nikaalna</small></div><div>Turn <b>on</b><small>chalu karna</small></div><div>Turn <b>off</b><small>band karna</small></div>
+  <div>Fill <b>up</b><small>poora bharna</small></div><div>Put <b>on</b><small>lagana / pehnna</small></div><div>Put <b>away</b><small>rakh dena</small></div></div></div>
+  <div class="abs cta" style="top:1120px;background:var(--y);color:#111">Aur kaunsa? Comment karo 👇</div>
+  <div class="abs cta" style="top:1230px;background:#E1306C">👉 Follow karo · roz ek English trick</div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  ["#s1","#s2","#s3","#s4"].forEach((s, i) => { tl.set(s, {opacity: 1}, i); tl.set(s, {opacity: 0}, i + 0.999); });
+  window.__timelines["main"] = tl;
+</script></body></html>
