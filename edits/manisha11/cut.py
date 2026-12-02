@@ -21,7 +21,7 @@ TAIL = 1.2
 
 SEGS = [  # (take, in, out, zoom) -- wide raw framing, so every take is punched in; neighbours alternate
     (1, 0.00, 5.95, 1.40),   # start: in simple expressions ko better kaise bana sakte hain? aaj wo seekhte hain
-    (2, 4.97, 20.60, 1.28),  # mid (user: 0:05-0:20): for example... 6 basic -> better pairs
+    (2, 5.42, 20.60, 1.28),  # mid (user: 0:05-0:20): starts on "For example" (5.04-5.22 is a repeated "hain")
     (3, 0.00, 5.60, 1.40),   # end: now be careful... which other word... comment
 ]
 
