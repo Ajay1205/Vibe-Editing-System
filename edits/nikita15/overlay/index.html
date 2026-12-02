@@ -3,48 +3,58 @@
 @font-face { font-family: Anton; src: url(fonts/anton.woff2); }
 html, body { margin: 0; background: transparent; }
 #root { position: relative; width: 2160px; height: 3840px; overflow: hidden; }
-#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #111; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
 #stage > div { position: absolute; }
-.chip { left: 120px; top: 1040px; padding: 12px 22px; border-radius: 30px; background: #FFD43B; font: 800 32px/1 J; letter-spacing: 2px; }
-.card { left: 90px; top: 1110px; width: 900px; box-sizing: border-box; padding: 30px 30px; border-radius: 30px; background: #fff; text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.35);
-  font: 800 60px/1.25 J; }
+.panel { left: 40px; top: 1010px; width: 1000px; height: 600px; opacity: 0; border-radius: 36px; background: rgba(12,14,24,.86); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.chip { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 975px; padding: 12px 26px; border-radius: 30px; background: #FFD43B; color: #111; font: 800 34px/1 J; }
+.sen { left: 70px; top: 1060px; width: 940px; text-align: center; font: 800 58px/1.3 J; }
 .w { display: inline-block; }
-.bl { display: inline-block; width: 150px; height: 58px; vertical-align: -10px; border-radius: 14px; border: 5px dashed #E1306C; background: rgba(225,48,108,.1); }
-.op { left: 0; top: 1385px; width: 1080px; display: flex; justify-content: center; gap: 24px; }
-.op span { display: inline-block; padding: 16px 40px; border-radius: 40px; background: #111827; color: #fff; font: 800 52px/1 J; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-.op span em { font-style: normal; color: #FFD43B; margin-right: 12px; font-size: 36px; }
-.ct { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1500px; padding: 14px 30px; border-radius: 40px; background: #FFD43B; font: 800 44px/1 J; }
-.fb { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1500px; padding: 16px 32px; border-radius: 44px; background: #E1306C; color: #fff; font: 800 42px/1 J; opacity: 0; }
-.hand { left: 700px; top: 1520px; font: 96px/1 sans-serif; opacity: 0; }
-</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="10.267" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
-<div class="chip" id="chip">QUIZ 🧠 · A ya THE?</div>
-<div class="card" id="cd"><span class="w" id="w0">I</span> <span class="w" id="w1">saw</span> <span class="bl" id="bl"></span> <span class="w" id="w3">sun</span> <span class="w" id="w4">shining</span> <span class="w" id="w5">brightly</span> <span class="w" id="w6">in</span> <span class="w" id="w7">the</span> <span class="w" id="w8">sky.</span></div>
-<div class="op" id="op"><span id="oA"><em>A</em>a</span><span id="oTHE"><em>B</em>the</span></div>
-<div class="ct" id="ct">Sahi answer comment karo 👇</div>
-<div class="fb" id="fb">👉 Follow karo · roz ek English trick</div><div class="hand" id="hd">👆</div>
+.bl { display: inline-block; width: 130px; text-align: center; border-radius: 14px; border: 5px dashed #FFD43B; color: #FFD43B; font: 400 54px/58px Anton; vertical-align: 2px; }
+.tiles { left: 80px; top: 1250px; width: 920px; display: flex; gap: 22px; }
+.tile { flex: 1; height: 150px; border-radius: 26px; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; gap: 16px;
+  box-shadow: 0 12px 26px rgba(0,0,0,.35); opacity: 0; }
+.tile b { width: 64px; height: 64px; border-radius: 50%; background: #FFD43B; font: 800 38px/64px J; text-align: center; }
+.tile span { font: 400 86px/1 Anton; letter-spacing: 1px; }
+.ct { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1440px; padding: 18px 34px; border-radius: 44px; background: #FFD43B; color: #111; font: 800 50px/1 J; opacity: 0; }
+.cd { left: 0; top: 1522px; width: 1080px; height: 70px; }
+.cd span { position: absolute; left: 0; width: 1080px; top: 0; text-align: center; font: 800 46px/70px J; color: #fff; opacity: 0; }
+.fb { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1522px; padding: 16px 32px; border-radius: 44px; background: #E1306C; color: #fff; font: 800 40px/1 J; opacity: 0; }
+.hand { left: 690px; top: 1545px; font: 90px/1 sans-serif; opacity: 0; }
+</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="11.067" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div class="panel" id="pn"></div>
+<div class="chip" id="chip">🧠 QUIZ · Sirf 1 answer sahi hai 👀</div>
+<div class="sen" id="sn"><span class="w" id="w0">I</span> <span class="w" id="w1">saw</span> <span class="bl" id="bl">?</span> <span class="w" id="w3">sun</span> <span class="w" id="w4">shining</span> <span class="w" id="w5">brightly</span> <span class="w" id="w6">in</span> <span class="w" id="w7">the</span> <span class="w" id="w8">sky.</span></div>
+<div class="tiles"><div class="tile" id="oA"><b>1</b><span>A</span></div><div class="tile" id="oAN"><b>2</b><span>AN</span></div><div class="tile" id="oTHE"><b>3</b><span>THE</span></div></div>
+<div class="ct" id="ct">Comment karo: A, An ya The? 👇</div>
+<div class="cd"><span id="cd3">⏱️ 3</span><span id="cd2">⏱️ 2</span><span id="cd1">⏱️ 1</span></div>
+<div class="fb" id="fb">👉 Follow karo · roz ek English quiz</div><div class="hand" id="hd">👆</div>
 </div></div><script>const tl = gsap.timeline({ paused: true });
-tl.fromTo("#chip", {scale: 0.8}, {scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 0);
-tl.fromTo("#cd", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.2}, 0.020);
-tl.fromTo("#w0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.090);
-tl.fromTo("#w1", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.270);
-tl.fromTo("#bl", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.570);
-tl.fromTo("#w3", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 1.110);
-tl.fromTo("#w4", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 1.570);
-tl.fromTo("#w5", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.210);
-tl.fromTo("#w6", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.670);
-tl.fromTo("#w7", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.950);
-tl.fromTo("#w8", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 3.110);
-tl.to("#bl", {scale: 1.08, duration: 0.4, yoyo: true, repeat: 15, ease: "sine.inOut"}, 1.200);
-tl.fromTo("#op", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.25}, 3.480);
-tl.fromTo("#oA", {opacity: 0.35, scale: 0.85}, {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 3.850);
-tl.to("#oA", {scale: 1, duration: 0.2}, 4.100);
-tl.fromTo("#oTHE", {opacity: 0.35, scale: 0.85}, {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 5.490);
-tl.to("#oTHE", {scale: 1, duration: 0.2}, 5.740);
-tl.fromTo("#ct", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 6.200);
-tl.fromTo("#fb", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 7.367);
-tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}, 8.167);
-tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 8.667);
-tl.set("#fb", {textContent: "Following ✓ · see you tomorrow 💛", backgroundColor: "#111827"}, 8.767);
-tl.to("#hd", {opacity: 0, duration: 0.3}, 9.167);
-tl.to("#ct", {opacity: 0, duration: 0.2}, 7.317);
+tl.fromTo("#chip", {scale: 0.85}, {scale: 1, duration: 0.4, ease: "back.out(2.6)"}, 0);
+tl.fromTo(".panel", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25}, -0.010);
+tl.fromTo("#w0", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.090);
+tl.fromTo("#w1", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.270);
+tl.fromTo("#bl", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 0.570);
+tl.fromTo("#w3", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 1.110);
+tl.fromTo("#w4", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 1.570);
+tl.fromTo("#w5", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.210);
+tl.fromTo("#w6", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.670);
+tl.fromTo("#w7", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 2.950);
+tl.fromTo("#w8", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.18, ease: "power2.out"}, 3.110);
+tl.to("#bl", {scale: 1.12, duration: 0.35, yoyo: true, repeat: 23, ease: "sine.inOut"}, 1.200);
+tl.fromTo("#oA", {opacity: 0, y: 50, scale: 0.6}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.8)"}, 3.960);
+tl.fromTo("#oAN", {opacity: 0, y: 50, scale: 0.6}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.8)"}, 4.740);
+tl.fromTo("#oTHE", {opacity: 0, y: 50, scale: 0.6}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.8)"}, 5.460);
+tl.fromTo("#ct", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 6.200);
+tl.to("#ct", {scale: 1.08, duration: 0.3, yoyo: true, repeat: 15, ease: "sine.inOut"}, 6.600);
+tl.fromTo("#cd3", {opacity: 0, scale: 2}, {opacity: 1, scale: 1, duration: 0.2, ease: "power3.out"}, 7.767);
+tl.to("#cd3", {opacity: 0, scale: 0.6, duration: 0.15}, 8.217);
+tl.fromTo("#cd2", {opacity: 0, scale: 2}, {opacity: 1, scale: 1, duration: 0.2, ease: "power3.out"}, 8.367);
+tl.to("#cd2", {opacity: 0, scale: 0.6, duration: 0.15}, 8.817);
+tl.fromTo("#cd1", {opacity: 0, scale: 2}, {opacity: 1, scale: 1, duration: 0.2, ease: "power3.out"}, 8.967);
+tl.to("#cd1", {opacity: 0, scale: 0.6, duration: 0.15}, 9.417);
+tl.fromTo("#fb", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 9.567);
+tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out"}, 9.767);
+tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 10.017);
+tl.set("#fb", {textContent: "Following ✓ · roz ek English quiz 💛", backgroundColor: "#111827"}, 10.117);
+tl.to("#hd", {opacity: 0, duration: 0.3}, 10.467);
 window.__timelines["main"] = tl;</script></body></html>
