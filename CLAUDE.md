@@ -338,6 +338,11 @@ Order: intro t1, retention t10 ("end tak dekhiye, quiz hai"), COULD t2-4, WOULD 
   wall/top when she is far or out of frame, LOW (on her skirt, y ~1175-1450) when she is close to camera (`LOW` set).
 - Cover: title + question card placed low (her face clear), frame take 1 @ 2.2 s.
 
+## Nikita 15 cover (A / An / The quiz, `edits/nikita15/cover`)
+Frame take @ 3.95 s (smiling, eyes on camera). Her face fills y 360-920, so a dark quiz panel sits LOW (y 1000-1635):
+Anton "A, AN ya THE?" (only the "?" boxed yellow -- never highlight an option on a quiz cover, it hints the answer),
+the sentence with a dashed yellow blank, option pills 1 A / 2 AN / 3 THE, pink "Comment karo"; "🧠 QUIZ" sticker on the wall.
+
 ## Nikita 16 "LEVEL: 1 word, 3 meanings" (`edits/nikita16`, word series part 1, 2 Dec)
 
 Takes 2-7 (take 1 dropped; take 7 = her FIRST meaning "stress level", sent later). Order: take 2 line 2 ("One word but
