@@ -343,7 +343,7 @@ Order: intro t1, retention t10 ("end tak dekhiye, quiz hai"), COULD t2-4, WOULD 
 Takes 2-7 (take 1 dropped; take 7 = her FIRST meaning "stress level", sent later). Order: take 2 line 2 ("One word but
 three different meanings") -> take 2 line 1 ("...one such word, Level") -> 7 -> 3 -> 4 -> recap 5 -> series line 6;
 "First,/Second,/Third," cut. `build.py all|compose` + `mix.py`, punch-in 1.30/1.36 alternating, light lift gamma 1.14
-sat 1.03 on her picture only (user: "looking dark").
+sat 1.03 + subtle beauty pass (BEAUTY: 55 % bilateral skin smoothing, light unsharp, a touch warmer; option A of 3, user: "subtle only") on her picture only.
 - Design history: v1 (title + white card, yellow) "I HATE THE DESIGN"; boards A dictionary / B meaning map rejected;
   user liked only bold C (board_opts/make_c.py) -> C2 in SKY BLUE #5BC0FF (compared 6 accents on her warm wall).
 - C2: Anton title with "LEVEL" in a tilted blue box, dark meaning pill, LEVEL 1/3 progress bar, one small graphic per
@@ -352,7 +352,7 @@ sat 1.03 on her picture only (user: "looking dark").
   Teesra wala 90% log nahi jaante". End: 3 phrases + "Apna sentence comment karo" + follow tap.
 - RULE (user, 2 Dec): after a design is disliked, never build 4K without approval -- send boards first.
 - Cover: LEVEL in the blue box + "1 WORD = 3 MEANINGS" + white question card with STRESS / NEXT / ??? chips + pink
-  "Comment karo", frame take 5 @ 9.10 s (user: "a little smiling face"), with the lift + subtle beauty pass. 53.6 s H.264 CRF 15 = 260 MiB, -14.0 LUFS.
+  "Comment karo", frame take 5 @ 9.10 s (user: "a little smiling face"), with the lift + subtle beauty pass. 53.6 s H.264 CRF 15 = 220 MiB (smoothing shrinks it), -14.0 LUFS; the bilateral pass slows compose to ~0.1x (9 min).
 
 ## Working rules (from the guide)
 
