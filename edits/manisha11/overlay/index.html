@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: J; src: url(fonts/pjs800.woff2); font-weight: 800; }
+@font-face { font-family: J; src: url(fonts/pjs600.woff2); font-weight: 600; }
+:root { --sh: 0 2px 3px rgba(0,0,0,.55), 0 8px 26px rgba(0,0,0,.5); }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 2160px; height: 3840px; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(2); transform-origin: 0 0; font-family: J; color: #fff; }
+.clip { position: absolute; inset: 0; } .layer { position: absolute; inset: 0; }
+.layer > div { position: absolute; }
+.hk { left: 0; top: 310px; width: 1080px; text-align: center; font: 800 86px/1.12 J; text-shadow: var(--sh); }
+.yb { display: inline-block; padding: 2px 20px 8px; border-radius: 18px; background: #FFD43B; color: #111; text-shadow: none; }
+.hs { margin-top: 22px; font: 800 48px/1 J; }
+.dots { left: 0; top: 268px; width: 1080px; display: flex; justify-content: center; gap: 12px; }
+.dots i { width: 44px; height: 12px; border-radius: 6px; background: rgba(255,255,255,.4); }
+.fe { left: 0; top: 430px; width: 1080px; text-align: center; font: 800 70px/1 J; text-shadow: var(--sh); }
+.done { left: 0; top: 305px; width: 1080px; text-align: center; font: 800 40px/1 J; text-shadow: var(--sh); }
+.done s { opacity: .7; font-weight: 600; } .done b { color: #FFD43B; }
+.pair { left: 0; top: 385px; width: 1080px; text-align: center; }
+.pill { display: inline-block; padding: 10px 22px; border-radius: 30px; font: 800 30px/1 J; letter-spacing: 3px; }
+.pill.g { background: rgba(0,0,0,.45); color: #E5E7EB; } .pill.y { background: #FFD43B; color: #111; }
+.t1 { margin-top: 14px; font: 600 66px/1.1 J; color: #F3F4F6; text-shadow: var(--sh); }
+.sk { position: relative; display: inline-block; } .sk i { position: absolute; left: -6px; right: -6px; top: 52%; height: 5px; border-radius: 3px; background: rgba(255,255,255,.95); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.t1.st { text-decoration: line-through; text-decoration-thickness: 5px; opacity: .75; }
+.t2 { margin-top: 18px; font: 800 118px/1.05 J; color: #fff; text-shadow: var(--sh); }
+.yt { margin-bottom: 26px; font: 800 52px/1 J; text-shadow: var(--sh); }
+.cta { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1480px; padding: 16px 32px; border-radius: 40px; background: #FFD43B; color: #111; font: 800 46px/1 J; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.367" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div id="hk" class="clip" data-start="0.000" data-duration="5.933" data-track-index="1"><div class="layer"><div class="hk" id="h1">Simple English ko<br><span class="yb">BETTER</span> banao ✨<div class="hs" id="h2">6 easy upgrades 👇</div></div></div></div>
+<div id="dots" class="clip" data-start="5.933" data-duration="15.633" data-track-index="2"><div class="layer"><div class="dots"><i id="d0"></i><i id="d1"></i><i id="d2"></i><i id="d3"></i><i id="d4"></i><i id="d5"></i></div></div></div>
+<div id="fe" class="clip" data-start="5.933" data-duration="1.740" data-track-index="3"><div class="layer"><div class="fe" id="fe">For example 👇</div></div></div>
+<div id="p0" class="clip" data-start="7.673" data-duration="2.340" data-track-index="4"><div class="layer"><div class="pair"><span class="pill g" id="pg0">😐 BASIC</span><div class="t1"><span class="sk" id="b0">You first<i id="k0"></i></span></div><div style="margin-top:38px"><span class="pill y" id="py0">😎 BETTER</span></div><div class="t2" id="g0">After you</div></div></div></div>
+<div id="dn0" class="clip" data-start="9.963" data-duration="2.390" data-track-index="6"><div class="layer"><div class="done" id="dn0l">✓ <s>You first</s> → <b>After you</b></div></div></div>
+<div id="p1" class="clip" data-start="10.013" data-duration="2.340" data-track-index="4"><div class="layer"><div class="pair"><span class="pill g" id="pg1">😐 BASIC</span><div class="t1"><span class="sk" id="b1">Don't worry<i id="k1"></i></span></div><div style="margin-top:38px"><span class="pill y" id="py1">😎 BETTER</span></div><div class="t2" id="g1">No worries</div></div></div></div>
+<div id="dn1" class="clip" data-start="12.303" data-duration="2.240" data-track-index="6"><div class="layer"><div class="done" id="dn1l">✓ <s>Don't worry</s> → <b>No worries</b></div></div></div>
+<div id="p2" class="clip" data-start="12.353" data-duration="2.190" data-track-index="4"><div class="layer"><div class="pair"><span class="pill g" id="pg2">😐 BASIC</span><div class="t1"><span class="sk" id="b2">I think<i id="k2"></i></span></div><div style="margin-top:38px"><span class="pill y" id="py2">😎 BETTER</span></div><div class="t2" id="g2">I suppose</div></div></div></div>
+<div id="dn2" class="clip" data-start="14.493" data-duration="2.480" data-track-index="6"><div class="layer"><div class="done" id="dn2l">✓ <s>I think</s> → <b>I suppose</b></div></div></div>
+<div id="p3" class="clip" data-start="14.543" data-duration="2.430" data-track-index="4"><div class="layer"><div class="pair"><span class="pill g" id="pg3">😐 BASIC</span><div class="t1"><span class="sk" id="b3">I am busy<i id="k3"></i></span></div><div style="margin-top:38px"><span class="pill y" id="py3">😎 BETTER</span></div><div class="t2" id="g3">I'm tied up</div></div></div></div>
+<div id="dn3" class="clip" data-start="16.923" data-duration="2.480" data-track-index="6"><div class="layer"><div class="done" id="dn3l">✓ <s>I am busy</s> → <b>I'm tied up</b></div></div></div>
+<div id="p4" class="clip" data-start="16.973" data-duration="2.430" data-track-index="4"><div class="layer"><div class="pair"><span class="pill g" id="pg4">😐 BASIC</span><div class="t1"><span class="sk" id="b4">Wait a moment<i id="k4"></i></span></div><div style="margin-top:38px"><span class="pill y" id="py4">😎 BETTER</span></div><div class="t2" id="g4">Just a moment</div></div></div></div>
+<div id="dn4" class="clip" data-start="19.353" data-duration="2.214" data-track-index="6"><div class="layer"><div class="done" id="dn4l">✓ <s>Wait a moment</s> → <b>Just a moment</b></div></div></div>
+<div id="p5" class="clip" data-start="19.403" data-duration="2.164" data-track-index="4"><div class="layer"><div class="pair"><span class="pill g" id="pg5">😐 BASIC</span><div class="t1"><span class="sk" id="b5">I understand<i id="k5"></i></span></div><div style="margin-top:38px"><span class="pill y" id="py5">😎 BETTER</span></div><div class="t2" id="g5">I get it</div></div></div></div>
+<div id="qz" class="clip" data-start="21.567" data-duration="6.900" data-track-index="5"><div class="layer"><div class="pair"><div class="yt" id="qt">YOUR TURN ✍️</div>
+      <span class="pill g" id="qg">😐 BASIC</span><div class="t1 st" id="qb" style="text-decoration-color:rgba(255,255,255,.9)">Be careful</div>
+      <div style="margin-top:38px"><span class="pill y" id="qy">😎 BETTER</span></div><div class="t2" id="qa">❓❓❓</div></div>
+      <div class="cta" id="qc">Comment karo 👇</div></div></div>
+</div></div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#h1 .yb", {scale: 0.85}, {scale: 1, duration: 0.45, ease: "back.out(2.4)"}, 0.05);
+tl.fromTo("#h2", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 4.600);
+tl.to("#h1", {opacity: 0, y: -16, duration: 0.2}, 5.733);
+tl.fromTo("#dots .dots", {opacity: 0}, {opacity: 1, duration: 0.3}, 5.933);
+tl.fromTo("#fe", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 5.983);
+tl.fromTo("#pg0, #b0", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 7.673);
+tl.fromTo("#k0", {scaleX: 0}, {scaleX: 1, duration: 0.25, ease: "power2.out"}, 8.853);
+tl.fromTo("#b0", {opacity: 1}, {opacity: 0.7, duration: 0.25}, 8.853);
+tl.fromTo("#py0", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)"}, 8.883);
+tl.fromTo("#g0", {opacity: 0, scale: 1.25, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 8.943);
+tl.to("#d0", {backgroundColor: "#FFD43B", width: 64, duration: 0.25}, 9.003);
+tl.to("#p0 .pair", {opacity: 0, y: -14, duration: 0.15}, 9.863);
+tl.fromTo("#dn0l", {opacity: 0, y: 40, scale: 1.3}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out"}, 9.963);
+tl.to("#dn0l", {opacity: 0, duration: 0.15}, 12.203);
+tl.fromTo("#pg1, #b1", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 10.013);
+tl.fromTo("#k1", {scaleX: 0}, {scaleX: 1, duration: 0.25, ease: "power2.out"}, 11.013);
+tl.fromTo("#b1", {opacity: 1}, {opacity: 0.7, duration: 0.25}, 11.013);
+tl.fromTo("#py1", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)"}, 11.043);
+tl.fromTo("#g1", {opacity: 0, scale: 1.25, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 11.103);
+tl.to("#d1", {backgroundColor: "#FFD43B", width: 64, duration: 0.25}, 11.163);
+tl.to("#p1 .pair", {opacity: 0, y: -14, duration: 0.15}, 12.203);
+tl.fromTo("#dn1l", {opacity: 0, y: 40, scale: 1.3}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out"}, 12.303);
+tl.to("#dn1l", {opacity: 0, duration: 0.15}, 14.393);
+tl.fromTo("#pg2, #b2", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 12.353);
+tl.fromTo("#k2", {scaleX: 0}, {scaleX: 1, duration: 0.25, ease: "power2.out"}, 13.233);
+tl.fromTo("#b2", {opacity: 1}, {opacity: 0.7, duration: 0.25}, 13.233);
+tl.fromTo("#py2", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)"}, 13.263);
+tl.fromTo("#g2", {opacity: 0, scale: 1.25, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 13.323);
+tl.to("#d2", {backgroundColor: "#FFD43B", width: 64, duration: 0.25}, 13.383);
+tl.to("#p2 .pair", {opacity: 0, y: -14, duration: 0.15}, 14.393);
+tl.fromTo("#dn2l", {opacity: 0, y: 40, scale: 1.3}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out"}, 14.493);
+tl.to("#dn2l", {opacity: 0, duration: 0.15}, 16.823);
+tl.fromTo("#pg3, #b3", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 14.543);
+tl.fromTo("#k3", {scaleX: 0}, {scaleX: 1, duration: 0.25, ease: "power2.out"}, 15.633);
+tl.fromTo("#b3", {opacity: 1}, {opacity: 0.7, duration: 0.25}, 15.633);
+tl.fromTo("#py3", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)"}, 15.663);
+tl.fromTo("#g3", {opacity: 0, scale: 1.25, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 15.723);
+tl.to("#d3", {backgroundColor: "#FFD43B", width: 64, duration: 0.25}, 15.783);
+tl.to("#p3 .pair", {opacity: 0, y: -14, duration: 0.15}, 16.823);
+tl.fromTo("#dn3l", {opacity: 0, y: 40, scale: 1.3}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out"}, 16.923);
+tl.to("#dn3l", {opacity: 0, duration: 0.15}, 19.253);
+tl.fromTo("#pg4, #b4", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 16.973);
+tl.fromTo("#k4", {scaleX: 0}, {scaleX: 1, duration: 0.25, ease: "power2.out"}, 18.033);
+tl.fromTo("#b4", {opacity: 1}, {opacity: 0.7, duration: 0.25}, 18.033);
+tl.fromTo("#py4", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)"}, 18.063);
+tl.fromTo("#g4", {opacity: 0, scale: 1.25, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 18.123);
+tl.to("#d4", {backgroundColor: "#FFD43B", width: 64, duration: 0.25}, 18.183);
+tl.to("#p4 .pair", {opacity: 0, y: -14, duration: 0.15}, 19.253);
+tl.fromTo("#dn4l", {opacity: 0, y: 40, scale: 1.3}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out"}, 19.353);
+tl.to("#dn4l", {opacity: 0, duration: 0.15}, 21.417);
+tl.fromTo("#pg5, #b5", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 19.403);
+tl.fromTo("#k5", {scaleX: 0}, {scaleX: 1, duration: 0.25, ease: "power2.out"}, 20.493);
+tl.fromTo("#b5", {opacity: 1}, {opacity: 0.7, duration: 0.25}, 20.493);
+tl.fromTo("#py5", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)"}, 20.523);
+tl.fromTo("#g5", {opacity: 0, scale: 1.25, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 20.583);
+tl.to("#d5", {backgroundColor: "#FFD43B", width: 64, duration: 0.25}, 20.643);
+tl.to("#p5 .pair", {opacity: 0, y: -14, duration: 0.15}, 21.417);
+tl.fromTo("#qt", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 21.617);
+tl.fromTo("#qg, #qb", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 21.767);
+tl.fromTo("#qy, #qa", {opacity: 0, y: 26, filter: "blur(8px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out"}, 23.067);
+tl.to("#qa", {scale: 1.08, duration: 0.4, yoyo: true, repeat: 7, ease: "sine.inOut"}, 23.567);
+tl.fromTo("#qc", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 25.807);
+  window.__timelines["main"] = tl;
+</script></body></html>

@@ -301,6 +301,19 @@ same designs, no changes in colour scheme, no innovation"), board_opts game HUD 
 - "Make the speaker's face look bright": eq gamma 1.18 + saturation 1.04 (compared with the raw: brighter, not white).
   43 s H.264 CRF 15 = 208 MiB; -14.0 LUFS.
 
+## Manisha 11 "Basic vs Better" (`edits/manisha11`, 6 phrase upgrades + "Be careful" quiz, 2 Dec) + REEL COVERS
+
+Start take + take 2 0:05-0:20 (user) + end take; wide framing punched in (1.40 / 1.28, FACE (0.5,0.18)), no grade.
+- Rejected: a BASIC|BETTER white table at chest ("not liking the edit style"). Approved (board_opts B): one pair at a time,
+  BIG on the wall above her head: grey "😐 BASIC" + phrase (a strike line sweeps across when she says the better one),
+  then a huge white "😎 BETTER" phrase with a yellow pill label; 6 dots; the finished pair stays as a small
+  "✓ basic → better" line under the dots while she says the next pair (she speaks fast: ~1 s per better phrase).
+  Quiz: "YOUR TURN · Be careful → ? ? ? · Comment karo". Plus Jakarta Sans, yellow #FFD43B. 28 s H.264 CRF 15 = 109 MiB.
+- COVERS (user now tests reel covers): `edits/<edit>/cover/` -> 1080 JPG for Instagram + 4K PNG. Pick a frame of the
+  speaker (the user chooses the frame: here take 2 @ 8.7 s), punched in. Cover = the TOPIC as the big title (Anton, one word
+  in a yellow box: "SIMPLE ENGLISH KO BETTER BANAO ✨") + a white card with the QUESTION she asks + "Comment karo 👇"
+  ("'Be careful' ki jagah kya bologe? 🤔"). Keep all text inside the 4:5 grid crop (y 285-1635 of 1920).
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
