@@ -66,7 +66,7 @@ html,body{{margin:0;background:transparent}}*{{box-sizing:border-box}}
 .en{{font:800 54px/1.25 J;text-wrap:balance}}.en b{{display:inline-block;padding:0 14px 4px;border-radius:12px;transform:rotate(-1.5deg)}}
 .hi{{margin-top:12px;font:600 34px/1.25 J;color:#7A5A63}}
 .pola{{left:270px;top:305px;width:540px;padding:14px 14px 18px;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.4)}}
-.pola .f{{width:512px;height:300px;overflow:hidden;border-radius:4px}}.f img{{width:100%;height:100%;object-fit:cover;display:block}}
+.pola .f{{position:relative;width:512px;height:300px;overflow:hidden;border-radius:4px}}.fit{{position:relative;width:100%;height:100%;overflow:hidden;background:#111}}.fit .bl{{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.75)}}.fit .fg{{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}}
 .band{{left:0;right:0;top:0;height:610px;overflow:hidden;border-bottom:8px solid {CRE};box-shadow:0 14px 40px rgba(0,0,0,.4)}}
 .full{{inset:0;overflow:hidden}}.full img{{width:100%;height:100%;object-fit:cover;display:block}}
 .grad{{inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}}
@@ -104,14 +104,15 @@ def overlay(style, preview):
         s0, s1 = win(k)
         chip = f'<div class="c chip" id="ch{k}" style="top:262px">“FULL” · <b>{k + 1}</b>/6</div>'
         card = f'<div class="card" id="cd{k}" style="top:1330px"><div class="en">{en}</div><div class="hi" id="hi{k}">{hi}</div></div>'
-        pic = f'<img src="img/{img}" id="im{k}">'
+        pic = f'<img src="img/{img}" id="im{k}">'  # full-screen cutaway (B): cover is fine there
+        fit = f'<div class="fit"><img class="bl" src="img/{img}"><img class="fg" src="img/{img}" id="im{k}"></div>'  # A/C: whole image, blurred fill (user: objects were cut off)
         if style == "a":
             rot = -3 if k % 2 == 0 else 3
-            inner = chip + f'<div class="pola" id="pf{k}" style="transform:rotate({rot}deg)"><div class="f">{pic}</div></div>' + card
+            inner = chip + f'<div class="pola" id="pf{k}" style="transform:rotate({rot}deg)"><div class="f">{fit}</div></div>' + card
             A(f'tl.fromTo("#pf{k}", {{opacity: 0, scale: 0.6, rotation: {rot * 4}}}, {{opacity: 1, scale: 1, rotation: {rot}, duration: 0.4, ease: "back.out(1.8)"}}, {s0:.3f});')
         elif style == "c":
             dots = '<div class="c dots" style="top:548px">' + "".join(f'<i class="{"on" if j <= k else ""}"></i>' for j in range(6)) + '</div>'
-            inner = f'<div class="band" id="pf{k}">{pic}</div>' + chip + dots + card
+            inner = f'<div class="band" id="pf{k}">{fit}</div>' + chip + dots + card
             A(f'tl.fromTo("#pf{k}", {{y: -620}}, {{y: 0, duration: 0.35, ease: "power3.out"}}, {s0:.3f});')
         else:  # b: full-screen cutaway, back on her (card) shortly after the phrase starts
             cut_end = max(s0 + 1.3, ph + 0.6)
