@@ -359,6 +359,20 @@ sat 1.03 + subtle beauty pass (BEAUTY: 55 % bilateral skin smoothing, light unsh
 - Cover: LEVEL in the blue box + "1 WORD = 3 MEANINGS" + white question card with STRESS / NEXT / ??? chips + pink
   "Comment karo", frame take 5 @ 9.10 s (user: "a little smiling face"), with the lift + subtle beauty pass. 53.6 s H.264 CRF 15 = 220 MiB (smoothing shrinks it), -14.0 LUFS; the bilateral pass slows compose to ~0.1x (9 min).
 
+## Manisha 13 "6 ways to say FULL" (`edits/manisha13`, one 18 s take + 6 user photos, 4 Dec)
+
+`build.py prep|overlay|compose <a|b|c> [--preview]` + `mix.py` (her -13.1 chain, master -0.1 dB -> -14.0 LUFS).
+The user sent one photo per sentence ("attach them where she says the respective thing"). Previews of A polaroid / B
+full-screen cutaway / C photo band on top -> user chose C, after fixes:
+- Show every photo WHOLE (object-fit contain + a blurred copy of the same photo as fill): a wide band with cover-crop cut
+  the glass/hotel sign/bin out ("not showing the main object, resizing has not been done").
+- "Push her a little below to create space for images": her picture moved down 220 stage px (SHIFT, the strip above is
+  her own wall blurred), band 830 px tall; card at y 1385, nudge at 1260 so neither touches her face.
+- Images land exactly when she starts the sentence; the first one is on frame 1 under the hook title (z-index above).
+- "Just end the video as it is": no end screen (TAIL 0.4, last card held), mid-reel follow nudge kept.
+- Berry #B3123F / cream / ink, Anton hook + Plus Jakarta Sans, Hinglish meaning per line. 17.9 s H.264 CRF 15 = 71 MiB.
+- Cover: smiling frame @ 8.05 s moved down like the video, 3x2 collage of the 6 photos with the title, question card.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
