@@ -12,7 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RAW = ROOT / "footage" / "manisha13" / "raw" / "take.mov"
 IMG = ROOT / "footage" / "manisha13" / "img"
-FPS, SR, CLIP, TAIL = 30, 48000, 17.45, 4.4
+FPS, SR, CLIP, TAIL = 30, 48000, 17.45, 0.4  # user, 4 Dec: "just end the video as it is" -> no end screen, short hold
 DUR = CLIP + TAIL
 BER, CRE, INK, PINK = "#B3123F", "#FFF6E9", "#1A1014", "#FF8FA9"
 # (image, sentence start, phrase start, sentence end, English with <b>phrase</b>, Hinglish, phrase for the recap)
@@ -29,7 +29,7 @@ SHIFT = {"c": 220}  # stage px: user, 4 Dec "push manisha a little below to crea
 
 def win(k):
     s0 = 0.0 if k == 0 else S[k][1] - 0.15  # user: the glass image must be there as she says "The glass is" (frame 1)
-    s1 = (S[k + 1][1] - 0.15) if k + 1 < len(S) else CLIP
+    s1 = (S[k + 1][1] - 0.15) if k + 1 < len(S) else (CLIP if TAIL >= 1 else DUR)
     return s0, s1
 
 
@@ -45,10 +45,9 @@ def voice():
 def cues():
     fx = [dict(name="impact-bass-1", t=0.05, lu=-14)]
     for k, s in enumerate(S):
-        fx.append(dict(name="whoosh-short", t=round(win(k)[0] - 0.05, 3), lu=-17))
+        fx.append(dict(name="whoosh-short", t=round(max(0.0, win(k)[0] - 0.05), 3), lu=-17)) if k else None
         fx.append(dict(name="pop", t=s[2], lu=-13))
-    fx += [dict(name="ping", t=NUDGE[0] + 0.1, lu=-16), dict(name="whoosh-short", t=CLIP - 0.05, lu=-15),
-           dict(name="click", t=round(CLIP + 3.0, 3), lu=-14), dict(name="chime", t=round(CLIP + 3.1, 3), lu=-14)]
+    fx += [dict(name="ping", t=NUDGE[0] + 0.1, lu=-16)]
     fx.sort(key=lambda x: x["t"])
     json.dump({"duration": round(DUR, 3), "sfx": fx}, open(HERE / "build" / "cues.json", "w"), indent=1)
 
@@ -140,21 +139,23 @@ def overlay(style, preview):
     clip("nudge", NUDGE[0], NUDGE[1], 5, f'<div class="c cta" id="nd" style="top:{1135 if style != "c" else 1260}px;background:#E1306C">🔔 Follow karo · roz ek English trick</div>')
     A(f'tl.fromTo("#nd", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {NUDGE[0]:.3f});')
     fade("nudge", NUDGE[1])
-    # end screen over her blurred last frame
+    # end screen (recap + comment + follow tap) only when there is a tail for it; user, 4 Dec: "just end the video as it is"
     s = CLIP
-    rows = "".join(f'<div class="r"><img src="img/{x[0]}"><div>{x[6]}<small>{x[5]}</small></div></div>' for x in S)
-    clip("end", s, DUR + 0.1, 6, f'<div class="rec" id="rc"><h3>“FULL” = <span>6 WAYS</span></h3>{rows}</div>'
-         '<div class="c cta" id="c1" style="top:1300px;background:#FFF6E9;color:#1A1014">Apna “full” sentence comment karo 👇</div>'
-         '<div class="c cta" id="fb" style="top:1415px;background:#E1306C">👉 Follow karo · roz ek English trick</div>'
-         '<div id="hd" style="left:700px;top:1460px;font:96px/1 sans-serif">👆</div>')
-    js.extend([f'tl.fromTo("#rc", {{opacity: 0, y: 40, scale: 0.95}}, {{opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)"}}, {s:.3f});',
-               f'tl.fromTo("#rc .r", {{opacity: 0, x: -24}}, {{opacity: 1, x: 0, duration: 0.22, stagger: 0.1}}, {s + 0.25:.3f});',
-               f'tl.fromTo("#c1", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {s + 1.0:.3f});',
-               f'tl.fromTo("#fb", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {s + 1.8:.3f});',
-               f'tl.fromTo("#hd", {{opacity: 0, x: 140, y: 140}}, {{opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}}, {s + 2.4:.3f});',
-               f'tl.to("#fb", {{scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}}, {s + 2.95:.3f});',
-               f'tl.set("#fb", {{textContent: "Following ✓ · see you tomorrow 💖", backgroundColor: "#1A1014"}}, {s + 3.05:.3f});',
-               f'tl.to("#hd", {{opacity: 0, duration: 0.3}}, {s + 3.4:.3f});'])
+    if TAIL >= 1:
+        rows = "".join(f'<div class="r"><img src="img/{x[0]}"><div>{x[6]}<small>{x[5]}</small></div></div>' for x in S)
+        clip("end", s, DUR + 0.1, 6, f'<div class="rec" id="rc"><h3>“FULL” = <span>6 WAYS</span></h3>{rows}</div>'
+             '<div class="c cta" id="c1" style="top:1300px;background:#FFF6E9;color:#1A1014">Apna “full” sentence comment karo 👇</div>'
+             '<div class="c cta" id="fb" style="top:1415px;background:#E1306C">👉 Follow karo · roz ek English trick</div>'
+             '<div id="hd" style="left:700px;top:1460px;font:96px/1 sans-serif">👆</div>')
+        js.extend([f'tl.fromTo("#rc", {{opacity: 0, y: 40, scale: 0.95}}, {{opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)"}}, {s:.3f});',
+                   f'tl.fromTo("#rc .r", {{opacity: 0, x: -24}}, {{opacity: 1, x: 0, duration: 0.22, stagger: 0.1}}, {s + 0.25:.3f});',
+                   f'tl.fromTo("#c1", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {s + 1.0:.3f});',
+                   f'tl.fromTo("#fb", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {s + 1.8:.3f});',
+                   f'tl.fromTo("#hd", {{opacity: 0, x: 140, y: 140}}, {{opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}}, {s + 2.4:.3f});',
+                   f'tl.to("#fb", {{scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}}, {s + 2.95:.3f});',
+                   f'tl.set("#fb", {{textContent: "Following ✓ · see you tomorrow 💖", backgroundColor: "#1A1014"}}, {s + 3.05:.3f});',
+                   f'tl.to("#hd", {{opacity: 0, duration: 0.3}}, {s + 3.4:.3f});'])
+
     page = f'''<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>{CSS}
 #root{{width:{W}px;height:{W * 16 // 9}px}}#stage{{transform:scale({W / 1080})}}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR:.3f}" data-width="{W}" data-height="{W * 16 // 9}" data-fps="30"><div id="stage">
@@ -173,8 +174,8 @@ def compose(style, preview):
     if d:  # move her down by d px; the strip above is her own wall, blurred
         base += f",split[m][n];[n]gblur=sigma={40 * W // 1080}[nb];[m]crop={W}:{H - d}:0:0[mc];[nb][mc]overlay=0:{d}"
     fc = (base + ","
-          f"tpad=stop_mode=clone:stop_duration={TAIL},gblur=sigma={34 if not preview else 17}:enable='gte(t,{CLIP:.3f})',"
-          f"eq=brightness=-0.06:enable='gte(t,{CLIP:.3f})',format=yuv420p[b];[1:v]format=yuva420p[o];[b][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
+          f"tpad=stop_mode=clone:stop_duration={TAIL}," + (f"gblur=sigma={34 if not preview else 17}:enable='gte(t,{CLIP:.3f})',"
+          f"eq=brightness=-0.06:enable='gte(t,{CLIP:.3f})'," if TAIL >= 1 else "") + f"format=yuv420p[b];[1:v]format=yuva420p[o];[b][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
     out = HERE / "renders" / (f"manisha13_{style}_preview.mp4" if preview else f"manisha13_{style}_4k.mp4"); out.parent.mkdir(exist_ok=True)
     enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"] if preview else ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-profile:v", "high", "-level", "5.2"]
     subprocess.run(["ffmpeg", "-v", "error", "-stats", "-y", "-i", str(RAW), "-c:v", "libvpx-vp9", "-i", str(ov), "-i", str(HERE / "build" / "mix.wav"),
