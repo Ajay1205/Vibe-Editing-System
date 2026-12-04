@@ -23,7 +23,8 @@ S = [("1.jpg", 0.00, 1.70, 3.24, "The glass is <b>filled to the brim</b>.", "Gil
      ("2.jpg", 12.46, 13.94, 14.86, "The road is <b>congested</b>.", "Sadak pe bahut traffic jam hai 🚗", "congested"),
      ("6.jpg", 15.14, 16.44, 17.18, "The bin is <b>overflowing</b>.", "Dustbin bhar ke bahar gir raha hai 🗑️", "overflowing")]
 HOOK_END = 1.25
-NUDGE = (12.36, 14.9)  # mid-reel follow nudge (section change past halfway)
+NUDGE = (12.36, 14.9)
+SHIFT = {"c": 220}  # stage px: user, 4 Dec "push manisha a little below to create space for images" (top filled with her blurred wall)  # mid-reel follow nudge (section change past halfway)
 
 
 def win(k):
@@ -67,7 +68,7 @@ html,body{{margin:0;background:transparent}}*{{box-sizing:border-box}}
 .hi{{margin-top:12px;font:600 34px/1.25 J;color:#7A5A63}}
 .pola{{left:270px;top:305px;width:540px;padding:14px 14px 18px;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.4)}}
 .pola .f{{position:relative;width:512px;height:300px;overflow:hidden;border-radius:4px}}.fit{{position:relative;width:100%;height:100%;overflow:hidden;background:#111}}.fit .bl{{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.75)}}.fit .fg{{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}}
-.band{{left:0;right:0;top:0;height:610px;overflow:hidden;border-bottom:8px solid {CRE};box-shadow:0 14px 40px rgba(0,0,0,.4)}}
+.band{{left:0;right:0;top:0;height:var(--bh,610px);overflow:hidden;border-bottom:8px solid {CRE};box-shadow:0 14px 40px rgba(0,0,0,.4)}}
 .full{{inset:0;overflow:hidden}}.full img{{width:100%;height:100%;object-fit:cover;display:block}}
 .grad{{inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}}
 .big{{left:70px;right:70px;top:1250px;text-align:center;font:800 66px/1.25 J;text-wrap:balance}}.big b{{display:inline-block;background:{BER};padding:0 14px 4px;border-radius:12px}}
@@ -112,8 +113,8 @@ def overlay(style, preview):
             A(f'tl.fromTo("#pf{k}", {{opacity: 0, scale: 0.6, rotation: {rot * 4}}}, {{opacity: 1, scale: 1, rotation: {rot}, duration: 0.4, ease: "back.out(1.8)"}}, {s0:.3f});')
         elif style == "c":
             dots = '<div class="c dots" style="top:548px">' + "".join(f'<i class="{"on" if j <= k else ""}"></i>' for j in range(6)) + '</div>'
-            inner = f'<div class="band" id="pf{k}">{fit}</div>' + chip + dots + card
-            A(f'tl.fromTo("#pf{k}", {{y: -620}}, {{y: 0, duration: 0.35, ease: "power3.out"}}, {s0:.3f});')
+            inner = f'<div class="band" id="pf{k}" style="--bh:{610 + SHIFT["c"]}px">{fit}</div>' + chip + dots.replace("top:548px", f"top:{548 + SHIFT['c']}px") + card.replace("top:1330px", "top:1385px")
+            A(f'tl.fromTo("#pf{k}", {{y: -860}}, {{y: 0, duration: 0.35, ease: "power3.out"}}, {s0:.3f});')
         else:  # b: full-screen cutaway, back on her (card) shortly after the phrase starts
             cut_end = max(s0 + 1.3, ph + 0.6)
             big = en.replace("<b>", "<b>")
@@ -133,7 +134,7 @@ def overlay(style, preview):
         A(f'tl.fromTo("#hi{k}", {{opacity: 0}}, {{opacity: 1, duration: 0.3}}, {ph + 0.35:.3f});')
         fade(f"s{k}", s1)
     # mid-reel follow nudge
-    clip("nudge", NUDGE[0], NUDGE[1], 5, f'<div class="c cta" id="nd" style="top:1135px;background:#E1306C">🔔 Follow karo · roz ek English trick</div>')
+    clip("nudge", NUDGE[0], NUDGE[1], 5, f'<div class="c cta" id="nd" style="top:{1135 if style != "c" else 1260}px;background:#E1306C">🔔 Follow karo · roz ek English trick</div>')
     A(f'tl.fromTo("#nd", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {NUDGE[0]:.3f});')
     fade("nudge", NUDGE[1])
     # end screen over her blurred last frame
@@ -164,7 +165,11 @@ window.__timelines["main"] = tl;</script></body></html>'''
 def compose(style, preview):
     W, H = (1080, 1920) if preview else (2160, 3840)
     ov = HERE / "build" / f"overlay_{style}_{W}.webm"
-    fc = (f"[0:v]fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,trim=end={CLIP},setpts=PTS-STARTPTS,"
+    d = round(SHIFT.get(style, 0) * W / 1080)
+    base = f"[0:v]fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,trim=end={CLIP},setpts=PTS-STARTPTS"
+    if d:  # move her down by d px; the strip above is her own wall, blurred
+        base += f",split[m][n];[n]gblur=sigma={40 * W // 1080}[nb];[m]crop={W}:{H - d}:0:0[mc];[nb][mc]overlay=0:{d}"
+    fc = (base + ","
           f"tpad=stop_mode=clone:stop_duration={TAIL},gblur=sigma={34 if not preview else 17}:enable='gte(t,{CLIP:.3f})',"
           f"eq=brightness=-0.06:enable='gte(t,{CLIP:.3f})',format=yuv420p[b];[1:v]format=yuva420p[o];[b][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
     out = HERE / "renders" / (f"manisha13_{style}_preview.mp4" if preview else f"manisha13_{style}_4k.mp4"); out.parent.mkdir(exist_ok=True)
