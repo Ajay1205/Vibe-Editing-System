@@ -96,8 +96,8 @@ def overlay(style, preview):
     fade = lambda cid, t: A(f'tl.to("#{cid} .layer > div", {{opacity: 0, duration: 0.12}}, {t - 0.12:.3f});')
     # hook, readable on frame 1
     clip("hook", 0, HOOK_END, 3, '<div class="c sh stroke" style="top:262px;font:400 124px/1 A">“FULL” KO</div>'
-         f'<div class="c sh stroke" style="top:392px;font:400 124px/1 A"><span style="background:{BER};padding:0 20px;border-radius:14px;-webkit-text-stroke:0">6 TARAH</span> BOLO 🔥</div>'
-         '<div class="c chip" style="top:540px;font-size:32px">Sirf “full” bolna band karo 👀</div>')
+         f'<div class="c sh stroke" style="top:405px;font:400 124px/1 A"><span style="display:inline-block;line-height:1;background:{BER};padding:8px 20px 2px;border-radius:14px;-webkit-text-stroke:0">6 TARAH</span> BOLO 🔥</div>'
+         '<div class="c chip" style="top:560px;font-size:32px">Sirf “full” bolna band karo 👀</div>')
     A('tl.fromTo("#hook .layer > div", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "power2.out"}, 0);')
     fade("hook", HOOK_END)
     for k, (img, s0_, ph, end, en, hi, short) in enumerate(S):
@@ -122,16 +122,17 @@ def overlay(style, preview):
             A(f'tl.fromTo("#bg{k}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}}, {s0 + 0.1:.3f});')
             A(f'tl.fromTo("#bg{k} b", {{scale: 1}}, {{scale: 1.08, duration: 0.15, yoyo: true, repeat: 1}}, {ph:.3f});')
             inner = chip + card
+            A(f'tl.set("#cd{k}", {{opacity: 0}}, {s0:.3f});')
         A(f'tl.fromTo("#im{k}", {{scale: 1.0}}, {{scale: 1.08, duration: {s1 - s0:.3f}, ease: "none"}}, {s0:.3f});')
         clip(f"s{k}", s0, s1, 2, inner)
         A(f'tl.fromTo("#ch{k}", {{opacity: 0, y: -12}}, {{opacity: 1, y: 0, duration: 0.25}}, {s0:.3f});')
-        A(f'tl.fromTo("#cd{k}", {{opacity: 0, y: 40, scale: 0.95}}, {{opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}}, {s0 + 0.08:.3f});')
+        A(f'tl.fromTo("#cd{k}", {{opacity: 0, y: 40, scale: 0.95}}, {{opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}}, {(max(s0 + 1.3, ph + 0.6) if style == "b" else s0 + 0.08):.3f});')
         A(f'tl.fromTo("#cd{k} .en b", {{backgroundColor: "rgba(179,18,63,0)", color: "{INK}", scale: 1}}, {{backgroundColor: "{BER}", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}}, {ph:.3f});')
         A(f'tl.to("#cd{k} .en b", {{scale: 1, duration: 0.2}}, {ph + 0.2:.3f});')
         A(f'tl.fromTo("#hi{k}", {{opacity: 0}}, {{opacity: 1, duration: 0.3}}, {ph + 0.35:.3f});')
         fade(f"s{k}", s1)
     # mid-reel follow nudge
-    clip("nudge", NUDGE[0], NUDGE[1], 5, f'<div class="c cta" id="nd" style="top:1200px;background:#E1306C">🔔 Follow karo · roz ek English trick</div>')
+    clip("nudge", NUDGE[0], NUDGE[1], 5, f'<div class="c cta" id="nd" style="top:1135px;background:#E1306C">🔔 Follow karo · roz ek English trick</div>')
     A(f'tl.fromTo("#nd", {{opacity: 0, scale: 0.6}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {NUDGE[0]:.3f});')
     fade("nudge", NUDGE[1])
     # end screen over her blurred last frame
