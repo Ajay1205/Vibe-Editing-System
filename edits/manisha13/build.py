@@ -28,7 +28,7 @@ SHIFT = {"c": 220}  # stage px: user, 4 Dec "push manisha a little below to crea
 
 
 def win(k):
-    s0 = HOOK_END if k == 0 else S[k][1] - 0.15
+    s0 = 0.0 if k == 0 else S[k][1] - 0.15  # user: the glass image must be there as she says "The glass is" (frame 1)
     s1 = (S[k + 1][1] - 0.15) if k + 1 < len(S) else CLIP
     return s0, s1
 
@@ -58,7 +58,7 @@ CSS = f"""@font-face{{font-family:J;src:url(fonts/pjs800.woff2);font-weight:800}
 html,body{{margin:0;background:transparent}}*{{box-sizing:border-box}}
 #root{{position:relative;overflow:hidden}}
 #stage{{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:J;color:#fff}}
-.clip,.layer{{position:absolute;inset:0}}.layer>div{{position:absolute}}
+.clip,.layer{{position:absolute;inset:0}}#hook,#nudge{{z-index:20}}#end{{z-index:30}}[id^=cut]{{z-index:10}}.layer>div{{position:absolute}}
 .c{{left:0;right:0;margin:0 auto;width:fit-content;text-align:center}}
 .sh{{text-shadow:0 3px 4px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.5)}}
 .stroke{{-webkit-text-stroke:10px {INK};paint-order:stroke fill}}
@@ -112,9 +112,10 @@ def overlay(style, preview):
             inner = chip + f'<div class="pola" id="pf{k}" style="transform:rotate({rot}deg)"><div class="f">{fit}</div></div>' + card
             A(f'tl.fromTo("#pf{k}", {{opacity: 0, scale: 0.6, rotation: {rot * 4}}}, {{opacity: 1, scale: 1, rotation: {rot}, duration: 0.4, ease: "back.out(1.8)"}}, {s0:.3f});')
         elif style == "c":
-            dots = '<div class="c dots" style="top:548px">' + "".join(f'<i class="{"on" if j <= k else ""}"></i>' for j in range(6)) + '</div>'
+            dots = f'<div class="c dots" id="dt{k}" style="top:548px">' + "".join(f'<i class="{"on" if j <= k else ""}"></i>' for j in range(6)) + '</div>'
             inner = f'<div class="band" id="pf{k}" style="--bh:{610 + SHIFT["c"]}px">{fit}</div>' + chip + dots.replace("top:548px", f"top:{548 + SHIFT['c']}px") + card.replace("top:1330px", "top:1385px")
-            A(f'tl.fromTo("#pf{k}", {{y: -860}}, {{y: 0, duration: 0.35, ease: "power3.out"}}, {s0:.3f});')
+            if k:  # the first image is already in place on frame 1, under the hook title
+                A(f'tl.fromTo("#pf{k}", {{y: -860}}, {{y: 0, duration: 0.35, ease: "power3.out"}}, {s0:.3f});')
         else:  # b: full-screen cutaway, back on her (card) shortly after the phrase starts
             cut_end = max(s0 + 1.3, ph + 0.6)
             big = en.replace("<b>", "<b>")
@@ -127,7 +128,9 @@ def overlay(style, preview):
             A(f'tl.set("#cd{k}", {{opacity: 0}}, {s0:.3f});')
         A(f'tl.fromTo("#im{k}", {{scale: 1.0}}, {{scale: 1.08, duration: {s1 - s0:.3f}, ease: "none"}}, {s0:.3f});')
         clip(f"s{k}", s0, s1, 2, inner)
-        A(f'tl.fromTo("#ch{k}", {{opacity: 0, y: -12}}, {{opacity: 1, y: 0, duration: 0.25}}, {s0:.3f});')
+        A(f'tl.fromTo("#ch{k}", {{opacity: 0, y: -12}}, {{opacity: 1, y: 0, duration: 0.25}}, {(HOOK_END if k == 0 else s0):.3f});')
+        A(f'tl.set("#dt{k}", {{opacity: 0}}, 0);') if (k == 0 and style == "c") else None
+        A(f'tl.to("#dt{k}", {{opacity: 1, duration: 0.25}}, {HOOK_END:.3f});') if (k == 0 and style == "c") else None
         A(f'tl.fromTo("#cd{k}", {{opacity: 0, y: 40, scale: 0.95}}, {{opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}}, {(max(s0 + 1.3, ph + 0.6) if style == "b" else s0 + 0.08):.3f});')
         A(f'tl.fromTo("#cd{k} .en b", {{backgroundColor: "rgba(179,18,63,0)", color: "{INK}", scale: 1}}, {{backgroundColor: "{BER}", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}}, {ph:.3f});')
         A(f'tl.to("#cd{k} .en b", {{scale: 1, duration: 0.2}}, {ph + 0.2:.3f});')
