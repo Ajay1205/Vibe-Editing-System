@@ -66,3 +66,4 @@ edits/*/board_opts/img/
 edits/*/overlay_*/fonts/
 edits/*/overlay_*/vendor/
 edits/*/overlay_*/img/
+edits/*/overlay_*/.hyperframes/
