@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:J;src:url(fonts/pjs800.woff2);font-weight:800}@font-face{font-family:J;src:url(fonts/pjs600.woff2);font-weight:600}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;background:transparent}*{box-sizing:border-box}
+#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:J;color:#fff}
+.clip,.layer{position:absolute;inset:0}.layer>div{position:absolute}
+.c{left:0;right:0;margin:0 auto;width:fit-content;text-align:center}
+.sh{text-shadow:0 3px 4px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.5)}
+.stroke{-webkit-text-stroke:10px #1A1014;paint-order:stroke fill}
+.chip{padding:10px 22px;border-radius:24px;background:#1A1014;font:800 28px/1 J;letter-spacing:3px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.chip b{color:#FF8FA9}
+.card{left:70px;right:70px;padding:26px 30px;border-radius:30px;background:#FFF6E9;color:#1A1014;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.en{font:800 54px/1.25 J;text-wrap:balance}.en b{display:inline-block;padding:0 14px 4px;border-radius:12px;transform:rotate(-1.5deg)}
+.hi{margin-top:12px;font:600 34px/1.25 J;color:#7A5A63}
+.pola{left:270px;top:305px;width:540px;padding:14px 14px 18px;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.pola .f{width:512px;height:300px;overflow:hidden;border-radius:4px}.f img{width:100%;height:100%;object-fit:cover;display:block}
+.band{left:0;right:0;top:0;height:610px;overflow:hidden;border-bottom:8px solid #FFF6E9;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.full{inset:0;overflow:hidden}.full img{width:100%;height:100%;object-fit:cover;display:block}
+.grad{inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}
+.big{left:70px;right:70px;top:1250px;text-align:center;font:800 66px/1.25 J;text-wrap:balance}.big b{display:inline-block;background:#B3123F;padding:0 14px 4px;border-radius:12px}
+.dots{display:flex;gap:10px}.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.5)}.dots i.on{background:#FF8FA9}
+.cta{padding:22px 40px;border-radius:44px;font:800 44px/1 J;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.rec{left:70px;right:70px;top:270px;padding:22px 26px;border-radius:30px;background:#FFF6E9;color:#1A1014;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.rec h3{margin:0 0 10px;text-align:center;font:400 64px/1 A}.rec h3 span{background:#B3123F;color:#fff;padding:0 14px;border-radius:10px}
+.rec .r{display:flex;align-items:center;gap:18px;padding:9px 0;border-top:2px solid #EADCCB;font:800 40px/1.1 J}
+.rec .r img{width:92px;height:70px;object-fit:cover;border-radius:10px}.rec .r small{display:block;font:600 26px/1.2 J;color:#7A5A63}
+
+#root{width:1080px;height:1920px}#stage{transform:scale(1.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.850" data-width="1080" data-height="1920" data-fps="30"><div id="stage">
+<div id="hook" class="clip" data-start="0.000" data-duration="1.250" data-track-index="3"><div class="layer"><div class="c sh stroke" style="top:262px;font:400 124px/1 A">“FULL” KO</div><div class="c sh stroke" style="top:392px;font:400 124px/1 A"><span style="background:#B3123F;padding:0 20px;border-radius:14px;-webkit-text-stroke:0">6 TARAH</span> BOLO 🔥</div><div class="c chip" style="top:540px;font-size:32px">Sirf “full” bolna band karo 👀</div></div></div>
+<div id="s0" class="clip" data-start="1.250" data-duration="2.220" data-track-index="2"><div class="layer"><div class="c chip" id="ch0" style="top:262px">“FULL” · <b>1</b>/6</div><div class="pola" id="pf0" style="transform:rotate(-3deg)"><div class="f"><img src="img/1.jpg" id="im0"></div></div><div class="card" id="cd0" style="top:1330px"><div class="en">The glass is <b>filled to the brim</b>.</div><div class="hi" id="hi0">Gilaas muh tak bhara hua hai 🥛</div></div></div></div>
+<div id="s1" class="clip" data-start="3.470" data-duration="2.960" data-track-index="2"><div class="layer"><div class="c chip" id="ch1" style="top:262px">“FULL” · <b>2</b>/6</div><div class="pola" id="pf1" style="transform:rotate(3deg)"><div class="f"><img src="img/5.jpg" id="im1"></div></div><div class="card" id="cd1" style="top:1330px"><div class="en">The train is <b>fully packed</b>.</div><div class="hi" id="hi1">Train khachakhach bhari hui hai 🚇</div></div></div></div>
+<div id="s2" class="clip" data-start="6.430" data-duration="2.980" data-track-index="2"><div class="layer"><div class="c chip" id="ch2" style="top:262px">“FULL” · <b>3</b>/6</div><div class="pola" id="pf2" style="transform:rotate(-3deg)"><div class="f"><img src="img/3.jpg" id="im2"></div></div><div class="card" id="cd2" style="top:1330px"><div class="en">The stadium is <b>at capacity</b>.</div><div class="hi" id="hi2">Stadium poora bhar chuka hai 🏟️</div></div></div></div>
+<div id="s3" class="clip" data-start="9.410" data-duration="2.900" data-track-index="2"><div class="layer"><div class="c chip" id="ch3" style="top:262px">“FULL” · <b>4</b>/6</div><div class="pola" id="pf3" style="transform:rotate(3deg)"><div class="f"><img src="img/4.jpg" id="im3"></div></div><div class="card" id="cd3" style="top:1330px"><div class="en">The hotel is <b>completely booked</b>.</div><div class="hi" id="hi3">Hotel mein ek bhi room khaali nahi 🏨</div></div></div></div>
+<div id="s4" class="clip" data-start="12.310" data-duration="2.680" data-track-index="2"><div class="layer"><div class="c chip" id="ch4" style="top:262px">“FULL” · <b>5</b>/6</div><div class="pola" id="pf4" style="transform:rotate(-3deg)"><div class="f"><img src="img/2.jpg" id="im4"></div></div><div class="card" id="cd4" style="top:1330px"><div class="en">The road is <b>congested</b>.</div><div class="hi" id="hi4">Sadak pe bahut traffic jam hai 🚗</div></div></div></div>
+<div id="s5" class="clip" data-start="14.990" data-duration="2.460" data-track-index="2"><div class="layer"><div class="c chip" id="ch5" style="top:262px">“FULL” · <b>6</b>/6</div><div class="pola" id="pf5" style="transform:rotate(3deg)"><div class="f"><img src="img/6.jpg" id="im5"></div></div><div class="card" id="cd5" style="top:1330px"><div class="en">The bin is <b>overflowing</b>.</div><div class="hi" id="hi5">Dustbin bhar ke bahar gir raha hai 🗑️</div></div></div></div>
+<div id="nudge" class="clip" data-start="12.360" data-duration="2.540" data-track-index="5"><div class="layer"><div class="c cta" id="nd" style="top:1200px;background:#E1306C">🔔 Follow karo · roz ek English trick</div></div></div>
+<div id="end" class="clip" data-start="17.450" data-duration="4.500" data-track-index="6"><div class="layer"><div class="rec" id="rc"><h3>“FULL” = <span>6 WAYS</span></h3><div class="r"><img src="img/1.jpg"><div>filled to the brim<small>Gilaas muh tak bhara hua hai 🥛</small></div></div><div class="r"><img src="img/5.jpg"><div>fully packed<small>Train khachakhach bhari hui hai 🚇</small></div></div><div class="r"><img src="img/3.jpg"><div>at capacity<small>Stadium poora bhar chuka hai 🏟️</small></div></div><div class="r"><img src="img/4.jpg"><div>completely booked<small>Hotel mein ek bhi room khaali nahi 🏨</small></div></div><div class="r"><img src="img/2.jpg"><div>congested<small>Sadak pe bahut traffic jam hai 🚗</small></div></div><div class="r"><img src="img/6.jpg"><div>overflowing<small>Dustbin bhar ke bahar gir raha hai 🗑️</small></div></div></div><div class="c cta" id="c1" style="top:1300px;background:#FFF6E9;color:#1A1014">Apna “full” sentence comment karo 👇</div><div class="c cta" id="fb" style="top:1415px;background:#E1306C">👉 Follow karo · roz ek English trick</div><div id="hd" style="left:700px;top:1460px;font:96px/1 sans-serif">👆</div></div></div>
+</div></div><script>window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.fromTo("#hook .layer > div", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "power2.out"}, 0);
+tl.to("#hook .layer > div", {opacity: 0, duration: 0.12}, 1.130);
+tl.fromTo("#pf0", {opacity: 0, scale: 0.6, rotation: -12}, {opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(1.8)"}, 1.250);
+tl.fromTo("#im0", {scale: 1.0}, {scale: 1.08, duration: 2.220, ease: "none"}, 1.250);
+tl.fromTo("#ch0", {opacity: 0, y: -12}, {opacity: 1, y: 0, duration: 0.25}, 1.250);
+tl.fromTo("#cd0", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}, 1.330);
+tl.fromTo("#cd0 .en b", {backgroundColor: "rgba(179,18,63,0)", color: "#1A1014", scale: 1}, {backgroundColor: "#B3123F", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 1.700);
+tl.to("#cd0 .en b", {scale: 1, duration: 0.2}, 1.900);
+tl.fromTo("#hi0", {opacity: 0}, {opacity: 1, duration: 0.3}, 2.050);
+tl.to("#s0 .layer > div", {opacity: 0, duration: 0.12}, 3.350);
+tl.fromTo("#pf1", {opacity: 0, scale: 0.6, rotation: 12}, {opacity: 1, scale: 1, rotation: 3, duration: 0.4, ease: "back.out(1.8)"}, 3.470);
+tl.fromTo("#im1", {scale: 1.0}, {scale: 1.08, duration: 2.960, ease: "none"}, 3.470);
+tl.fromTo("#ch1", {opacity: 0, y: -12}, {opacity: 1, y: 0, duration: 0.25}, 3.470);
+tl.fromTo("#cd1", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}, 3.550);
+tl.fromTo("#cd1 .en b", {backgroundColor: "rgba(179,18,63,0)", color: "#1A1014", scale: 1}, {backgroundColor: "#B3123F", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 4.840);
+tl.to("#cd1 .en b", {scale: 1, duration: 0.2}, 5.040);
+tl.fromTo("#hi1", {opacity: 0}, {opacity: 1, duration: 0.3}, 5.190);
+tl.to("#s1 .layer > div", {opacity: 0, duration: 0.12}, 6.310);
+tl.fromTo("#pf2", {opacity: 0, scale: 0.6, rotation: -12}, {opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(1.8)"}, 6.430);
+tl.fromTo("#im2", {scale: 1.0}, {scale: 1.08, duration: 2.980, ease: "none"}, 6.430);
+tl.fromTo("#ch2", {opacity: 0, y: -12}, {opacity: 1, y: 0, duration: 0.25}, 6.430);
+tl.fromTo("#cd2", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}, 6.510);
+tl.fromTo("#cd2 .en b", {backgroundColor: "rgba(179,18,63,0)", color: "#1A1014", scale: 1}, {backgroundColor: "#B3123F", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 7.940);
+tl.to("#cd2 .en b", {scale: 1, duration: 0.2}, 8.140);
+tl.fromTo("#hi2", {opacity: 0}, {opacity: 1, duration: 0.3}, 8.290);
+tl.to("#s2 .layer > div", {opacity: 0, duration: 0.12}, 9.290);
+tl.fromTo("#pf3", {opacity: 0, scale: 0.6, rotation: 12}, {opacity: 1, scale: 1, rotation: 3, duration: 0.4, ease: "back.out(1.8)"}, 9.410);
+tl.fromTo("#im3", {scale: 1.0}, {scale: 1.08, duration: 2.900, ease: "none"}, 9.410);
+tl.fromTo("#ch3", {opacity: 0, y: -12}, {opacity: 1, y: 0, duration: 0.25}, 9.410);
+tl.fromTo("#cd3", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}, 9.490);
+tl.fromTo("#cd3 .en b", {backgroundColor: "rgba(179,18,63,0)", color: "#1A1014", scale: 1}, {backgroundColor: "#B3123F", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 10.860);
+tl.to("#cd3 .en b", {scale: 1, duration: 0.2}, 11.060);
+tl.fromTo("#hi3", {opacity: 0}, {opacity: 1, duration: 0.3}, 11.210);
+tl.to("#s3 .layer > div", {opacity: 0, duration: 0.12}, 12.190);
+tl.fromTo("#pf4", {opacity: 0, scale: 0.6, rotation: -12}, {opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(1.8)"}, 12.310);
+tl.fromTo("#im4", {scale: 1.0}, {scale: 1.08, duration: 2.680, ease: "none"}, 12.310);
+tl.fromTo("#ch4", {opacity: 0, y: -12}, {opacity: 1, y: 0, duration: 0.25}, 12.310);
+tl.fromTo("#cd4", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}, 12.390);
+tl.fromTo("#cd4 .en b", {backgroundColor: "rgba(179,18,63,0)", color: "#1A1014", scale: 1}, {backgroundColor: "#B3123F", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 13.940);
+tl.to("#cd4 .en b", {scale: 1, duration: 0.2}, 14.140);
+tl.fromTo("#hi4", {opacity: 0}, {opacity: 1, duration: 0.3}, 14.290);
+tl.to("#s4 .layer > div", {opacity: 0, duration: 0.12}, 14.870);
+tl.fromTo("#pf5", {opacity: 0, scale: 0.6, rotation: 12}, {opacity: 1, scale: 1, rotation: 3, duration: 0.4, ease: "back.out(1.8)"}, 14.990);
+tl.fromTo("#im5", {scale: 1.0}, {scale: 1.08, duration: 2.460, ease: "none"}, 14.990);
+tl.fromTo("#ch5", {opacity: 0, y: -12}, {opacity: 1, y: 0, duration: 0.25}, 14.990);
+tl.fromTo("#cd5", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)"}, 15.070);
+tl.fromTo("#cd5 .en b", {backgroundColor: "rgba(179,18,63,0)", color: "#1A1014", scale: 1}, {backgroundColor: "#B3123F", color: "#ffffff", scale: 1.08, duration: 0.2, ease: "back.out(3)"}, 16.440);
+tl.to("#cd5 .en b", {scale: 1, duration: 0.2}, 16.640);
+tl.fromTo("#hi5", {opacity: 0}, {opacity: 1, duration: 0.3}, 16.790);
+tl.to("#s5 .layer > div", {opacity: 0, duration: 0.12}, 17.330);
+tl.fromTo("#nd", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 12.360);
+tl.to("#nudge .layer > div", {opacity: 0, duration: 0.12}, 14.780);
+tl.fromTo("#rc", {opacity: 0, y: 40, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)"}, 17.450);
+tl.fromTo("#rc .r", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.22, stagger: 0.1}, 17.700);
+tl.fromTo("#c1", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 18.450);
+tl.fromTo("#fb", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 19.250);
+tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}, 19.850);
+tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 20.400);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow 💖", backgroundColor: "#1A1014"}, 20.500);
+tl.to("#hd", {opacity: 0, duration: 0.3}, 20.850);
+window.__timelines["main"] = tl;</script></body></html>
