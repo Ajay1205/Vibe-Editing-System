@@ -266,7 +266,7 @@ def panel(o, st):
             "d": ('background:#000', '<i id="pfade" style="position:absolute;left:0;right:0;bottom:-110px;height:110px;opacity:0;background:linear-gradient(#000,rgba(0,0,0,0))"></i>'),
             "r": ('background-color:#FBF3E8;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);'
                   'background-size:44px 44px;border-bottom:8px solid #F26B1D', '')}[st]
-    o.clip("pnlc", 0, DUR + 0.1, 1, f'<div id="pnl" style="left:0;right:0;top:0;height:0;overflow:visible;{look[0]}">{look[1]}</div>')
+    o.clip("pnlc", 0, DUR + 0.1, 1, f'<div id="pnl" style="left:0;right:0;top:0;height:0;overflow:{"visible" if st == "d" else "hidden"};{look[0]}">{look[1]}</div>')
     o.a(f'tl.to("#pnl", {{height: {PANEL_H}, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {PUSH_IN:.3f});')
     o.a(f'tl.to("#pnl", {{height: 0, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {CLIP:.3f});')
     if st == "d":
