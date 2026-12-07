@@ -209,7 +209,8 @@ PUSH_IN, PUSH_DUR = None, 0.45             # set after B (panel slides in on the
 CANVAS = {"c": "0xBBF7D0", "d": "0x000000", "r": "0xFBF3E8"}
 D_SHIFT = 380
 STG = 380          # top of the scene box (stage px); header/chips at 262, labels at 330
-PUSH_IN = B["q_reveal"] - 0.15
+PUSH_IN = B["q_reveal"] - 0.15                     # the answer moment (train drives on)
+PUSH_AT = {"c": PUSH_IN, "d": 0.05, "r": 0.05}   # user, 7 Dec: in D and R the panel pushes her down right at the start
 WHL = 'position:absolute;width:{d}px;height:{d}px;border-radius:50%;background:#111827;border:{b}px solid #9CA3AF;top:{t}px;left:{l}px'
 
 
@@ -267,10 +268,10 @@ def panel(o, st):
             "r": ('background-color:#FBF3E8;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);'
                   'background-size:44px 44px;border-bottom:8px solid #F26B1D', '')}[st]
     o.clip("pnlc", 0, DUR + 0.1, 1, f'<div id="pnl" style="left:0;right:0;top:0;height:0;overflow:{"visible" if st == "d" else "hidden"};{look[0]}">{look[1]}</div>')
-    o.a(f'tl.to("#pnl", {{height: {PANEL_H}, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {PUSH_IN:.3f});')
+    o.a(f'tl.to("#pnl", {{height: {PANEL_H}, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {PUSH_AT[st]:.3f});')
     o.a(f'tl.to("#pnl", {{height: 0, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {CLIP:.3f});')
     if st == "d":
-        o.a(f'tl.to("#pfade", {{opacity: 1, duration: 0.2}}, {PUSH_IN + 0.1:.3f});'); o.a(f'tl.to("#pfade", {{opacity: 0, duration: 0.2}}, {CLIP:.3f});')
+        o.a(f'tl.to("#pfade", {{opacity: 1, duration: 0.2}}, {PUSH_AT[st] + 0.1:.3f});'); o.a(f'tl.to("#pfade", {{opacity: 0, duration: 0.2}}, {CLIP:.3f});')
 
 
 def drive_in(o, vid, t, frm=1100):
@@ -322,16 +323,20 @@ def story(o, st):
         o.a(f'tl.fromTo("#ksb{k}", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.15}}, {a:.3f});')
     # ---- hook (her full screen, question above her head); on the answer the panel pushes in and the train drives on
     t1 = E[1]["start"]
-    hsh = "text-shadow:0 3px 4px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5);"
+    onp = PUSH_AT[st] < 1
+    hsh = "" if onp else "text-shadow:0 3px 4px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5);"
+    hcol = th["text"] if onp else "#fff"
     o.clip("hook", 0, t1, 3,
-           f'<div class="c" style="top:{330 if st != "c" else 262}px;font:800 92px/1.1 J;color:#fff;white-space:nowrap;{hsh}" id="hq">I am <span style="color:#FDE68A">____</span> the train. 🚆</div>'
-           f'<div class="c" id="hopts" style="top:{465 if st != "c" else 400}px;display:flex;gap:40px;align-items:center"><div id="oin" style="position:relative;padding:12px 46px;border-radius:24px;background:{IN};color:#fff;font:800 76px/1 J">in'
+           f'<div class="c" style="top:{385 if onp else 262}px;font:800 92px/1.1 J;color:{hcol};white-space:nowrap;{hsh}" id="hq">I am <span style="color:{"#FDE68A" if not onp or st == "d" else IN}">____</span> the train. 🚆</div>'
+           f'<div class="c" id="hopts" style="top:{545 if onp else 400}px;display:flex;gap:40px;align-items:center"><div id="oin" style="position:relative;padding:12px 46px;border-radius:24px;background:{IN};color:#fff;font:800 76px/1 J">in'
            '<svg id="rg" style="position:absolute;left:-34px;top:-30px;overflow:visible;opacity:0" width="220" height="160"><ellipse cx="110" cy="80" rx="104" ry="68" fill="none" stroke="#EF4444" stroke-width="8" stroke-dasharray="560" stroke-dashoffset="560" transform="rotate(-8 110 80)"/></svg></div>'
            f'<div id="oon" style="padding:12px 46px;border-radius:24px;background:{ON};color:{"#111" if st == "d" else "#fff"};font:800 76px/1 J">on</div>'
            f'<div id="gal" style="font:800 44px/1 J;color:#fff;background:#EF4444;padding:10px 18px;border-radius:14px;opacity:0">✕ Galat</div></div>'
            + veh("train", "hv") + say("hs", 705, f'I am {onw()} the train. 🚆') +
            '<div class="c" id="sahi" style="top:810px;padding:10px 24px;border-radius:16px;background:#22C55E;color:#052e16;font:800 42px/1 J;opacity:0">✓ Sahi! khade + walk = ON</div>')
     o.a('tl.set(["#hv", "#hs"], {opacity: 0}, 0);')
+    if onp:  # the question lands on the panel once it has slid in
+        o.a(f'tl.fromTo(["#hq", "#hopts"], {{opacity: 0, y: -20}}, {{opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}}, {PUSH_AT[st] + 0.3:.3f});')
     o.a(f'tl.fromTo("#oin", {{scale: 1}}, {{scale: 1.15, duration: 0.15, yoyo: true, repeat: 1}}, {B["q_opts_in"]:.3f});')
     o.a(f'tl.fromTo("#oon", {{scale: 1}}, {{scale: 1.15, duration: 0.15, yoyo: true, repeat: 1}}, {B["q_opts_on"]:.3f});')
     o.a(f'tl.set("#rg", {{opacity: 1}}, {B["q_most_in"] - 0.01:.3f});'); o.a(f'tl.to("#rg ellipse", {{attr: {{"stroke-dashoffset": 0}}, duration: 0.45, ease: "power2.out"}}, {B["q_most_in"]:.3f});')
@@ -484,11 +489,11 @@ window.__timelines["main"] = tl;</script></body></html>'''
     (od / "index.html").write_text(page)
 
 
-def push_expr(d):
+def push_expr(d, t0):
     """y offset (px) of her picture: 0 -> d when the panel slides in (PUSH_IN), back to 0 at CLIP; smoothstep like power2.inOut."""
-    u = f"((t-{PUSH_IN:.3f})/{PUSH_DUR})"; v = f"((t-{CLIP:.3f})/{PUSH_DUR})"
+    u = f"((t-{t0:.3f})/{PUSH_DUR})"; v = f"((t-{CLIP:.3f})/{PUSH_DUR})"
     ss = lambda x: f"(3*{x}*{x}-2*{x}*{x}*{x})"
-    return (f"if(lt(t,{PUSH_IN:.3f}),0,if(lt(t,{PUSH_IN + PUSH_DUR:.3f}),{d}*{ss(u)},if(lt(t,{CLIP:.3f}),{d},"
+    return (f"if(lt(t,{t0:.3f}),0,if(lt(t,{t0 + PUSH_DUR:.3f}),{d}*{ss(u)},if(lt(t,{CLIP:.3f}),{d},"
             f"if(lt(t,{CLIP + PUSH_DUR:.3f}),{d}*(1-{ss(v)}),0))))")
 
 
@@ -504,7 +509,7 @@ def compose(style, preview):
     if style in SHIFT:
         d = round(SHIFT[style] * W / 1080)
         fc = (";".join(parts) + f";{vid}[her];color=c={CANVAS[style]}:s={W}x{H}:r={FPS}:d={DUR:.3f}[cv];"
-              f"[cv][her]overlay=x=0:y='{push_expr(d)}':eval=frame,format=yuv420p[b]")
+              f"[cv][her]overlay=x=0:y='{push_expr(d, PUSH_AT[style])}':eval=frame,format=yuv420p[b]")
     else:
         fc = ";".join(parts) + f";{vid},format=yuv420p[b]"
     fc += f";[{k}:v]format=yuva420p[o];[b][o]overlay=0:0:format=yuv420,format=yuv420p[v]"
