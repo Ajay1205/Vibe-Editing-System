@@ -200,83 +200,187 @@ def quiz_generic(o, title_top=262):
     o.a(f'tl.to("#quiz .layer > div", {{opacity: 0, duration: 0.2}}, {CLIP:.3f});')
 
 
-# ---------------- style C: picture it ----------------
-def train_svg(wid="tr"):
-    win = "".join(f'<i style="position:absolute;top:26px;left:{40 + j * 150}px;width:110px;height:70px;border-radius:14px;background:#DBEAFE"></i>' for j in range(6))
-    wheels = "".join(f'<i class="wh" style="position:absolute;top:240px;left:{90 + j * 230}px;width:54px;height:54px;border-radius:50%;background:#111827;border:8px solid #9CA3AF"></i>' for j in range(4))
-    return (f'<div class="c" id="{wid}" style="top:270px;width:960px;height:330px">'
-            f'<div style="position:absolute;left:0;right:0;top:40px;height:220px;border-radius:44px 44px 18px 18px;background:{ONC};box-shadow:0 16px 40px rgba(0,0,0,.35)">{win}'
-            '<div style="position:absolute;left:24px;right:24px;bottom:34px;height:8px;border-radius:4px;background:#fff"></div></div>'
-            f'<div id="{wid}p1" style="position:absolute;left:150px;top:120px;font:130px/1 sans-serif">🧍</div><div id="{wid}p2" style="position:absolute;left:420px;top:120px;font:130px/1 sans-serif">🚶</div>'
-            f'<div id="{wid}on" style="position:absolute;right:50px;top:110px;padding:10px 26px;border-radius:18px;background:#fff;color:{ONC};font:400 90px/1 A">ON</div>{wheels}</div>')
+# ---------------- animated story shared by C / D / R (user, 7 Dec: "add more animations, make it explanatory") ----------------
+# Her picture moves down SHIFT px so the top of the screen is a stage; drawn vehicles act out the rule as she says it:
+# people stand + walk inside big vehicles (ON), in a small car the person can only sit and bumps the roof if they stand (IN).
+SHIFT = {"c": 380, "d": 380, "r": 380}
+D_SHIFT = 380
+STG = 380          # top of the scene box (stage px); header/chips at 262, labels at 330
+WHL = 'position:absolute;width:{d}px;height:{d}px;border-radius:50%;background:#111827;border:{b}px solid #9CA3AF;top:{t}px;left:{l}px'
 
 
-def car_svg(wid="car"):
-    return (f'<div class="c" id="{wid}" style="top:280px;width:700px;height:320px">'
-            f'<div style="position:absolute;left:150px;right:150px;top:30px;height:120px;border-radius:70px 70px 0 0;background:{INC}"></div>'
-            '<div style="position:absolute;left:190px;top:52px;width:150px;height:90px;border-radius:40px 10px 0 0;background:#FFEDD5"></div>'
-            '<div style="position:absolute;left:360px;top:52px;width:150px;height:90px;border-radius:10px 40px 0 0;background:#FFEDD5"></div>'
-            f'<div id="{wid}p" style="position:absolute;left:220px;top:52px;font:100px/1 sans-serif">🧑</div>'
-            f'<div style="position:absolute;left:40px;right:40px;top:140px;height:110px;border-radius:30px;background:{INC};box-shadow:0 16px 40px rgba(0,0,0,.35)"></div>'
-            f'<div id="{wid}in" style="position:absolute;right:80px;top:150px;padding:8px 24px;border-radius:16px;background:#fff;color:{INC};font:400 84px/1 A">IN</div>'
-            '<i style="position:absolute;left:110px;top:220px;width:80px;height:80px;border-radius:50%;background:#111827;border:12px solid #9CA3AF"></i>'
-            '<i style="position:absolute;right:110px;top:220px;width:80px;height:80px;border-radius:50%;background:#111827;border:12px solid #9CA3AF"></i></div>')
+def veh(kind, vid, top=None):
+    """A drawn vehicle 900x300 (centred), with a person inside. Walker id {vid}w, stander {vid}s, sitter {vid}p, wheels .wh."""
+    P = lambda i, x, y, e, sz=120: f'<div id="{vid}{i}" style="position:absolute;left:{x}px;top:{y}px;font:{sz}px/1 sans-serif">{e}</div>'
+    W = lambda l, t, d=56, b=9: f'<i class="wh" style="{WHL.format(d=d, b=b, t=t, l=l)}"></i>'
+    win = lambda n, x0, step, top, w, h, r=14, c="#DBEAFE": "".join(f'<i style="position:absolute;top:{top}px;left:{x0 + j * step}px;width:{w}px;height:{h}px;border-radius:{r}px;background:{c}"></i>' for j in range(n))
+    if kind == "train":
+        body = (f'<div style="position:absolute;left:0;width:900px;top:40px;height:200px;border-radius:40px 90px 18px 18px;background:#2563EB;box-shadow:0 16px 40px rgba(0,0,0,.35)">'
+                f'{win(5, 40, 160, 24, 120, 70)}<i style="position:absolute;left:24px;right:24px;bottom:30px;height:8px;border-radius:4px;background:#fff"></i></div>'
+                + "".join(W(80 + j * 220, 222) for j in range(4)) + P("s", 120, 112, "🧍") + P("w", 330, 112, "🚶"))
+    elif kind == "bus":
+        body = (f'<div style="position:absolute;left:70px;width:760px;top:30px;height:220px;border-radius:34px;background:#FACC15;box-shadow:0 16px 40px rgba(0,0,0,.35)">'
+                f'{win(4, 30, 150, 26, 120, 80, 12, "#FEF9C3")}<i style="position:absolute;left:640px;top:26px;width:90px;height:170px;border-radius:10px;background:#FEF3C7"></i>'
+                '<i style="position:absolute;left:20px;right:20px;bottom:26px;height:8px;border-radius:4px;background:#fff"></i></div>'
+                + W(170, 222, 70, 12) + W(640, 222, 70, 12) + P("s", 150, 100, "🧍") + P("w", 330, 100, "🚶"))
+    elif kind == "plane":
+        body = ('<div style="position:absolute;left:40px;top:0;width:0;height:0;border-left:70px solid transparent;border-right:40px solid transparent;border-bottom:110px solid #93C5FD"></div>'
+                '<div style="position:absolute;left:20px;width:860px;top:90px;height:150px;border-radius:70px 120px 120px 50px;background:#F1F5F9;box-shadow:0 16px 40px rgba(0,0,0,.35)">'
+                f'{win(9, 150, 72, 26, 40, 40, 20, "#93C5FD")}<i style="position:absolute;left:60px;right:90px;bottom:24px;height:8px;border-radius:4px;background:#CBD5E1"></i></div>'
+                '<div style="position:absolute;left:330px;top:205px;width:260px;height:60px;border-radius:12px;background:#64748B;transform:skewX(-35deg)"></div>'
+                + P("s", 200, 150, "🧍", 100) + P("w", 380, 150, "🚶", 100))
+    elif kind == "ship":
+        body = ('<div style="position:absolute;left:250px;top:20px;width:400px;height:120px;border-radius:16px 16px 0 0;background:#F8FAFC;box-shadow:0 10px 30px rgba(0,0,0,.25)">'
+                f'{win(4, 26, 92, 26, 60, 44, 10, "#BFDBFE")}</div><div style="position:absolute;left:560px;top:-30px;width:60px;height:70px;background:#DC2626;border-radius:6px"></div>'
+                '<div style="position:absolute;left:0;width:900px;top:140px;height:120px;background:#1E3A8A;clip-path:polygon(0 0,100% 0,88% 100%,8% 100%);box-shadow:0 16px 40px rgba(0,0,0,.35)"></div>'
+                '<i style="position:absolute;left:60px;right:60px;top:146px;height:8px;border-radius:4px;background:#fff"></i>'
+                '<div style="position:absolute;left:-20px;right:-20px;top:250px;height:40px;border-radius:20px;background:rgba(59,130,246,.55)"></div>'
+                + P("s", 150, 36, "🧍", 110) + P("w", 300, 36, "🚶", 110))
+    elif kind in ("car", "taxi", "van"):
+        col = {"car": "#F97316", "taxi": "#FACC15", "van": "#E5E7EB"}[kind]
+        w = 640 if kind == "van" else 560
+        x0 = (900 - w) // 2
+        roof = (f'<div style="position:absolute;left:{x0 + 90}px;width:{w - 200}px;top:30px;height:120px;border-radius:70px 70px 0 0;background:{col}"></div>'
+                f'<div style="position:absolute;left:{x0 + 125}px;top:52px;width:{(w - 290) // 2}px;height:92px;border-radius:44px 10px 0 0;background:#FFEDD5"></div>'
+                f'<div style="position:absolute;left:{x0 + 145 + (w - 290) // 2}px;top:52px;width:{(w - 290) // 2}px;height:92px;border-radius:10px 44px 0 0;background:#FFEDD5"></div>')
+        if kind == "van":
+            roof = (f'<div style="position:absolute;left:{x0 + 40}px;width:{w - 80}px;top:20px;height:140px;border-radius:40px 70px 0 0;background:{col}"></div>'
+                    f'{win(3, x0 + 80, 160, 44, 120, 90, 14, "#E0F2FE")}')
+        sign = f'<div style="position:absolute;left:{x0 + w // 2 - 70}px;top:0;width:140px;height:40px;border-radius:10px;background:#111827;color:#FACC15;font:800 26px/40px J;text-align:center">TAXI</div>' if kind == "taxi" else ""
+        q = '<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:400 90px/1 A;color:#111827">?</div>' if kind == "van" else ""
+        body = (roof + sign + P("p", x0 + 150, 52, "🧑", 100) +
+                f'<div style="position:absolute;left:{x0}px;width:{w}px;top:140px;height:110px;border-radius:30px;background:{col};box-shadow:0 16px 40px rgba(0,0,0,.35)"></div>{q}'
+                + W(x0 + 60, 210, 80, 13) + W(x0 + w - 140, 210, 80, 13)
+                + f'<div id="{vid}b" style="position:absolute;left:{x0 + 150}px;top:-10px;font:80px/1 sans-serif;opacity:0">💥</div>')
+    return f'<div class="c" id="{vid}" style="top:{top or STG}px;width:900px;height:300px">{body}</div>'
+
+
+def drive_in(o, vid, t, frm=1100):
+    o.a(f'tl.fromTo("#{vid}", {{x: {frm}, opacity: 1}}, {{x: 0, duration: 0.7, ease: "power3.out"}}, {t:.3f});')
+    o.a(f'tl.fromTo("#{vid} .wh", {{rotation: 0}}, {{rotation: -720, duration: 0.7, ease: "power3.out"}}, {t:.3f});')
+
+
+def walk(o, vid, t, dist=360, dur=2.2):
+    o.a(f'tl.fromTo("#{vid}w", {{x: 0}}, {{x: {dist}, duration: {dur}, ease: "none", yoyo: true, repeat: 1}}, {t:.3f});')
+
+
+def stand_bob(o, vid, t):
+    o.a(f'tl.fromTo("#{vid}s", {{y: 0}}, {{y: -24, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out"}}, {t:.3f});')
+
+
+def bonk(o, vid, t):
+    o.a(f'tl.to("#{vid}p", {{y: -70, duration: 0.25, ease: "power2.out"}}, {t:.3f});')
+    o.a(f'tl.set("#{vid}b", {{opacity: 1}}, {t + 0.25:.3f});')
+    o.a(f'tl.fromTo("#{vid}b", {{scale: 0.4}}, {{scale: 1.2, duration: 0.2, ease: "back.out(3)"}}, {t + 0.25:.3f});')
+    o.a(f'tl.to("#{vid}p", {{y: 0, duration: 0.3, ease: "bounce.out"}}, {t + 0.55:.3f});')
+    o.a(f'tl.to("#{vid}b", {{opacity: 0, duration: 0.2}}, {t + 0.9:.3f});')
+
+
+THEMES = {
+    "c": dict(on=ONC, inc=INC, text="#fff", sub=dict(bg="rgba(17,24,39,.78)", fg="#fff", b="#93C5FD", i="#FDBA74"),
+              say='background:#fff;color:#111827;border-radius:26px;box-shadow:0 14px 36px rgba(0,0,0,.35)', lab="#fff"),
+    "d": dict(on="#FFE14D", inc="#7FB2FF", text="#fff", sub=dict(bg="rgba(0,0,0,.62)", fg="#fff", b="#FFE14D", i="#7FB2FF"),
+              say='background:#1C1C1E;color:#fff;border-radius:22px', lab="#9CA3AF"),
+    "r": dict(on="#2563EB", inc="#F26B1D", text="#1F2937", sub=dict(bg="#fff", fg="#1F2937", b="#2563EB", i="#F26B1D"),
+              say='background:#fff;color:#1F2937;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.15)', lab="#6B7280"),
+}
+
+
+def story(o, st):
+    th = THEMES[st]; ON, IN = th["on"], th["inc"]
+    tsh = "text-shadow:0 3px 4px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5);" if st == "c" else ""
+    say = lambda i, top, html, extra="": f'<div class="c" id="{i}" style="top:{top}px;padding:14px 30px;font:800 58px/1.15 J;{th["say"]};{extra}">{html}</div>'
+    onw = lambda w="on": f'<span style="color:{"#111" if st == "d" else "#fff"};background:{ON};padding:0 12px 4px;border-radius:12px">{w}</span>'
+    inw = lambda w="in": f'<span style="color:#fff;background:{IN};padding:0 12px 4px;border-radius:12px">{w}</span>'
+    lab = lambda i, top, txt: f'<div class="c" id="{i}" style="top:{top}px;font:800 30px/1 J;letter-spacing:4px;color:{th["lab"]};text-transform:uppercase;{tsh}">{txt}</div>'
+    # ---- subtitles of everything she says, ON / IN colour-coded (learn while watching)
+    sb = th["sub"]
+    for k, (seg, t, h) in enumerate(K_SUBS):
+        a = T(seg, t); nxt = [T(sg, tt) for sg, tt, _ in K_SUBS[k + 1:k + 2]]
+        b = min(nxt[0] if nxt else CLIP, a + 3.2)
+        if seg + 1 < len(E) and b > E[seg + 1]["start"]: b = E[seg + 1]["start"]
+        h2 = h.replace("<b>", f'<b style="color:{sb["b"]}">').replace("<i>", f'<i style="color:{sb["i"]};font-style:normal;font-weight:800">')
+        o.clip(f"ks{k}", a, b, 7, f'<div class="c" id="ksb{k}" style="top:1490px;padding:12px 26px;border-radius:18px;background:{sb["bg"]};color:{sb["fg"]};font:700 44px/1.25 J;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.2)">{h2}</div>', z=12)
+        o.a(f'tl.fromTo("#ksb{k}", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.15}}, {a:.3f});')
+    # ---- hook: the question, then the train drives in when the answer lands
+    t1 = E[1]["start"]
+    o.clip("hook", 0, t1, 3, lab("hl", 330, "QUIZ · 90% log galti karte hain") +
+           f'<div class="c" style="top:385px;font:800 92px/1.1 J;color:{th["text"]};white-space:nowrap;{tsh}" id="hq">I am <span id="blank" style="color:#9CA3AF">____</span><span id="fill" style="display:none">{onw()}</span> the train.</div>'
+           f'<div class="c" id="hopts" style="top:525px;display:flex;gap:44px"><div id="oin" style="position:relative;padding:14px 50px;border-radius:24px;border:5px solid {IN};color:{IN};font:800 84px/1 J;background:{"#fff" if st != "d" else "#1C1C1E"}">in'
+           '<svg id="rg" style="position:absolute;left:-30px;top:-26px;overflow:visible;opacity:0" width="220" height="170"><ellipse cx="110" cy="85" rx="104" ry="72" fill="none" stroke="#EF4444" stroke-width="7" stroke-dasharray="580" stroke-dashoffset="580" transform="rotate(-8 110 85)"/></svg></div>'
+           f'<div id="oon" style="padding:14px 50px;border-radius:24px;border:5px solid {ON};color:{ON if st != "d" else "#fff"};font:800 84px/1 J;background:{"#fff" if st != "d" else "#1C1C1E"}">on</div></div>'
+           f'<div class="c" id="gal" style="top:690px;font:800 40px/1 J;color:#EF4444;opacity:0">✕ Galat</div>'
+           + veh("train", "hv", 510) +
+           f'<div class="c" id="sahi" style="top:830px;padding:10px 24px;border-radius:16px;background:#22C55E;color:#052e16;font:800 40px/1 J;opacity:0">✓ Sahi: khade + walk = ON</div>')
+    o.a('tl.set("#hv", {opacity: 0}, 0);')
+    o.pop("#oin", B["q_opts_in"]); o.pop("#oon", B["q_opts_on"])
+    o.a(f'tl.set("#rg", {{opacity: 1}}, {B["q_most_in"] - 0.01:.3f});'); o.a(f'tl.to("#rg ellipse", {{attr: {{"stroke-dashoffset": 0}}, duration: 0.45, ease: "power2.out"}}, {B["q_most_in"]:.3f});')
+    o.a(f'tl.to("#gal", {{opacity: 1, duration: 0.2}}, {B["q_but"]:.3f});')
+    o.a(f'tl.set("#blank", {{display: "none"}}, {B["q_reveal"]:.3f});'); o.a(f'tl.set("#fill", {{display: "inline"}}, {B["q_reveal"]:.3f});')
+    o.a(f'tl.to(["#hopts", "#gal", "#hl"], {{opacity: 0, duration: 0.2}}, {B["q_reveal"]:.3f});')
+    drive_in(o, "hv", B["q_reveal"] + 0.1); walk(o, "hv", B["q_reveal"] + 0.8, 300, 1.0)
+    o.a(f'tl.to("#sahi", {{opacity: 1, duration: 0.25}}, {B["q_reveal"] + 0.6:.3f});')
+    o.fin("hook", t1)
+    # ---- big vehicles: train with people standing + walking; icons for plane/ship/bus; then one scene per example
+    a, b = E[1]["start"], E[1]["end"]
+    icons = "".join(f'<span id="bi{i}" style="display:inline-block;font:76px/1 sans-serif;opacity:0">{e}</span>' for i, (e, n) in enumerate(BIGV))
+    scenes = "".join(veh(n, f"ev{i}") for i, (e, n) in enumerate(BIGV))
+    says = "".join(say(f"es{i}", 705, f'I am {onw()} the {n}. {e}') for i, (e, n) in enumerate(BIGV))
+    o.clip("big", a, b, 2, lab("bl", 330, "BADE VEHICLES = KHADE + WALK") + veh("train", "bv") + scenes +
+           f'<div class="c" id="bicons" style="top:700px;display:flex;gap:30px">{icons}</div>'
+           f'<div class="c" id="bk" style="top:800px;display:flex;gap:30px;font:800 46px/1 J;color:{th["text"]};{tsh}"><span id="bk1" style="opacity:0">🧍 khade ✅</span><span id="bk2" style="opacity:0">🚶 walk ✅</span>'
+           f'<span id="bk3" style="opacity:0">= {onw("ON")}</span></div>' + says)
+    o.a('tl.set(["#ev0", "#ev1", "#ev2", "#ev3"], {opacity: 0}, 0);')
+    for i in range(4): o.a(f'tl.set("#es{i}", {{opacity: 0}}, 0);')
+    drive_in(o, "bv", a + 0.05); o.pop("#bi0", a + 0.4)
+    stand_bob(o, "bv", B["big_khade"]); o.a(f'tl.to("#bk1", {{opacity: 1, duration: 0.2}}, {B["big_khade"]:.3f});')
+    walk(o, "bv", B["big_walk"], 380, 2.0); o.a(f'tl.to("#bk2", {{opacity: 1, duration: 0.2}}, {B["big_walk"]:.3f});')
+    for i, k in ((1, "big_plane"), (2, "big_ship"), (3, "big_bus")): o.pop(f"#bi{i}", B[k])
+    walk(o, "bv", B["big_bus"] + 1.0, 380, 1.6)
+    o.a(f'tl.to("#bk3", {{opacity: 1, duration: 0.2}}, {B["big_rule"]:.3f});')
+    o.a(f'tl.fromTo("#bk3", {{scale: 1}}, {{scale: 1.3, duration: 0.18, yoyo: true, repeat: 1}}, {B["big_ON"]:.3f});')
+    o.a(f'tl.to(["#bv", "#bicons", "#bk"], {{opacity: 0, duration: 0.2}}, {B["ex"][0][0] - 0.25:.3f});')
+    o.a(f'tl.to("#bl", {{opacity: 0, duration: 0.1}}, {B["ex"][0][0] - 0.25:.3f});')
+    for i, (s0, s1) in enumerate(B["ex"]):
+        end = B["ex"][i + 1][0] - 0.1 if i < 3 else b - 0.1
+        drive_in(o, f"ev{i}", s0 - 0.15, 1100 if i % 2 == 0 else -1100); walk(o, f"ev{i}", s0 + 0.5, 340, 0.9)
+        o.pop(f"#es{i}", s0, "y: 30", 0.25); o.a(f'tl.fromTo("#es{i} span", {{scale: 1}}, {{scale: 1.2, duration: 0.15, yoyo: true, repeat: 1}}, {s1:.3f});')
+        if i < 3: o.a(f'tl.to(["#ev{i}", "#es{i}"], {{opacity: 0, duration: 0.12}}, {end:.3f});')
+    o.fin("big", b)
+    # ---- small vehicles: car, then taxi; you can only sit -> stand up = bump the roof
+    a, b = E[2]["start"], E[2]["end"]
+    o.clip("small", a, b, 2, lab("sl", 330, "CHHOTE VEHICLES = SIRF BAITHO") + veh("car", "cv") + veh("taxi", "tv") +
+           say("cs0", 705, f'I am {inw()} the car. 🚗') + say("cs1", 705, f'I am {inw()} the taxi. 🚕') +
+           f'<div class="c" id="sk" style="top:705px;display:flex;gap:30px;font:800 46px/1 J;color:{th["text"]};{tsh}"><span id="sk1" style="opacity:0">💺 sirf baitho ✅</span>'
+           f'<span id="sk2" style="opacity:0">🚶 walk ❌</span><span id="sk3" style="opacity:0">= {inw("IN")}</span></div>')
+    o.a('tl.set(["#tv", "#cs0", "#cs1"], {opacity: 0}, 0);')
+    drive_in(o, "cv", a + 0.05, -1100)
+    o.a(f'tl.to("#cv", {{opacity: 0, duration: 0.15}}, {B["small_taxi"] - 0.15:.3f});'); drive_in(o, "tv", B["small_taxi"] - 0.05)
+    o.a(f'tl.to("#tv", {{opacity: 0, duration: 0.15}}, {B["sm_ex"][0][0] - 0.25:.3f});'); drive_in(o, "cv", B["sm_ex"][0][0] - 0.2, -1100)
+    o.pop("#cs0", B["sm_ex"][0][0], "y: 30", 0.25); o.a(f'tl.to(["#cs0", "#cv"], {{opacity: 0, duration: 0.12}}, {B["sm_ex"][1][0] - 0.15:.3f});')
+    drive_in(o, "tv", B["sm_ex"][1][0] - 0.1); o.pop("#cs1", B["sm_ex"][1][0], "y: 30", 0.25)
+    o.a(f'tl.to(["#cs1", "#tv"], {{opacity: 0, duration: 0.12}}, {B["small_rule"] - 0.15:.3f});')
+    drive_in(o, "cv", B["small_rule"] - 0.05, -1100)
+    o.a(f'tl.to("#sk1", {{opacity: 1, duration: 0.2}}, {B["small_sit"]:.3f});')
+    bonk(o, "cv", B["small_walk"] - 0.1); o.a(f'tl.to("#sk2", {{opacity: 1, duration: 0.2}}, {B["small_walk"]:.3f});')
+    o.a(f'tl.to("#sk3", {{opacity: 1, duration: 0.2}}, {B["small_walk"] + 0.4:.3f});')
+    o.fin("small", b)
+    # ---- her quiz: the van drives in with a question mark
+    a = E[3]["start"]
+    o.clip("quiz", a, CLIP, 3, lab("ql", 330, "YOUR TURN · QUICK TEST") + veh("van", "vv") +
+           f'<div class="c" id="qq" style="top:695px;font:800 76px/1.1 J;color:{th["text"]};white-space:nowrap;{tsh}">I am <span style="color:#9CA3AF">____</span> the van.</div>'
+           f'<div class="c" id="qo" style="top:792px;display:flex;gap:30px"><span id="qon" style="padding:10px 34px;border-radius:20px;border:5px solid {ON};color:{ON if st != "d" else "#fff"};font:800 60px/1 J">on?</span>'
+           f'<span id="qin" style="padding:10px 34px;border-radius:20px;border:5px solid {IN};color:{IN if st != "d" else "#fff"};font:800 60px/1 J">in?</span></div>'
+           '<div class="c cta" id="qcta" style="top:885px;background:#E1306C;color:#fff">💬 Comment karo: on ya in?</div>', z=10)
+    o.a('tl.set("#vv", {opacity: 0}, 0);'); drive_in(o, "vv", B["quiz_q"] - 0.3)
+    o.fade("#qq", B["quiz_q"]); o.pop("#qon", B["quiz_on"]); o.pop("#qin", B["quiz_in"]); o.pop("#qcta", B["quiz_cta"])
+    o.a(f'tl.fromTo("#qcta", {{scale: 1}}, {{scale: 1.06, duration: 0.3, yoyo: true, repeat: 3}}, {B["quiz_cta"] + 0.4:.3f});')
+    o.fin("quiz", CLIP)
+    nudge(o, 880)
 
 
 def style_c(o):
-    t1 = E[1]["start"]
-    o.clip("hook", 0, t1, 3, f'<div class="c sh st" style="top:262px;font:400 110px/1 A">TRAIN <span class="box inb" id="oin">IN</span> YA <span class="box onb" id="oon">ON</span>? 🤔</div>'
-           '<div class="c sh" id="trick" style="top:410px;font:800 46px/1.2 J">Ek trick se kabhi galti nahi hogi 👇</div>'
-           '<div class="card" id="hc" style="top:1220px"><div style="font:800 60px/1.2 J">I am <span id="blank" style="color:#9CA3AF">____</span><span id="fill" class="hl onb" style="display:none">on</span> the train. 🚆</div>'
-           '<div id="most" style="margin-top:10px;font:600 36px/1.2 J;color:#6B7280">90% log yahan IN bolte hain 😬</div></div>')
-    o.a(f'tl.fromTo("#oin", {{scale: 1}}, {{scale: 1.2, duration: 0.15, yoyo: true, repeat: 1}}, {B["q_opts_in"]:.3f});')
-    o.a(f'tl.fromTo("#oon", {{scale: 1}}, {{scale: 1.2, duration: 0.15, yoyo: true, repeat: 1}}, {B["q_opts_on"]:.3f});')
-    o.a('tl.set("#most", {opacity: 0}, 0);'); o.fade("#most", B["q_most"])
-    o.a(f'tl.set("#blank", {{display: "none"}}, {B["q_reveal"]:.3f});'); o.a(f'tl.set("#fill", {{display: "inline-block"}}, {B["q_reveal"]:.3f});')
-    o.a(f'tl.fromTo("#fill", {{scale: 0.4}}, {{scale: 1, duration: 0.3, ease: "back.out(3)"}}, {B["q_reveal"]:.3f});')
-    o.a(f'tl.to("#most", {{opacity: 0, duration: 0.2}}, {B["q_reveal"] - 0.4:.3f});')
-    o.a(f'tl.to("#oin", {{opacity: 0.3, duration: 0.25}}, {B["q_reveal"]:.3f});')
-    o.fin("hook", t1)
-    a, b = E[1]["start"], E[1]["end"]
-    rows = "".join(f'<div id="bx{i}" style="font:800 52px/1.45 J">I am <span class="hl onb">on</span> the {n}. {e}</div>' for i, (e, n) in enumerate(BIGV))
-    vs = "".join(f'<span class="em" id="bv{i}" style="font-size:70px">{e}</span>' for i, (e, n) in enumerate(BIGV))
-    o.clip("big", a, b, 2, train_svg() + f'<div class="c sh" style="top:615px;display:flex;gap:18px">{vs}</div>'
-           '<div class="card" id="bw" style="top:1220px"><div style="font:800 52px/1.25 J">Train mein <span id="bk">khade bhi ✅</span> <span id="bwk">chal bhi sakte ✅</span></div>'
-           f'<div id="bwhy" style="margin-top:10px;font:800 40px/1.2 J;color:{ONC}">Bada vehicle = ON</div></div>'
-           f'<div class="card" id="bex" style="top:1130px;padding:20px 28px">{rows}</div>')
-    o.pop("#tr", a, "x: 1100", 0.6)
-    o.a(f'tl.fromTo("#trp2", {{x: -60}}, {{x: 260, duration: 3.0, ease: "none"}}, {B["big_walk"] - 0.2:.3f});')
-    o.a(f'tl.fromTo("#tr .wh", {{rotation: 0}}, {{rotation: 360, duration: 0.6, ease: "none"}}, {a:.3f});')
-    o.a(f'tl.fromTo("#trp1", {{y: 0}}, {{y: -18, duration: 0.15, yoyo: true, repeat: 1}}, {B["big_khade"]:.3f});')
-    o.pop("#bv0", a + 0.3)
-    for i, k in ((1, "big_plane"), (2, "big_ship"), (3, "big_bus")): o.pop(f"#bv{i}", B[k])
-    o.a('tl.set("#bk", {opacity: 0}, 0);'); o.a('tl.set("#bwk", {opacity: 0}, 0);')
-    o.pop("#bw", B["big_khade"] - 0.3, "y: 40"); o.pop("#bk", B["big_khade"]); o.pop("#bwk", B["big_walk"])
-    o.a('tl.set("#bwhy", {opacity: 0}, 0);'); o.fade("#bwhy", B["big_rule"])
-    o.a(f'tl.fromTo("#tron", {{scale: 1}}, {{scale: 1.35, duration: 0.18, yoyo: true, repeat: 1}}, {B["big_ON"]:.3f});')
-    o.a(f'tl.to("#bw", {{opacity: 0, duration: 0.2}}, {B["ex"][0][0] - 0.3:.3f});')
-    o.a('tl.set("#bex", {opacity: 0}, 0);'); o.a(f'tl.to("#bex", {{opacity: 1, duration: 0.2}}, {B["ex"][0][0] - 0.1:.3f});')
-    for i, (s0, s1) in enumerate(B["ex"]):
-        o.a(f'tl.set("#bx{i}", {{opacity: 0}}, 0);'); o.fade(f"#bx{i}", s0 - 0.05)
-        o.a(f'tl.fromTo("#bx{i} .hl", {{scale: 1}}, {{scale: 1.2, duration: 0.15, yoyo: true, repeat: 1}}, {s1:.3f});')
-    o.fin("big", b)
-    a, b = E[2]["start"], E[2]["end"]
-    rows = "".join(f'<div id="sx{i}" style="font:800 56px/1.45 J">I am <span class="hl inb">in</span> the {n}. {e}</div>' for i, (e, n) in enumerate(SMALLV))
-    o.clip("small", a, b, 2, car_svg() + f'<div class="c sh" style="top:615px;display:flex;gap:18px"><span class="em" id="sv0" style="font-size:70px">🚗</span><span class="em" id="sv1" style="font-size:70px">🚕</span></div>'
-           f'<div class="card" id="sex" style="top:1180px">{rows}</div>'
-           '<div class="card" id="sw" style="top:1220px"><div style="font:800 52px/1.25 J">Car mein <span id="ss">sirf baith sakte ✅</span><br><span id="swk">chal nahi sakte ❌</span></div>'
-           f'<div style="margin-top:10px;font:800 40px/1.2 J;color:{INC}">Chhota vehicle = IN</div></div>')
-    o.pop("#car", a, "x: -1100", 0.6); o.pop("#sv0", B["small_car"]); o.pop("#sv1", B["small_taxi"])
-    o.a(f'tl.fromTo("#carp", {{y: 0}}, {{y: -10, duration: 0.2, yoyo: true, repeat: 3}}, {B["small_sit"]:.3f});')
-    o.a('tl.set("#sex", {opacity: 0}, 0);'); o.a(f'tl.to("#sex", {{opacity: 1, duration: 0.2}}, {B["sm_ex"][0][0] - 0.1:.3f});')
-    for i, (s0, s1) in enumerate(B["sm_ex"]):
-        o.a(f'tl.set("#sx{i}", {{opacity: 0}}, 0);'); o.fade(f"#sx{i}", s0 - 0.05)
-        o.a(f'tl.fromTo("#sx{i} .hl", {{scale: 1}}, {{scale: 1.2, duration: 0.15, yoyo: true, repeat: 1}}, {s1:.3f});')
-    o.a(f'tl.to("#sex", {{opacity: 0, duration: 0.2}}, {B["small_sit"] - 0.35:.3f});')
-    o.a('tl.set("#sw", {opacity: 0}, 0);'); o.pop("#sw", B["small_sit"] - 0.15, "y: 40"); o.a('tl.set("#swk", {opacity: 0}, 0);'); o.pop("#swk", B["small_walk"])
-    o.fin("small", b)
-    quiz_generic(o)
-    nudge(o, 1080); recap(o); follow_end(o, 1360)
+    story(o, "c"); recap(o, "light", 300); follow_end(o, 1000)
 
 
 # ---------------- style D: black top half, copied from the user's 2nd reference (dark "grammar challenge" look) ----------------
@@ -306,78 +410,13 @@ K_SUBS = [(0, 0.36, "I am ___ the train."), (0, 2.08, "Yahan correct answer kya 
 
 def style_d(o):
     o.clip("kbgc", 0, DUR + 0.1, 1, '<div class="kbg"></div>')
-    # series header + 4 progress segments (one per section)
     o.clip("khead", 0, CLIP, 9, '<div style="left:90px;right:90px;top:262px;display:flex;justify-content:space-between" class="klab"><span>IN vs ON · VEHICLES</span>'
            f'<span id="kpart" style="color:#fff">PART <span style="color:{KY}">1</span>/4</span></div>'
-           '<div class="c kseg" style="top:305px">' + "".join(f'<i id="kg{j}"></i>' for j in range(4)) + '</div>', z=15)
+           '<div class="c kseg" style="top:300px">' + "".join(f'<i id="kg{j}"></i>' for j in range(4)) + '</div>', z=15)
     for j, e in enumerate(E):
         o.a(f'tl.to("#kg{j}", {{backgroundColor: "{KY}", duration: 0.3}}, {e["start"] + 0.05:.3f});')
         o.a(f'tl.set("#kpart", {{innerHTML: "PART <span style=\\"color:{KY}\\">{j + 1}</span>/4"}}, {e["start"] + 0.05:.3f});')
-    # subtitles at the bottom (over her chest, never her face)
-    for k, (seg, t, h) in enumerate(K_SUBS):
-        a = T(seg, t); nxt = [T(sg, tt) for sg, tt, _ in K_SUBS[k + 1:k + 2]]
-        b = min(nxt[0] if nxt else CLIP, a + 3.2) if not (nxt and nxt[0] < a) else a + 2.0
-        if seg + 1 < len(E) and b > E[seg + 1]["start"]: b = E[seg + 1]["start"]
-        o.clip(f"ks{k}", a, b, 7, f'<div class="c ksub" id="ksb{k}" style="top:1500px">{h}</div>', z=12)
-        o.a(f'tl.fromTo("#ksb{k}", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.15}}, {a:.3f});')
-    t1 = E[1]["start"]
-    o.clip("hook", 0, t1, 3, '<div class="c klab" style="top:380px">QUIZ · 90% log galti karte hain</div>'
-           '<div class="c kbig" style="top:440px">I am <span id="blank" style="color:#6B7280">____</span><b id="fill" style="display:none">on</b> the train.</div>'
-           '<div class="c" style="top:600px;display:flex;gap:44px"><div class="kopt" id="oin" style="position:relative">in<svg id="rg" style="position:absolute;left:-30px;top:-26px;overflow:visible" width="200" height="170"><ellipse cx="100" cy="85" rx="96" ry="72" fill="none" stroke="#FF4D4D" stroke-width="7" stroke-dasharray="560" stroke-dashoffset="560" transform="rotate(-8 100 85)"/></svg></div><div class="kopt" id="oon">on</div></div>'
-           f'<div class="c" id="gal" style="top:750px;font:800 40px/1 J;color:{KR}">✕ Galat</div>'
-           f'<div class="c ktag" id="sahi" style="top:750px;font-size:36px;background:{KG};color:#052e16">✓ Sahi</div>')
-    o.pop("#oin", B["q_opts_in"]); o.pop("#oon", B["q_opts_on"])
-    o.a('tl.set(["#rg", "#gal", "#sahi"], {opacity: 0}, 0);')
-    o.a(f'tl.set("#rg", {{opacity: 1}}, {B["q_most_in"] - 0.01:.3f});'); o.a(f'tl.to("#rg ellipse", {{attr: {{"stroke-dashoffset": 0}}, duration: 0.45, ease: "power2.out"}}, {B["q_most_in"]:.3f});'); o.fade("#gal", B["q_but"])
-    o.a(f'tl.to("#gal", {{opacity: 0, duration: 0.15}}, {B["q_reveal"] - 0.2:.3f});')
-    o.a(f'tl.set("#blank", {{display: "none"}}, {B["q_reveal"]:.3f});'); o.a(f'tl.set("#fill", {{display: "inline"}}, {B["q_reveal"]:.3f});')
-    o.a(f'tl.to("#oin", {{opacity: 0.3, duration: 0.25}}, {B["q_reveal"]:.3f});')
-    o.a(f'tl.to("#oon", {{backgroundColor: "{KY}", color: "#111", borderColor: "{KY}", scale: 1.12, duration: 0.25, ease: "back.out(3)"}}, {B["q_reveal"]:.3f});')
-    o.pop("#sahi", B["q_reveal"] + 0.1)
-    o.fin("hook", t1)
-    # big vehicles
-    a, b = E[1]["start"], E[1]["end"]
-    names = "".join(f'<span id="bn{i}" style="color:#6B7280">{e} {n}</span>' + ('  ' if i < 3 else '') for i, (e, n) in enumerate(BIGV))
-    rows = "".join(f'<div class="kpill" id="bx{i}" style="margin:0 auto 14px;width:fit-content">{e} I am <b>on</b> the {n}.</div>' for i, (e, n) in enumerate(BIGV))
-    o.clip("big", a, b, 2, '<div class="c klab" style="top:380px">BADE VEHICLES</div>'
-           f'<div class="c" style="top:432px;font:800 58px/1 J;white-space:nowrap">{names}</div>'
-           '<div class="c" id="bico" style="top:530px;display:flex;gap:140px"><div class="kico" id="bk"><span class="g">🧍</span>khade ✓</div><div class="kico" id="bwk"><span class="g">🚶</span>walk ✓</div></div>'
-           f'<div class="c kpill" id="brule" style="top:770px">khade + walk = <b>ON</b></div>'
-           f'<div class="c klab" id="bexl" style="top:380px">EXAMPLES</div><div id="bex" style="left:60px;right:60px;top:430px">{rows}</div>')
-    o.pop("#bn0", a + 0.1); o.a(f'tl.to("#bn0", {{color: "#ffffff", duration: 0.2}}, {a + 0.1:.3f});')
-    for i, k in ((1, "big_plane"), (2, "big_ship"), (3, "big_bus")): o.a(f'tl.to("#bn{i}", {{color: "#ffffff", duration: 0.2}}, {B[k]:.3f});')
-    o.a('tl.set(["#bk", "#bwk", "#brule", "#bexl"], {opacity: 0}, 0);'); o.pop("#bk", B["big_khade"]); o.pop("#bwk", B["big_walk"]); o.pop("#brule", B["big_rule"])
-    o.a(f'tl.fromTo("#brule b", {{scale: 1}}, {{scale: 1.3, duration: 0.18, yoyo: true, repeat: 1}}, {B["big_ON"]:.3f});')
-    o.a(f'tl.to(["#bico", "#brule", "#big .layer > div:nth-child(2)", "#big .layer > div:nth-child(1)"], {{opacity: 0, duration: 0.2}}, {B["ex"][0][0] - 0.3:.3f});')
-    o.a(f'tl.to("#bexl", {{opacity: 1, duration: 0.2}}, {B["ex"][0][0] - 0.1:.3f});')
-    for i, (s0, s1) in enumerate(B["ex"]):
-        o.a(f'tl.set("#bx{i}", {{opacity: 0}}, 0);'); o.fade(f"#bx{i}", s0 - 0.05)
-    o.fin("big", b)
-    # small vehicles
-    a, b = E[2]["start"], E[2]["end"]
-    rows = "".join(f'<div class="kpill" id="sx{i}" style="margin:0 auto 14px;width:fit-content">{e} I am <i>in</i> the {n}.</div>' for i, (e, n) in enumerate(SMALLV))
-    o.clip("small", a, b, 2, '<div class="c klab" id="stl" style="top:380px">CHHOTE VEHICLES</div>'
-           f'<div class="c" style="top:432px;font:800 70px/1 J"><span id="sn0" style="color:#6B7280">🚗 car</span> &nbsp; <span id="sn1" style="color:#6B7280">🚕 taxi</span></div>'
-           f'<div id="sex" style="left:60px;right:60px;top:540px">{rows}</div>'
-           '<div class="c" id="sico" style="top:530px;display:flex;gap:140px"><div class="kico" id="ss"><span class="g">💺</span>sirf baitho ✓</div>'
-           f'<div class="kico" id="swk" style="position:relative"><span class="g">🚶</span>walk <span style="color:{KR}">✕</span></div></div>'
-           '<div class="c kpill" id="srule" style="top:770px">sirf baith sakte = <i>IN</i></div>')
-    o.a(f'tl.to("#sn0", {{color: "#ffffff", duration: 0.2}}, {B["small_car"]:.3f});'); o.a(f'tl.to("#sn1", {{color: "#ffffff", duration: 0.2}}, {B["small_taxi"]:.3f});')
-    for i, (s0, s1) in enumerate(B["sm_ex"]):
-        o.a(f'tl.set("#sx{i}", {{opacity: 0}}, 0);'); o.fade(f"#sx{i}", s0 - 0.05)
-    o.a(f'tl.to("#sex", {{opacity: 0, duration: 0.2}}, {B["small_rule"] - 0.2:.3f});')
-    o.a('tl.set(["#ss", "#swk", "#srule"], {opacity: 0}, 0);'); o.pop("#ss", B["small_sit"]); o.pop("#swk", B["small_walk"]); o.pop("#srule", B["small_rule"])
-    o.fin("small", b)
-    # quick test (her van quiz)
-    a = E[3]["start"]
-    o.clip("quiz", a, DUR + 0.1, 3, '<div class="c klab" id="qc" style="top:380px">QUICK TEST · YOUR TURN</div>'
-           '<div class="c kbig" id="qq" style="top:440px">I am <span style="color:#6B7280">____</span> the van. 🚐</div>'
-           '<div class="c" style="top:600px;display:flex;gap:44px"><div class="kopt" id="qon">on</div><div class="kopt" id="qin">in</div></div>'
-           f'<div class="c" id="qcta" style="top:750px;padding:18px 34px;border-radius:22px;border:3px dashed {KY};font:800 46px/1.2 J;text-align:center">'
-           f'Comment karo: <span style="color:{KY}">on</span> ya <span style="color:{KB}">in</span>? 👇</div>', z=10)
-    o.fade("#qc", a); o.fade("#qq", B["quiz_q"] - 0.1); o.pop("#qon", B["quiz_on"]); o.pop("#qin", B["quiz_in"]); o.pop("#qcta", B["quiz_cta"])
-    o.a(f'tl.to("#quiz .layer > div", {{opacity: 0, duration: 0.2}}, {CLIP:.3f});')
-    nudge(o, 830); recap(o, "dark", 300); follow_end(o, 1000)
+    story(o, "d"); recap(o, "dark", 300); follow_end(o, 1000)
 
 
 # ---------------- style R: the user's reference reel ----------------
@@ -394,77 +433,15 @@ R_CSS = f""".paper{{left:0;right:0;top:0;height:760px;background-color:#FBF3E8;b
 .sub b{{color:{RO}}}.subw{{padding:14px 30px;border-radius:30px;background:{RO};color:#fff;font:800 62px/1 J;text-transform:uppercase;box-shadow:0 8px 0 #C2410C}}
 """
 def style_r(o):
-    t1 = E[1]["start"]
-    tiles = [("🚆", "TRAIN", RB), ("✈️", "PLANE", RT), ("🚗", "CAR", RO), ("💬", "GUESS", RP)]
-    tl_html = "".join(f'<div class="tile" id="it{i}" style="border-color:{c}"><span class="ic">{e}</span>{n}</div>' for i, (e, n, c) in enumerate(tiles))
-    o.clip("hook", 0, t1, 3, '<div class="paper" id="pp"></div>'
-           f'<div class="c" style="top:270px;display:flex;align-items:center;gap:20px"><span class="topic" id="tp">IN vs ON</span><span id="tp2" style="font:800 44px/1 J;color:{RINK}">= VEHICLES! 🚦</span></div>'
-           f'<div class="c" style="top:400px;display:flex;gap:22px">{tl_html}</div>'
-           f'<div class="c sub" id="hs" style="top:1180px">I AM <b>___</b> THE TRAIN?</div>'
-           f'<div class="c sub" id="hs2" style="top:1180px">90% SAY <b>"IN"</b> 😬</div>'
-           f'<div class="c subw" id="hw" style="top:1180px">ON ✅</div>'
-           f'<div class="c sub" id="hs3" style="top:1180px">I AM <b>ON</b> THE TRAIN.</div>')
-    o.a(f'tl.fromTo("#tp", {{scale: 0.3, opacity: 0}}, {{scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)"}}, 0.0);')
-    o.a('tl.fromTo("#tp2", {opacity: 0, x: -20}, {opacity: 1, x: 0, duration: 0.3}, 0.3);')
-    for i in range(4): o.a(f'tl.fromTo("#it{i}", {{rotationY: 90, opacity: 0}}, {{rotationY: 0, opacity: 1, duration: 0.35, ease: "power2.out"}}, {0.25 + i * 0.12:.3f});')
-    for sel, a_, b_ in (("#hs", 0.0, B["q_most"] - 0.1), ("#hs2", B["q_most"], B["q_reveal"] - 0.7), ("#hw", B["q_reveal"] - 0.6, B["q_reveal"] - 0.05), ("#hs3", B["q_reveal"], t1)):
-        o.a(f'tl.set("{sel}", {{opacity: 0}}, 0);'); o.pop(sel, a_, "scale: 0.6", 0.25)
-        if b_ < t1: o.a(f'tl.to("{sel}", {{opacity: 0, duration: 0.12}}, {b_:.3f});')
-    o.fin("hook", t1)
-    # section 1: big vehicles
-    a, b = E[1]["start"], E[1]["end"]
-    pts = [("🚆", "TRAIN", "#DBEAFE"), ("✈️", "PLANE", "#CCFBF1"), ("🚢", "SHIP", "#E0E7FF"), ("🚌", "BUS", "#FEF3C7")]
-    ph = "".join(f'<div class="pt" id="bp{i}" style="background:{c};color:{RINK}"><span class="ic">{e}</span>{n}</div>' for i, (e, n, c) in enumerate(pts))
-    subs = [("bs0", B["big_khade"] - 0.2, B["big_walk"] - 0.1, 'KHADE <b>HO SAKTE</b> 🧍'), ("bs1", B["big_walk"], B["big_rule"] - 0.1, '<b>WALK</b> BHI KAR SAKTE 🚶'),
-            ("bs2", B["big_rule"], B["ex"][0][0] - 0.1, 'BADE VEHICLES = <b>ON</b>')]
-    subs += [(f"bs{3 + i}", s0, (B["ex"][i + 1][0] - 0.05 if i < 3 else b), f'I AM <b>ON</b> THE {n.upper()}.') for i, ((s0, s1), (e, n)) in enumerate(zip(B["ex"], BIGV))]
-    o.clip("big", a, b, 2, f'<div class="c chip" id="bc" style="top:265px"><span class="n" style="background:{RB}">1</span><span style="color:{RO}">TRAIN</span> • <span style="color:{RB}">PLANE</span> • <span style="color:{RT}">SHIP</span> • <span style="color:{RP}">BUS</span></div>'
-           f'<div class="c" style="top:355px;display:flex;gap:18px">{ph}</div>'
-           + "".join(f'<div class="c sub" id="{i}" style="top:1180px">{h}</div>' for i, s0, s1, h in subs))
-    o.pop("#bc", a, "y: -20")
-    for i, k in enumerate([None, "big_plane", "big_ship", "big_bus"]):
-        t = a + 0.2 if k is None else B[k]
-        o.pop(f"#bp{i}", t)
-    # current tile lit during examples
-    for i, (s0, s1) in enumerate(B["ex"]):
-        o.a(f'tl.to("#big .pt", {{opacity: 0.4, scale: 0.92, duration: 0.15}}, {s0 - 0.05:.3f});')
-        o.a(f'tl.to("#bp{i}", {{opacity: 1, scale: 1.1, y: -10, duration: 0.25, ease: "back.out(3)"}}, {s0:.3f});')
-    for i, s0, s1, h in subs:
-        o.a(f'tl.set("#{i}", {{opacity: 0}}, 0);'); o.pop(f"#{i}", s0, "scale: 0.6", 0.25)
-        if s1 < b: o.a(f'tl.to("#{i}", {{opacity: 0, duration: 0.1}}, {s1:.3f});')
-    o.fin("big", b)
-    # section 2: small vehicles
-    a, b = E[2]["start"], E[2]["end"]
-    pts = [("🚗", "CAR", "#FFEDD5"), ("🚕", "TAXI", "#FEF9C3")]
-    ph = "".join(f'<div class="pt" id="sp{i}" style="background:{c};color:{RINK}"><span class="ic">{e}</span>{n}</div>' for i, (e, n, c) in enumerate(pts))
-    subs = [(f"ss{i}", s0, (B["sm_ex"][1][0] - 0.05 if i == 0 else B["small_rule"] - 0.1), f'I AM <b>IN</b> THE {n.upper()}.') for i, ((s0, s1), (e, n)) in enumerate(zip(B["sm_ex"], SMALLV))]
-    subs += [("ss2", B["small_rule"], B["small_sit"] - 0.1, 'CHHOTE VEHICLES = <b>IN</b>'), ("ss3", B["small_sit"], B["small_walk"] - 0.1, 'SIRF <b>BAITH</b> SAKTE 🪑'),
-             ("ss4", B["small_walk"], b, 'WALK <b>NAHI</b> KAR SAKTE ❌')]
-    o.clip("small", a, b, 2, f'<div class="c chip" id="sc" style="top:265px"><span class="n" style="background:{RO}">2</span><span style="color:{RO}">CAR</span> • <span style="color:#CA8A04">TAXI</span> = <span style="color:{RO}">IN</span></div>'
-           f'<div class="c" style="top:355px;display:flex;gap:18px">{ph}</div>'
-           + "".join(f'<div class="c sub" id="{i}" style="top:1180px">{h}</div>' for i, s0, s1, h in subs))
-    o.pop("#sc", a, "y: -20"); o.pop("#sp0", B["small_car"]); o.pop("#sp1", B["small_taxi"])
-    for i, (s0, s1) in enumerate(B["sm_ex"]):
-        o.a(f'tl.to("#small .pt", {{opacity: 0.4, scale: 0.92, duration: 0.15}}, {s0 - 0.05:.3f});')
-        o.a(f'tl.to("#sp{i}", {{opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}}, {s0:.3f});')
-    for i, s0, s1, h in subs:
-        o.a(f'tl.set("#{i}", {{opacity: 0}}, 0);'); o.pop(f"#{i}", s0, "scale: 0.6", 0.25)
-        if s1 < b: o.a(f'tl.to("#{i}", {{opacity: 0, duration: 0.1}}, {s1:.3f});')
-    o.fin("small", b)
-    # your turn
-    a = E[3]["start"]
-    o.clip("quiz", a, DUR + 0.1, 3, '<div class="paper" style="height:1060px"></div>'
-           f'<div class="c" style="top:280px;padding:10px 24px;border-radius:30px;background:{RINK};color:#fff;font:800 36px/1 J" id="qc">YOUR TURN</div>'
-           '<div class="c" id="qv" style="top:350px;font:200px/1 sans-serif">🚐</div>'
-           f'<div class="c" id="qcard" style="top:600px;width:880px;padding:34px 40px;border-radius:30px;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.15);text-align:left;font:800 80px/1.15 J;color:{RINK}">'
-           f'I AM <span style="display:inline-block;width:200px;border-bottom:8px solid {RO}"></span><br><span style="color:{RO}">THE VAN.</span></div>'
-           f'<div class="c" id="qo" style="top:880px;display:flex;gap:24px"><span class="subw" style="background:{RB};box-shadow:0 8px 0 #1D4ED8">ON?</span><span class="subw">IN?</span></div>'
-           f'<div class="c" id="qcta" style="top:1240px;padding:22px 40px;border-radius:44px;background:{RO};color:#fff;font:800 46px/1 J;box-shadow:0 8px 0 #C2410C">💬 COMMENT YOUR ANSWER</div>', z=10)
-    o.pop("#qc", a); o.a(f'tl.fromTo("#qv", {{x: 900}}, {{x: 0, duration: 0.6, ease: "power3.out"}}, {B["quiz_q"] - 0.2:.3f});')
-    o.pop("#qcard", B["quiz_q"], "y: 40"); o.pop("#qo", B["quiz_on"]); o.pop("#qcta", B["quiz_cta"])
-    o.a(f'tl.to("#qcta", {{y: -110, duration: 0.3}}, {CLIP:.3f});')
-    o.a(f'tl.to("#quiz .layer > div", {{opacity: 0, duration: 0.2}}, {CLIP:.3f});')
-    nudge(o, 1080); recap(o, "cream", 300); follow_end(o, 1360)
+    o.clip("rpaper", 0, DUR + 0.1, 1, '<div class="paper" style="height:930px"></div>')
+    chips = [(0, E[1]["start"], RO, "1", 'IN <span style="color:#1F2937">ya</span> ON? 🤔'),
+             (E[1]["start"], E[2]["start"], RB, "2", f'<span style="color:{RB}">TRAIN</span> • <span style="color:{RT}">PLANE</span> • <span style="color:{RP}">SHIP</span> • <span style="color:#CA8A04">BUS</span>'),
+             (E[2]["start"], E[3]["start"], RO, "3", f'<span style="color:{RO}">CAR</span> • <span style="color:#CA8A04">TAXI</span>'),
+             (E[3]["start"], CLIP, RP, "4", 'YOUR TURN ✍️')]
+    for k, (a_, b_, c, n, h) in enumerate(chips):
+        o.clip(f"rch{k}", a_, b_, 9, f'<div class="c chip" id="rc{k}" style="top:255px"><span class="n" style="background:{c}">{n}</span>{h}</div>', z=15)
+        o.pop(f"#rc{k}", a_ + 0.02, "y: -20"); o.fin(f"rch{k}", b_)
+    story(o, "r"); recap(o, "cream", 300); follow_end(o, 1000)
 
 
 STYLES = {"a": style_a, "c": style_c, "d": style_d, "r": style_r}
@@ -490,12 +467,15 @@ window.__timelines["main"] = tl;</script></body></html>'''
 def compose(style, preview):
     W, H = (1080, 1920) if preview else (2160, 3840)
     ins, parts = [], []
-    d = round(D_SHIFT * W / 1080) if style == "d" else 0
+    d = round(SHIFT.get(style, 0) * W / 1080)
     for i, e in enumerate(E):
         ins += ["-ss", f"{e['a']}", "-t", f"{e['n'] / FPS + 0.3:.3f}", "-i", str(RAW / f"take_{e['take']}.mov")]
         f = (f"[{i}:v]fps={FPS},crop=iw/{ZOOM}:ih/{ZOOM}:(iw-iw/{ZOOM})/2:ih*{FACE_Y}-ih/{ZOOM}*{FACE_Y},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,"
              f"trim=end_frame={e['n']},setpts=PTS-STARTPTS")
-        if d: f += f",crop={W}:{H - d}:0:0,pad={W}:{H}:0:{d}:black"
+        if d and style == "c":
+            f += f",split[m{i}][n{i}];[n{i}]gblur=sigma={40 * W // 1080}[nb{i}];[m{i}]crop={W}:{H - d}:0:0[mc{i}];[nb{i}][mc{i}]overlay=0:{d}"
+        elif d:
+            f += f",crop={W}:{H - d}:0:0,pad={W}:{H}:0:{d}:black"
         parts.append(f + f"[v{i}]")
     k = len(SEGS)
     fc = (";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,tpad=stop_mode=clone:stop_duration={TAIL},"
