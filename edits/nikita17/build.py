@@ -203,9 +203,13 @@ def quiz_generic(o, title_top=262):
 # ---------------- animated story shared by C / D / R (user, 7 Dec: "add more animations, make it explanatory") ----------------
 # Her picture moves down SHIFT px so the top of the screen is a stage; drawn vehicles act out the rule as she says it:
 # people stand + walk inside big vehicles (ON), in a small car the person can only sit and bumps the roof if they stand (IN).
-SHIFT = {"c": 380, "d": 380, "r": 380}
+SHIFT = {"c": 420, "d": 420, "r": 420}   # how far her picture is pushed down while the panel is in
+PANEL_H = 950                              # panel height when in (covers the wall above her head)
+PUSH_IN, PUSH_DUR = None, 0.45             # set after B (panel slides in on the quiz answer, out at the end)
+CANVAS = {"c": "0xBBF7D0", "d": "0x000000", "r": "0xFBF3E8"}
 D_SHIFT = 380
 STG = 380          # top of the scene box (stage px); header/chips at 262, labels at 330
+PUSH_IN = B["q_reveal"] - 0.15
 WHL = 'position:absolute;width:{d}px;height:{d}px;border-radius:50%;background:#111827;border:{b}px solid #9CA3AF;top:{t}px;left:{l}px'
 
 
@@ -255,6 +259,20 @@ def veh(kind, vid, top=None):
     return f'<div class="c" id="{vid}" style="top:{top or STG}px;width:900px;height:300px">{body}</div>'
 
 
+def panel(o, st):
+    """The coloured panel that slides down from the top and pushes her picture down (compose moves her picture in sync)."""
+    look = {"c": ('background:linear-gradient(#7DD3FC 0,#E0F2FE 560px,#E0F2FE 590px,#4B5563 590px,#4B5563 690px,#BBF7D0 690px)',
+                  '<i style="position:absolute;left:0;right:0;top:636px;height:8px;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 120px)"></i>'),
+            "d": ('background:#000', '<i id="pfade" style="position:absolute;left:0;right:0;bottom:-110px;height:110px;opacity:0;background:linear-gradient(#000,rgba(0,0,0,0))"></i>'),
+            "r": ('background-color:#FBF3E8;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);'
+                  'background-size:44px 44px;border-bottom:8px solid #F26B1D', '')}[st]
+    o.clip("pnlc", 0, DUR + 0.1, 1, f'<div id="pnl" style="left:0;right:0;top:0;height:0;overflow:visible;{look[0]}">{look[1]}</div>')
+    o.a(f'tl.to("#pnl", {{height: {PANEL_H}, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {PUSH_IN:.3f});')
+    o.a(f'tl.to("#pnl", {{height: 0, duration: {PUSH_DUR}, ease: "power2.inOut"}}, {CLIP:.3f});')
+    if st == "d":
+        o.a(f'tl.to("#pfade", {{opacity: 1, duration: 0.2}}, {PUSH_IN + 0.1:.3f});'); o.a(f'tl.to("#pfade", {{opacity: 0, duration: 0.2}}, {CLIP:.3f});')
+
+
 def drive_in(o, vid, t, frm=1100):
     o.a(f'tl.fromTo("#{vid}", {{x: {frm}, opacity: 1}}, {{x: 0, duration: 0.7, ease: "power3.out"}}, {t:.3f});')
     o.a(f'tl.fromTo("#{vid} .wh", {{rotation: 0}}, {{rotation: -720, duration: 0.7, ease: "power3.out"}}, {t:.3f});')
@@ -277,8 +295,8 @@ def bonk(o, vid, t):
 
 
 THEMES = {
-    "c": dict(on=ONC, inc=INC, text="#fff", sub=dict(bg="rgba(17,24,39,.78)", fg="#fff", b="#93C5FD", i="#FDBA74"),
-              say='background:#fff;color:#111827;border-radius:26px;box-shadow:0 14px 36px rgba(0,0,0,.35)', lab="#fff"),
+    "c": dict(on=ONC, inc=INC, text="#0F172A", sub=dict(bg="rgba(17,24,39,.78)", fg="#fff", b="#93C5FD", i="#FDBA74"),
+              say='background:#fff;color:#111827;border-radius:26px;box-shadow:0 14px 36px rgba(0,0,0,.25)', lab="#0F172A"),
     "d": dict(on="#FFE14D", inc="#7FB2FF", text="#fff", sub=dict(bg="rgba(0,0,0,.62)", fg="#fff", b="#FFE14D", i="#7FB2FF"),
               say='background:#1C1C1E;color:#fff;border-radius:22px', lab="#9CA3AF"),
     "r": dict(on="#2563EB", inc="#F26B1D", text="#1F2937", sub=dict(bg="#fff", fg="#1F2937", b="#2563EB", i="#F26B1D"),
@@ -288,7 +306,7 @@ THEMES = {
 
 def story(o, st):
     th = THEMES[st]; ON, IN = th["on"], th["inc"]
-    tsh = "text-shadow:0 3px 4px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5);" if st == "c" else ""
+    tsh = ""
     say = lambda i, top, html, extra="": f'<div class="c" id="{i}" style="top:{top}px;padding:14px 30px;font:800 58px/1.15 J;{th["say"]};{extra}">{html}</div>'
     onw = lambda w="on": f'<span style="color:{"#111" if st == "d" else "#fff"};background:{ON};padding:0 12px 4px;border-radius:12px">{w}</span>'
     inw = lambda w="in": f'<span style="color:#fff;background:{IN};padding:0 12px 4px;border-radius:12px">{w}</span>'
@@ -302,24 +320,26 @@ def story(o, st):
         h2 = h.replace("<b>", f'<b style="color:{sb["b"]}">').replace("<i>", f'<i style="color:{sb["i"]};font-style:normal;font-weight:800">')
         o.clip(f"ks{k}", a, b, 7, f'<div class="c" id="ksb{k}" style="top:1490px;padding:12px 26px;border-radius:18px;background:{sb["bg"]};color:{sb["fg"]};font:700 44px/1.25 J;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.2)">{h2}</div>', z=12)
         o.a(f'tl.fromTo("#ksb{k}", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.15}}, {a:.3f});')
-    # ---- hook: the question, then the train drives in when the answer lands
+    # ---- hook (her full screen, question above her head); on the answer the panel pushes in and the train drives on
     t1 = E[1]["start"]
-    o.clip("hook", 0, t1, 3, lab("hl", 330, "QUIZ · 90% log galti karte hain") +
-           f'<div class="c" style="top:385px;font:800 92px/1.1 J;color:{th["text"]};white-space:nowrap;{tsh}" id="hq">I am <span id="blank" style="color:#9CA3AF">____</span><span id="fill" style="display:none">{onw()}</span> the train.</div>'
-           f'<div class="c" id="hopts" style="top:525px;display:flex;gap:44px"><div id="oin" style="position:relative;padding:14px 50px;border-radius:24px;border:5px solid {IN};color:{IN};font:800 84px/1 J;background:{"#fff" if st != "d" else "#1C1C1E"}">in'
-           '<svg id="rg" style="position:absolute;left:-30px;top:-26px;overflow:visible;opacity:0" width="220" height="170"><ellipse cx="110" cy="85" rx="104" ry="72" fill="none" stroke="#EF4444" stroke-width="7" stroke-dasharray="580" stroke-dashoffset="580" transform="rotate(-8 110 85)"/></svg></div>'
-           f'<div id="oon" style="padding:14px 50px;border-radius:24px;border:5px solid {ON};color:{ON if st != "d" else "#fff"};font:800 84px/1 J;background:{"#fff" if st != "d" else "#1C1C1E"}">on</div></div>'
-           f'<div class="c" id="gal" style="top:690px;font:800 40px/1 J;color:#EF4444;opacity:0">✕ Galat</div>'
-           + veh("train", "hv", 510) +
-           f'<div class="c" id="sahi" style="top:830px;padding:10px 24px;border-radius:16px;background:#22C55E;color:#052e16;font:800 40px/1 J;opacity:0">✓ Sahi: khade + walk = ON</div>')
-    o.a('tl.set("#hv", {opacity: 0}, 0);')
-    o.pop("#oin", B["q_opts_in"]); o.pop("#oon", B["q_opts_on"])
+    hsh = "text-shadow:0 3px 4px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5);"
+    o.clip("hook", 0, t1, 3,
+           f'<div class="c" style="top:{330 if st != "c" else 262}px;font:800 92px/1.1 J;color:#fff;white-space:nowrap;{hsh}" id="hq">I am <span style="color:#FDE68A">____</span> the train. 🚆</div>'
+           f'<div class="c" id="hopts" style="top:{465 if st != "c" else 400}px;display:flex;gap:40px;align-items:center"><div id="oin" style="position:relative;padding:12px 46px;border-radius:24px;background:{IN};color:#fff;font:800 76px/1 J">in'
+           '<svg id="rg" style="position:absolute;left:-34px;top:-30px;overflow:visible;opacity:0" width="220" height="160"><ellipse cx="110" cy="80" rx="104" ry="68" fill="none" stroke="#EF4444" stroke-width="8" stroke-dasharray="560" stroke-dashoffset="560" transform="rotate(-8 110 80)"/></svg></div>'
+           f'<div id="oon" style="padding:12px 46px;border-radius:24px;background:{ON};color:{"#111" if st == "d" else "#fff"};font:800 76px/1 J">on</div>'
+           f'<div id="gal" style="font:800 44px/1 J;color:#fff;background:#EF4444;padding:10px 18px;border-radius:14px;opacity:0">✕ Galat</div></div>'
+           + veh("train", "hv") + say("hs", 705, f'I am {onw()} the train. 🚆') +
+           '<div class="c" id="sahi" style="top:810px;padding:10px 24px;border-radius:16px;background:#22C55E;color:#052e16;font:800 42px/1 J;opacity:0">✓ Sahi! khade + walk = ON</div>')
+    o.a('tl.set(["#hv", "#hs"], {opacity: 0}, 0);')
+    o.a(f'tl.fromTo("#oin", {{scale: 1}}, {{scale: 1.15, duration: 0.15, yoyo: true, repeat: 1}}, {B["q_opts_in"]:.3f});')
+    o.a(f'tl.fromTo("#oon", {{scale: 1}}, {{scale: 1.15, duration: 0.15, yoyo: true, repeat: 1}}, {B["q_opts_on"]:.3f});')
     o.a(f'tl.set("#rg", {{opacity: 1}}, {B["q_most_in"] - 0.01:.3f});'); o.a(f'tl.to("#rg ellipse", {{attr: {{"stroke-dashoffset": 0}}, duration: 0.45, ease: "power2.out"}}, {B["q_most_in"]:.3f});')
     o.a(f'tl.to("#gal", {{opacity: 1, duration: 0.2}}, {B["q_but"]:.3f});')
-    o.a(f'tl.set("#blank", {{display: "none"}}, {B["q_reveal"]:.3f});'); o.a(f'tl.set("#fill", {{display: "inline"}}, {B["q_reveal"]:.3f});')
-    o.a(f'tl.to(["#hopts", "#gal", "#hl"], {{opacity: 0, duration: 0.2}}, {B["q_reveal"]:.3f});')
-    drive_in(o, "hv", B["q_reveal"] + 0.1); walk(o, "hv", B["q_reveal"] + 0.8, 300, 1.0)
-    o.a(f'tl.to("#sahi", {{opacity: 1, duration: 0.25}}, {B["q_reveal"] + 0.6:.3f});')
+    o.a(f'tl.to(["#hq", "#hopts"], {{opacity: 0, duration: 0.15}}, {PUSH_IN - 0.05:.3f});')
+    drive_in(o, "hv", PUSH_IN + 0.3); walk(o, "hv", PUSH_IN + 1.0, 300, 0.9)
+    o.pop("#hs", PUSH_IN + 0.4, "y: 30", 0.25)
+    o.a(f'tl.to("#sahi", {{opacity: 1, duration: 0.25}}, {PUSH_IN + 0.8:.3f});')
     o.fin("hook", t1)
     # ---- big vehicles: train with people standing + walking; icons for plane/ship/bus; then one scene per example
     a, b = E[1]["start"], E[1]["end"]
@@ -368,10 +388,10 @@ def story(o, st):
     # ---- her quiz: the van drives in with a question mark
     a = E[3]["start"]
     o.clip("quiz", a, CLIP, 3, lab("ql", 330, "YOUR TURN · QUICK TEST") + veh("van", "vv") +
-           f'<div class="c" id="qq" style="top:695px;font:800 76px/1.1 J;color:{th["text"]};white-space:nowrap;{tsh}">I am <span style="color:#9CA3AF">____</span> the van.</div>'
-           f'<div class="c" id="qo" style="top:792px;display:flex;gap:30px"><span id="qon" style="padding:10px 34px;border-radius:20px;border:5px solid {ON};color:{ON if st != "d" else "#fff"};font:800 60px/1 J">on?</span>'
+           f'<div class="c" id="qq" style="top:690px;font:800 72px/1.1 J;color:{th["text"]};white-space:nowrap;{tsh}">I am <span style="color:#9CA3AF">____</span> the van.</div>'
+           f'<div class="c" id="qo" style="top:780px;display:flex;gap:30px"><span id="qon" style="padding:10px 34px;border-radius:20px;border:5px solid {ON};color:{ON if st != "d" else "#fff"};font:800 60px/1 J">on?</span>'
            f'<span id="qin" style="padding:10px 34px;border-radius:20px;border:5px solid {IN};color:{IN if st != "d" else "#fff"};font:800 60px/1 J">in?</span></div>'
-           '<div class="c cta" id="qcta" style="top:885px;background:#E1306C;color:#fff">💬 Comment karo: on ya in?</div>', z=10)
+           '<div class="c cta" id="qcta" style="top:868px;background:#E1306C;color:#fff;font-size:40px;padding:18px 34px">💬 Comment karo: on ya in?</div>', z=10)
     o.a('tl.set("#vv", {opacity: 0}, 0);'); drive_in(o, "vv", B["quiz_q"] - 0.3)
     o.fade("#qq", B["quiz_q"]); o.pop("#qon", B["quiz_on"]); o.pop("#qin", B["quiz_in"]); o.pop("#qcta", B["quiz_cta"])
     o.a(f'tl.fromTo("#qcta", {{scale: 1}}, {{scale: 1.06, duration: 0.3, yoyo: true, repeat: 3}}, {B["quiz_cta"] + 0.4:.3f});')
@@ -380,7 +400,7 @@ def story(o, st):
 
 
 def style_c(o):
-    story(o, "c"); recap(o, "light", 300); follow_end(o, 1000)
+    panel(o, "c"); story(o, "c"); recap(o, "light", 300); follow_end(o, 1000)
 
 
 # ---------------- style D: black top half, copied from the user's 2nd reference (dark "grammar challenge" look) ----------------
@@ -409,7 +429,7 @@ K_SUBS = [(0, 0.36, "I am ___ the train."), (0, 2.08, "Yahan correct answer kya 
 
 
 def style_d(o):
-    o.clip("kbgc", 0, DUR + 0.1, 1, '<div class="kbg"></div>')
+    panel(o, "d")
     o.clip("khead", 0, CLIP, 9, '<div style="left:90px;right:90px;top:262px;display:flex;justify-content:space-between" class="klab"><span>IN vs ON · VEHICLES</span>'
            f'<span id="kpart" style="color:#fff">PART <span style="color:{KY}">1</span>/4</span></div>'
            '<div class="c kseg" style="top:300px">' + "".join(f'<i id="kg{j}"></i>' for j in range(4)) + '</div>', z=15)
@@ -433,7 +453,7 @@ R_CSS = f""".paper{{left:0;right:0;top:0;height:760px;background-color:#FBF3E8;b
 .sub b{{color:{RO}}}.subw{{padding:14px 30px;border-radius:30px;background:{RO};color:#fff;font:800 62px/1 J;text-transform:uppercase;box-shadow:0 8px 0 #C2410C}}
 """
 def style_r(o):
-    o.clip("rpaper", 0, DUR + 0.1, 1, '<div class="paper" style="height:930px"></div>')
+    panel(o, "r")
     chips = [(0, E[1]["start"], RO, "1", 'IN <span style="color:#1F2937">ya</span> ON? 🤔'),
              (E[1]["start"], E[2]["start"], RB, "2", f'<span style="color:{RB}">TRAIN</span> • <span style="color:{RT}">PLANE</span> • <span style="color:{RP}">SHIP</span> • <span style="color:#CA8A04">BUS</span>'),
              (E[2]["start"], E[3]["start"], RO, "3", f'<span style="color:{RO}">CAR</span> • <span style="color:#CA8A04">TAXI</span>'),
@@ -464,22 +484,30 @@ window.__timelines["main"] = tl;</script></body></html>'''
     (od / "index.html").write_text(page)
 
 
+def push_expr(d):
+    """y offset (px) of her picture: 0 -> d when the panel slides in (PUSH_IN), back to 0 at CLIP; smoothstep like power2.inOut."""
+    u = f"((t-{PUSH_IN:.3f})/{PUSH_DUR})"; v = f"((t-{CLIP:.3f})/{PUSH_DUR})"
+    ss = lambda x: f"(3*{x}*{x}-2*{x}*{x}*{x})"
+    return (f"if(lt(t,{PUSH_IN:.3f}),0,if(lt(t,{PUSH_IN + PUSH_DUR:.3f}),{d}*{ss(u)},if(lt(t,{CLIP:.3f}),{d},"
+            f"if(lt(t,{CLIP + PUSH_DUR:.3f}),{d}*(1-{ss(v)}),0))))")
+
+
 def compose(style, preview):
     W, H = (1080, 1920) if preview else (2160, 3840)
     ins, parts = [], []
-    d = round(SHIFT.get(style, 0) * W / 1080)
     for i, e in enumerate(E):
         ins += ["-ss", f"{e['a']}", "-t", f"{e['n'] / FPS + 0.3:.3f}", "-i", str(RAW / f"take_{e['take']}.mov")]
-        f = (f"[{i}:v]fps={FPS},crop=iw/{ZOOM}:ih/{ZOOM}:(iw-iw/{ZOOM})/2:ih*{FACE_Y}-ih/{ZOOM}*{FACE_Y},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,"
-             f"trim=end_frame={e['n']},setpts=PTS-STARTPTS")
-        if d and style == "c":
-            f += f",split[m{i}][n{i}];[n{i}]gblur=sigma={40 * W // 1080}[nb{i}];[m{i}]crop={W}:{H - d}:0:0[mc{i}];[nb{i}][mc{i}]overlay=0:{d}"
-        elif d:
-            f += f",crop={W}:{H - d}:0:0,pad={W}:{H}:0:{d}:black"
-        parts.append(f + f"[v{i}]")
+        parts.append(f"[{i}:v]fps={FPS},crop=iw/{ZOOM}:ih/{ZOOM}:(iw-iw/{ZOOM})/2:ih*{FACE_Y}-ih/{ZOOM}*{FACE_Y},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,"
+                     f"trim=end_frame={e['n']},setpts=PTS-STARTPTS[v{i}]")
     k = len(SEGS)
-    fc = (";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,tpad=stop_mode=clone:stop_duration={TAIL},"
-          f"gblur=sigma={17 if preview else 34}:enable='gte(t,{CLIP:.3f})',format=yuv420p[b];[{k}:v]format=yuva420p[o];[b][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
+    vid = "".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,tpad=stop_mode=clone:stop_duration={TAIL},gblur=sigma={17 if preview else 34}:enable='gte(t,{CLIP:.3f})'"
+    if style in SHIFT:
+        d = round(SHIFT[style] * W / 1080)
+        fc = (";".join(parts) + f";{vid}[her];color=c={CANVAS[style]}:s={W}x{H}:r={FPS}:d={DUR:.3f}[cv];"
+              f"[cv][her]overlay=x=0:y='{push_expr(d)}':eval=frame,format=yuv420p[b]")
+    else:
+        fc = ";".join(parts) + f";{vid},format=yuv420p[b]"
+    fc += f";[{k}:v]format=yuva420p[o];[b][o]overlay=0:0:format=yuv420,format=yuv420p[v]"
     out = HERE / "renders" / (f"nikita17_{style}_preview.mp4" if preview else f"nikita17_{style}_4k.mp4"); out.parent.mkdir(exist_ok=True)
     enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"] if preview else ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-profile:v", "high", "-level", "5.2"]
     subprocess.run(["ffmpeg", "-v", "error", "-stats", "-y", *ins, "-c:v", "libvpx-vp9", "-i", str(HERE / "build" / f"overlay_{style}_{W}.webm"), "-i", str(HERE / "build" / "mix.wav"),
