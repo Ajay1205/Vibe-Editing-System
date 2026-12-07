@@ -373,6 +373,23 @@ full-screen cutaway / C photo band on top -> user chose C, after fixes:
 - Berry #B3123F / cream / ink, Anton hook + Plus Jakarta Sans, Hinglish meaning per line. 17.9 s H.264 CRF 15 = 71 MiB.
 - Cover: smiling frame @ 8.05 s moved down like the video, 3x2 collage of the 6 photos with the title, question card.
 
+## Nikita 17 "IN vs ON (vehicles)" (`edits/nikita17`, 4 takes, four finals, 7 Dec)
+
+Take 1 quiz hook (I am ___ the train -> ON), take 2 big vehicles = ON (stand + walk, 4 examples), take 3 small vehicles =
+IN (only sit), take 4 her van quiz. `build.py prep|overlay|compose <a|c|d|r> [--preview]` + `mix.py` (-14.1 LUFS).
+The user asked for several looks + two reference reels; delivered all four in 4K (H.264 CRF 15, 154-222 MiB each):
+- A colour-coded rule (ON blue / IN orange, Anton titles above her head, white card at chest).
+- C/D/R share an ANIMATED STORY (`story()`, `veh()`): drawn train/plane/ship/bus drive in with people standing + walking
+  inside (= ON), car/taxi where the person stands up and bumps the roof 💥 (= IN), van with "?" for her quiz, red ring that
+  draws itself around the wrong "in", full subtitles of her speech with ON/IN colour-coded, ON|IN "Save karo" cheat-sheet.
+- REFERENCE RULE (user, strongly): in both reference reels a coloured PANEL SLIDES DOWN FROM THE TOP AND PUSHES THE
+  SPEAKER'S VIDEO DOWN (not a fixed strip, not a blur). `panel()` animates the panel height and `compose()` moves her
+  picture with the same smoothstep (`push_expr`). D = black panel + series header + PART bars (2nd reference), R = cream
+  graph paper + orange edge + numbered chips (1st reference); in D and R the push happens right at the start (PUSH_AT).
+  C = sky + road panel (vehicles drive on the road), pushed in on the quiz answer. The blurred-wall top was rejected.
+- "Don't just copy the references, make it better" / then "copy as it is or better it": keep the reference mechanics
+  (push-down panel, chips, tiles, subtitles) and add explanatory animation on top.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
