@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:J;src:url(fonts/pjs800.woff2);font-weight:800}@font-face{font-family:J;src:url(fonts/pjs600.woff2);font-weight:600}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;background:transparent}*{box-sizing:border-box}#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:J;color:#fff}
+.clip,.layer{position:absolute;inset:0}.layer>div{position:absolute}.c{left:0;right:0;margin:0 auto;width:fit-content;text-align:center}
+.sh{text-shadow:0 3px 4px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.5)}.st{-webkit-text-stroke:9px #111827;paint-order:stroke fill}
+.box{display:inline-block;line-height:1;padding:8px 18px 2px;border-radius:14px;-webkit-text-stroke:0;color:#fff}.onb{background:#2563EB}.inb{background:#F97316}
+.hl{display:inline-block;padding:2px 14px 6px;border-radius:12px;color:#fff;line-height:1.1}
+.card{left:70px;right:70px;padding:24px 28px;border-radius:28px;background:#fff;color:#111827;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.em{font:84px/1 sans-serif;display:inline-block}
+.cta{padding:22px 40px;border-radius:44px;font:800 44px/1 J;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#hook,#nudge{z-index:20}#end{z-index:30}
+.paper{left:0;right:0;top:0;height:760px;background-color:#FBF3E8;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:44px 44px;border-bottom:8px solid #F26B1D}
+.topic{padding:12px 30px;border-radius:40px;background:#F26B1D;color:#fff;font:800 64px/1 J;letter-spacing:1px;box-shadow:0 6px 0 #C2410C}
+.tile{width:220px;height:250px;border-radius:26px;border:7px solid;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 30px/1 J;color:#1F2937;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.tile .ic{font:110px/1 sans-serif}
+.chip{padding:12px 26px;border-radius:40px;background:#fff;font:800 40px/1 J;color:#1F2937;box-shadow:0 8px 22px rgba(0,0,0,.25);white-space:nowrap}
+.chip .n{display:inline-block;width:48px;height:48px;border-radius:50%;color:#fff;text-align:center;line-height:48px;margin-right:12px;font-size:30px;vertical-align:middle}
+.pt{width:200px;height:210px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:800 28px/1 J;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.pt .ic{font:110px/1 sans-serif}
+.sub{padding:16px 30px;border-radius:24px;background:#fff;color:#1F2937;font:800 58px/1.15 J;text-transform:uppercase;box-shadow:0 10px 28px rgba(0,0,0,.35);text-align:center;white-space:nowrap}
+.sub b{color:#F26B1D}.subw{padding:14px 30px;border-radius:30px;background:#F26B1D;color:#fff;font:800 62px/1 J;text-transform:uppercase;box-shadow:0 8px 0 #C2410C}
+
+.blank{color:#9CA3AF}#root{width:1080px;height:1920px}#stage{transform:scale(1.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="59.600" data-width="1080" data-height="1920" data-fps="30"><div id="stage">
+<div id="hook" class="clip" data-start="0.000" data-duration="13.633" data-track-index="3"><div class="layer"><div class="paper" id="pp"></div><div class="c" style="top:270px;display:flex;align-items:center;gap:20px"><span class="topic" id="tp">IN vs ON</span><span id="tp2" style="font:800 44px/1 J;color:#1F2937">= VEHICLES! 🚦</span></div><div class="c" style="top:400px;display:flex;gap:22px"><div class="tile" id="it0" style="border-color:#3B82F6"><span class="ic">🚆</span>TRAIN</div><div class="tile" id="it1" style="border-color:#14B8A6"><span class="ic">✈️</span>PLANE</div><div class="tile" id="it2" style="border-color:#F26B1D"><span class="ic">🚗</span>CAR</div><div class="tile" id="it3" style="border-color:#8B5CF6"><span class="ic">💬</span>GUESS</div></div><div class="c sub" id="hs" style="top:1180px">I AM <b>___</b> THE TRAIN?</div><div class="c sub" id="hs2" style="top:1180px">90% SAY <b>"IN"</b> 😬</div><div class="c subw" id="hw" style="top:1180px">ON ✅</div><div class="c sub" id="hs3" style="top:1180px">I AM <b>ON</b> THE TRAIN.</div></div></div>
+<div id="big" class="clip" data-start="13.633" data-duration="23.133" data-track-index="2"><div class="layer"><div class="c chip" id="bc" style="top:265px"><span class="n" style="background:#3B82F6">1</span><span style="color:#F26B1D">TRAIN</span> • <span style="color:#3B82F6">PLANE</span> • <span style="color:#14B8A6">SHIP</span> • <span style="color:#8B5CF6">BUS</span></div><div class="c" style="top:355px;display:flex;gap:18px"><div class="pt" id="bp0" style="background:#DBEAFE;color:#1F2937"><span class="ic">🚆</span>TRAIN</div><div class="pt" id="bp1" style="background:#CCFBF1;color:#1F2937"><span class="ic">✈️</span>PLANE</div><div class="pt" id="bp2" style="background:#E0E7FF;color:#1F2937"><span class="ic">🚢</span>SHIP</div><div class="pt" id="bp3" style="background:#FEF3C7;color:#1F2937"><span class="ic">🚌</span>BUS</div></div><div class="c sub" id="bs0" style="top:1180px">KHADE <b>HO SAKTE</b> 🧍</div><div class="c sub" id="bs1" style="top:1180px"><b>WALK</b> BHI KAR SAKTE 🚶</div><div class="c sub" id="bs2" style="top:1180px">BADE VEHICLES = <b>ON</b></div><div class="c sub" id="bs3" style="top:1180px">I AM <b>ON</b> THE TRAIN.</div><div class="c sub" id="bs4" style="top:1180px">I AM <b>ON</b> THE PLANE.</div><div class="c sub" id="bs5" style="top:1180px">I AM <b>ON</b> THE SHIP.</div><div class="c sub" id="bs6" style="top:1180px">I AM <b>ON</b> THE BUS.</div></div></div>
+<div id="small" class="clip" data-start="36.767" data-duration="13.533" data-track-index="2"><div class="layer"><div class="c chip" id="sc" style="top:265px"><span class="n" style="background:#F26B1D">2</span><span style="color:#F26B1D">CAR</span> • <span style="color:#CA8A04">TAXI</span> = <span style="color:#F26B1D">IN</span></div><div class="c" style="top:355px;display:flex;gap:18px"><div class="pt" id="sp0" style="background:#FFEDD5;color:#1F2937"><span class="ic">🚗</span>CAR</div><div class="pt" id="sp1" style="background:#FEF9C3;color:#1F2937"><span class="ic">🚕</span>TAXI</div></div><div class="c sub" id="ss0" style="top:1180px">I AM <b>IN</b> THE CAR.</div><div class="c sub" id="ss1" style="top:1180px">I AM <b>IN</b> THE TAXI.</div><div class="c sub" id="ss2" style="top:1180px">CHHOTE VEHICLES = <b>IN</b></div><div class="c sub" id="ss3" style="top:1180px">SIRF <b>BAITH</b> SAKTE 🪑</div><div class="c sub" id="ss4" style="top:1180px">WALK <b>NAHI</b> KAR SAKTE ❌</div></div></div>
+<div id="quiz" class="clip" style="z-index:10" data-start="50.300" data-duration="9.400" data-track-index="3"><div class="layer"><div class="paper" style="height:1060px"></div><div class="c" style="top:280px;padding:10px 24px;border-radius:30px;background:#1F2937;color:#fff;font:800 36px/1 J" id="qc">YOUR TURN</div><div class="c" id="qv" style="top:350px;font:200px/1 sans-serif">🚐</div><div class="c" id="qcard" style="top:600px;width:880px;padding:34px 40px;border-radius:30px;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.15);text-align:left;font:800 80px/1.15 J;color:#1F2937">I AM <span style="display:inline-block;width:200px;border-bottom:8px solid #F26B1D"></span><br><span style="color:#F26B1D">THE VAN.</span></div><div class="c" id="qo" style="top:880px;display:flex;gap:24px"><span class="subw" style="background:#3B82F6;box-shadow:0 8px 0 #1D4ED8">ON?</span><span class="subw">IN?</span></div><div class="c" id="qcta" style="top:1240px;padding:22px 40px;border-radius:44px;background:#F26B1D;color:#fff;font:800 46px/1 J;box-shadow:0 8px 0 #C2410C">💬 COMMENT YOUR ANSWER</div></div></div>
+<div id="nudge" class="clip" style="z-index:20" data-start="36.817" data-duration="2.550" data-track-index="8"><div class="layer"><div class="c cta" id="nd" style="top:1080px;background:#E1306C">🔔 Follow karo · roz ek English trick</div></div></div>
+<div id="end" class="clip" style="z-index:30" data-start="56.200" data-duration="3.500" data-track-index="9"><div class="layer"><div class="c cta" id="fb" style="top:1360px;background:#E1306C">👉 Follow karo · roz ek English trick</div><div id="hd" style="left:700px;top:1405px;font:96px/1 sans-serif">👆</div></div></div>
+</div></div><script>window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tp", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)"}, 0.0);
+tl.fromTo("#tp2", {opacity: 0, x: -20}, {opacity: 1, x: 0, duration: 0.3}, 0.3);
+tl.fromTo("#it0", {rotationY: 90, opacity: 0}, {rotationY: 0, opacity: 1, duration: 0.35, ease: "power2.out"}, 0.250);
+tl.fromTo("#it1", {rotationY: 90, opacity: 0}, {rotationY: 0, opacity: 1, duration: 0.35, ease: "power2.out"}, 0.370);
+tl.fromTo("#it2", {rotationY: 90, opacity: 0}, {rotationY: 0, opacity: 1, duration: 0.35, ease: "power2.out"}, 0.490);
+tl.fromTo("#it3", {rotationY: 90, opacity: 0}, {rotationY: 0, opacity: 1, duration: 0.35, ease: "power2.out"}, 0.610);
+tl.set("#hs", {opacity: 0}, 0);
+tl.fromTo("#hs", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 0.000);
+tl.to("#hs", {opacity: 0, duration: 0.12}, 5.570);
+tl.set("#hs2", {opacity: 0}, 0);
+tl.fromTo("#hs2", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 5.670);
+tl.to("#hs2", {opacity: 0, duration: 0.12}, 11.090);
+tl.set("#hw", {opacity: 0}, 0);
+tl.fromTo("#hw", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 11.190);
+tl.to("#hw", {opacity: 0, duration: 0.12}, 11.740);
+tl.set("#hs3", {opacity: 0}, 0);
+tl.fromTo("#hs3", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 11.790);
+tl.to("#hook .layer > div", {opacity: 0, duration: 0.12}, 13.513);
+tl.fromTo("#bc", {opacity: 0, y: -20}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 13.633);
+tl.fromTo("#bp0", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 13.833);
+tl.fromTo("#bp1", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 17.873);
+tl.fromTo("#bp2", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 19.053);
+tl.fromTo("#bp3", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 20.093);
+tl.to("#big .pt", {opacity: 0.4, scale: 0.92, duration: 0.15}, 29.783);
+tl.to("#bp0", {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}, 29.833);
+tl.to("#big .pt", {opacity: 0.4, scale: 0.92, duration: 0.15}, 31.743);
+tl.to("#bp1", {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}, 31.793);
+tl.to("#big .pt", {opacity: 0.4, scale: 0.92, duration: 0.15}, 33.543);
+tl.to("#bp2", {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}, 33.593);
+tl.to("#big .pt", {opacity: 0.4, scale: 0.92, duration: 0.15}, 35.223);
+tl.to("#bp3", {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}, 35.273);
+tl.set("#bs0", {opacity: 0}, 0);
+tl.fromTo("#bs0", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 14.433);
+tl.to("#bs0", {opacity: 0, duration: 0.1}, 15.893);
+tl.set("#bs1", {opacity: 0}, 0);
+tl.fromTo("#bs1", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 15.993);
+tl.to("#bs1", {opacity: 0, duration: 0.1}, 24.633);
+tl.set("#bs2", {opacity: 0}, 0);
+tl.fromTo("#bs2", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 24.733);
+tl.to("#bs2", {opacity: 0, duration: 0.1}, 29.733);
+tl.set("#bs3", {opacity: 0}, 0);
+tl.fromTo("#bs3", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 29.833);
+tl.to("#bs3", {opacity: 0, duration: 0.1}, 31.743);
+tl.set("#bs4", {opacity: 0}, 0);
+tl.fromTo("#bs4", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 31.793);
+tl.to("#bs4", {opacity: 0, duration: 0.1}, 33.543);
+tl.set("#bs5", {opacity: 0}, 0);
+tl.fromTo("#bs5", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 33.593);
+tl.to("#bs5", {opacity: 0, duration: 0.1}, 35.223);
+tl.set("#bs6", {opacity: 0}, 0);
+tl.fromTo("#bs6", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 35.273);
+tl.to("#big .layer > div", {opacity: 0, duration: 0.12}, 36.647);
+tl.fromTo("#sc", {opacity: 0, y: -20}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 36.767);
+tl.fromTo("#sp0", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 38.147);
+tl.fromTo("#sp1", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 39.587);
+tl.to("#small .pt", {opacity: 0.4, scale: 0.92, duration: 0.15}, 41.997);
+tl.to("#sp0", {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}, 42.047);
+tl.to("#small .pt", {opacity: 0.4, scale: 0.92, duration: 0.15}, 43.677);
+tl.to("#sp1", {opacity: 1, scale: 1.08, duration: 0.2, ease: "back.out(2)"}, 43.727);
+tl.set("#ss0", {opacity: 0}, 0);
+tl.fromTo("#ss0", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 42.047);
+tl.to("#ss0", {opacity: 0, duration: 0.1}, 43.677);
+tl.set("#ss1", {opacity: 0}, 0);
+tl.fromTo("#ss1", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 43.727);
+tl.to("#ss1", {opacity: 0, duration: 0.1}, 45.907);
+tl.set("#ss2", {opacity: 0}, 0);
+tl.fromTo("#ss2", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 46.007);
+tl.to("#ss2", {opacity: 0, duration: 0.1}, 47.487);
+tl.set("#ss3", {opacity: 0}, 0);
+tl.fromTo("#ss3", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 47.587);
+tl.to("#ss3", {opacity: 0, duration: 0.1}, 49.307);
+tl.set("#ss4", {opacity: 0}, 0);
+tl.fromTo("#ss4", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.25, ease: "back.out(2)"}, 49.407);
+tl.to("#small .layer > div", {opacity: 0, duration: 0.12}, 50.180);
+tl.fromTo("#qc", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 50.300);
+tl.fromTo("#qv", {x: 900}, {x: 0, duration: 0.6, ease: "power3.out"}, 50.720);
+tl.fromTo("#qcard", {opacity: 0, y: 40}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 50.920);
+tl.fromTo("#qo", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 52.910);
+tl.fromTo("#qcta", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 54.590);
+tl.to("#qcta", {y: -110, duration: 0.3}, 56.200);
+tl.fromTo("#nd", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 36.817);
+tl.to("#nudge .layer > div", {opacity: 0, duration: 0.12}, 39.247);
+tl.fromTo("#fb", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, x: 0, y: 0, duration: 0.32, ease: "back.out(2)"}, 56.250);
+tl.fromTo("#hd", {opacity: 0, x: 140, y: 140}, {opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power2.out"}, 57.800);
+tl.to("#fb", {scale: 0.92, duration: 0.08, yoyo: true, repeat: 1}, 58.450);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow 💛", backgroundColor: "#111827"}, 58.550);
+tl.to("#hd", {opacity: 0, duration: 0.3}, 58.900);
+window.__timelines["main"] = tl;</script></body></html>
