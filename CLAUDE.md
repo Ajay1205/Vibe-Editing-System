@@ -390,6 +390,20 @@ The user asked for several looks + two reference reels; delivered all four in 4K
 - "Don't just copy the references, make it better" / then "copy as it is or better it": keep the reference mechanics
   (push-down panel, chips, tiles, subtitles) and add explanatory animation on top.
 
+## Manisha 14 "Afforestation vs Deforestation" (`edits/manisha14`, 6 takes, three 4K finals, 8 Dec)
+
+Hook / afforestation / deforestation / Great Nicobar example (her words: ~7 lakh trees for an airport) / "yaad rakhiye" /
+outro. `build.py prep|overlay|compose <l|d|n> [--preview]` + `mix.py` (her chain, master +0.3 dB -> -14.0 LUFS).
+Push-down panel at the start (Nikita 17 mechanic: zoom 1.15, her picture pushed 420 px, panel 1080 px), subtitles of
+everything she says on her chest (green = afforestation, red = deforestation), max-width 840 px so long lines wrap
+inside the side safe zone; follow nudge at the "yaad rakhiye" take; end recap + follow tap.
+- l = nature panel (sky + grass), d = black panel: saplings grow into a jungle, an axe fells trees into stumps, island +
+  plane + counter to 7,00,000. n = "Living Landscape + Dictionary" (user: "I like this"): the panel is a sunrise
+  landscape whose hills turn green as trees sprout / brown as a chainsaw fells them; dictionary cards type each word
+  with IPA + "bolo: a-for-es-TAY-shun" + noun + meaning (pronunciation = extra learning value); sea scene with dotted
+  flight route + "📍 Great Nicobar, India" lower third. 56 s H.264 CRF 15 = 230-236 MiB each.
+- Hook elements must wait until the panel has slid in (otherwise they flash over her face for 0.3 s).
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
