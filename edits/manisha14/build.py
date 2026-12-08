@@ -104,7 +104,7 @@ def common(o, st):
         a = T(seg, s0); nx = SUBS[k + 1] if k + 1 < len(SUBS) else None
         b = T(nx[0], nx[1]) if nx and nx[0] == seg else E[seg]["end"]
         h2 = h.replace("<g>", f'<b style="color:#4ADE80">').replace("</g>", "</b>").replace("<r>", f'<b style="color:#F87171">').replace("</r>", "</b>")
-        o.clip(f"sb{k}", a, b, 7, f'<div class="c" id="sbx{k}" style="top:1490px;padding:12px 26px;border-radius:18px;background:rgba(15,23,42,.78);color:#fff;font:700 44px/1.25 J;white-space:nowrap">{h2}</div>', z=12)
+        o.clip(f"sb{k}", a, b, 7, f'<div class="c" id="sbx{k}" style="top:1480px;max-width:840px;padding:12px 26px;border-radius:18px;background:rgba(15,23,42,.78);color:#fff;font:700 44px/1.25 J;text-align:center;text-wrap:balance">{h2}</div>', z=12)
         o.a(f'tl.fromTo("#sbx{k}", {{opacity: 0, y: 10}}, {{opacity: 1, y: 0, duration: 0.15}}, {a:.3f});')
     # follow nudge + end recap + follow tap
     o.clip("nudge", NUDGE[0], NUDGE[1], 8, '<div class="c cta" id="nd" style="top:900px;background:#E1306C">🔔 Follow karo · roz ek English trick</div>', z=30)
