@@ -122,8 +122,9 @@ def build(o, st):
            f'<span class="e" id="hq" style="font:400 110px/1 A;color:{t["ink"]}">?</span><span class="e" id="hs1" style="font-size:84px">🪵</span><span class="e" id="hs2" style="font-size:84px">🪵</span></div>'
            + ground("gr0", 800) + card("hc1", 860, f'Sunne mein <b>same</b>… par <span style="color:{G}">difference</span> kya hai? 🤔')
            + card("hc2", 860, 'Aasaan tareeke se samajhte hain 👇'))
-    o.pop("#h1", T(0, 0.30), "scale: 1.6"); o.fade("#hv", T(0, 1.0)); o.pop("#h2", T(0, 1.35), "scale: 1.6")
-    for i, s0 in enumerate((0.6, 0.8)): o.pop(f"#hf{i + 1}", T(0, s0))
+    o.a('tl.set("#gr0", {opacity: 0}, 0);'); o.a(f'tl.to("#gr0", {{opacity: 1, duration: 0.2}}, {PUSH_AT + PUSH_DUR:.3f});')  # nothing before the panel is in
+    o.pop("#h1", max(T(0, 0.30), PUSH_AT + PUSH_DUR), "scale: 1.6"); o.fade("#hv", T(0, 1.0)); o.pop("#h2", T(0, 1.35), "scale: 1.6")
+    for i, s0 in enumerate((0.6, 0.8)): o.pop(f"#hf{i + 1}", max(T(0, s0), PUSH_AT + PUSH_DUR + 0.05))
     for i, s0 in enumerate((1.6, 1.8)): o.pop(f"#hs{i + 1}", T(0, s0))
     o.hide("#hq"); o.pop("#hq", T(0, 8.20), "scale: 2.5")
     o.a(f'tl.to("#hq", {{rotation: 12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut"}}, {T(0, 8.6):.3f});')
