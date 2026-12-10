@@ -404,6 +404,17 @@ inside the side safe zone; follow nudge at the "yaad rakhiye" take; end recap + 
   flight route + "📍 Great Nicobar, India" lower third. 56 s H.264 CRF 15 = 230-236 MiB each.
 - Hook elements must wait until the panel has slid in (otherwise they flash over her face for 0.3 s).
 
+## Manisha 15 "Rain scale" (`edits/manisha15`, one 9 s take, 10 Dec)
+
+It's sprinkling / drizzling / raining / pouring / lashing. `build.py prep|overlay|compose [--preview]` + `mix.py`.
+Push-down sky panel from the start (panel 1010 px, her picture pushed 420 px). Per word: the sky darkens (five stacked
+gradient layers crossfading -- GSAP does not tween gradient strings), more/faster/slanted drops, a 5-step RAIN METER
+fills, the cloud greys, a puddle grows; lightning flashes + thunder on "lashing". Word in Anton + Hinglish meaning pill.
+A synthesised rain bed (filtered noise stepping up per word, `rain_bed()`) sits under her voice. Short reel with a 4 s
+tail: master +1.2 dB to land -14.0 LUFS. Follow nudge at 1528 px (1470 touched her chin). 13.3 s H.264 CRF 15.
+- GSAP gotchas: fromTo in a paused timeline renders its start state at t=0 (bolt and drops showed from frame 1) --
+  use tl.set + tl.to, or immediateRender: false.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
