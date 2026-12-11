@@ -415,6 +415,13 @@ tail: master +1.2 dB to land -14.0 LUFS. Follow nudge at 1528 px (1470 touched h
 - GSAP gotchas: fromTo in a paused timeline renders its start state at t=0 (bolt and drops showed from frame 1) --
   use tl.set + tl.to, or immediateRender: false.
 
+## Nikita 18 "Me too vs Me neither" (`edits/nikita18`, 5 takes, 11 Dec)
+
+- User, 11 Dec: "let's not do the half-half screen anymore, I don't like these designs" -> NO push-down panel / split
+  screen from now on (overrides the Nikita 17 push-down rule for new reels); she stays full frame, text on the wall above
+  her head (y 262-600, her hair starts ~620) and at chest/desk (y 1400-1560). Board v2 (`board_opts/make2.py`):
+  A text thread, B bold equation + subtitles, C sticky notes. Remove all pauses/breaks (cut at energy edges, never in a word).
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
