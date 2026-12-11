@@ -66,7 +66,7 @@ R = [dict(stmt="I don't like eating chocolates.", sign=NEG, a=T(2, 0.59), b=T(3,
           rep=[("Me too", True, T(4, 11.92))]),
      dict(stmt="I want to improve my English.", sign=None, a=T(5, 3.60), b=CLIP, tag=None, rule=None,
           rep=[("?", "quiz", T(5, 4.30))])]
-LABELS = [("👀 Galti pakdo!", 0.0, T(2, 4.02)), ("🤔 Kuch galat laga?", T(2, 4.02), T(3, 0.12)), ("📝 EXAMPLE", T(3, 0.12), T(4, 0.2)),
+LABELS = [("👀 Galti pakdo!", 0.0, T(2, 4.02)), ("🤔 Sahi reply kya hai?", T(2, 4.02), T(3, 0.12)), ("📝 EXAMPLE", T(3, 0.12), T(4, 0.2)),
           ("🙋‍♀️ ME TOO kab?", T(4, 0.2), T(5, 0.0)), ("🧠 QUIZ · aapka reply?", T(5, 0.0), CLIP)]
 # chest line for a / c: (html, start, end, kind) kind 'rule' gets the answer colour
 NOTES = [("Kya aapko friend ke reply mein kuch galat laga? 🤔", T(2, 4.02), T(2, 7.3), "n"),
@@ -168,7 +168,7 @@ def style_a(o):
         if r["sign"]:
             tx, bg, fg = SIGNTAG[r["sign"]]
             tag = f'<span id="tg{k}" style="display:inline-block;margin-left:10px;padding:3px 10px;border-radius:10px;background:{bg};color:{fg}">{tx}</span>'
-        o.clip(f"st{k}", r["a"], r["b"], 3, f'<div id="sb{k}" style="left:120px;top:305px;max-width:660px;padding:22px 28px;border-radius:34px 34px 34px 8px;background:rgba(255,255,255,.97);box-shadow:0 14px 34px rgba(0,0,0,.25);transform-origin:0 100%">'
+        o.clip(f"st{k}", r["a"], r["b"], 3, f'<div id="sb{k}" style="left:120px;top:305px;max-width:840px;padding:22px 28px;border-radius:34px 34px 34px 8px;background:rgba(255,255,255,.97);box-shadow:0 14px 34px rgba(0,0,0,.25);transform-origin:0 100%">'
                f'<div style="font:800 22px/1 J;color:#8A8F98;letter-spacing:2px;margin-bottom:8px">NIKITA{tag}</div><div style="font:800 46px/1.15 J;color:#111">{r["stmt"]}</div></div>')
         o.pop(f"#sb{k}", r["a"], "scale: 0.6, y: 30", 0.35)
         if tag: o.pop(f"#tg{k}", max(r["tag"], r["a"] + 0.2), "scale: 0.2", 0.3)
