@@ -421,6 +421,11 @@ tail: master +1.2 dB to land -14.0 LUFS. Follow nudge at 1528 px (1470 touched h
   screen from now on (overrides the Nikita 17 push-down rule for new reels); she stays full frame, text on the wall above
   her head (y 262-600, her hair starts ~620) and at chest/desk (y 1400-1560). Board v2 (`board_opts/make2.py`):
   A text thread, B bold equation + subtitles, C sticky notes. Remove all pauses/breaks (cut at energy edges, never in a word).
+- Built all three (`build.py prep|overlay|compose <a|b|c> [--preview]` + `mix.py <st>`); user chose A + C for 4K.
+  `edl()` cuts every gap >= 0.30 s from the energy segments (pad 0.07 / 0.14, on the 30 fps grid), alternating 1.00 / 1.08
+  punch per piece (pivot (0.5,0.42)); takes decoded once each with `select` (no 40-input graphs). 40.4 s + 3.9 s end.
+  Mix: -13.1 chain, master -0.5 dB -> -14.0 LUFS. Long chat messages must stay on one line (max-width 840) or the reply
+  bubble overlaps them.
 
 ## Working rules (from the guide)
 
