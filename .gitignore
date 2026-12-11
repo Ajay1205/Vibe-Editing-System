@@ -71,3 +71,5 @@ edits/*/cover/img/
 footage/nikita17/ref/
 edits/*/fonts/*.woff2
 edits/*/board_opts/fonts/
+edits/*/board_opts/bg*/
+edits/*/board_opts/board*.jpg
