@@ -216,7 +216,7 @@ def style_b(o):
     box = lambda txt, bg, strike=False: (f'<span style="display:inline-block;padding:4px 26px;background:{bg};color:#111;transform:rotate(-2deg);'
                                         + ("text-decoration:line-through;text-decoration-color:#EF4444;text-decoration-thickness:14px" if strike else "") + f'">{txt}</span>')
     # top states: (t0, t1, header, big html, sub line)
-    S = [(0.0, R[0]["rep"][0][2], "", box("GALTI PAKDO 👀", "#FFD43B"), "")]
+    S = [(0.0, R[0]["rep"][0][2], "", box("GALTI PAKDO 👀", "#FFD43B").replace("<span style=\"", "<span style=\"font-size:112px;"), "")]
     r = R[0]; rp = r["rep"]
     S += [(rp[0][2], rp[1][2], "FRIEND KA REPLY 🙋‍♀️", box("ME TOO", "#fff") + " ?", ""),
           (rp[1][2], r["tag"], "FRIEND KA REPLY", box("ME TOO", "#fff", True) + " ❌", "Galat reply! 😬"),
