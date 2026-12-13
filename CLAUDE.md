@@ -427,6 +427,19 @@ tail: master +1.2 dB to land -14.0 LUFS. Follow nudge at 1528 px (1470 touched h
   Mix: -13.1 chain, master -0.5 dB -> -14.0 LUFS. Long chat messages must stay on one line (max-width 840) or the reply
   bubble overlaps them.
 
+## Nikita 19 "Going to" (`edits/nikita19`, 4 takes, 13 Dec)
+
+Take 1 intro (kab use karte hain? + 3 Hindi lines out/walk/school + "in sentences mein going to" + "chaliye examples"),
+takes 2-3 Hindi -> English examples (school, eat the food, watch a movie, meet my friend), take 4 rule (going to + V1) and
+quiz ("Main sone ja rahi hoon" -> English? answer never shown). `build.py prep|overlay|compose <a|b> [--preview]` + `mix.py <st>`
+(same pause-free EDL as Nikita 18; voice files per style because the cuts differ; master -0.7 dB -> -14.0 LUFS).
+- Board `board_opts/make.py` (A colour match / B plan timeline / C sentence blocks); user chose A + B.
+- A = full length 41 s: Hindi on the wall, English on a white card, "ja rahi hoon" = "going to" share yellow, verb phrase
+  shares a mint underline, meaning pills. B = SHORT 37 s (user: "one of the reels a few seconds shorter"): drops "Chaliye
+  dekhte hain examples" + the walk line (`EXCLUDE`); ABHI -> PLAN timeline with a walker above her head, verb boxed as V1,
+  AM / IS / ARE + GOING TO + V1 card. Coloured words straight on the bright wall are unreadable: put them on a pill.
+- Her "going to school / going out" are go + place, not going to + V1; B labels the school card "going to + jagah (place)".
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
