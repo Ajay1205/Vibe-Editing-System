@@ -172,8 +172,8 @@ def mk(html, st, where):
 def hook(o, st):
     box = {"a": f"background:{Y};color:#111", "b": f"background:{BL};color:#0B1B33"}[st]
     o.clip("hk", 0, HOOK_END, 2, '<div id="hk1" class="c sh" style="top:262px;font:800 32px/1 J;letter-spacing:3px;color:#fff">ENGLISH MEIN</div>'
-           f'<div id="hk2" class="c sh" style="top:302px;font:400 110px/1.05 A;color:#fff;white-space:nowrap"><span style="{box};padding:0 18px">GOING TO</span></div>'
-           '<div id="hk3" class="c sh" style="top:430px;font:400 70px/1 A;color:#fff">KAB USE KAREIN? 🤔</div>')
+           f'<div id="hk2" class="c sh" style="top:318px;font:400 110px/1.05 A;color:#fff;white-space:nowrap"><span style="{box};padding:0 18px">GOING TO</span></div>'
+           '<div id="hk3" class="c sh" style="top:448px;font:400 70px/1 A;color:#fff">KAB USE KAREIN? 🤔</div>')
     o.out("#hk .layer > div", HOOK_END)
     A = o.a
     A('tl.set("#hk2", {scale: 1}, 0);')
@@ -222,8 +222,8 @@ def items_a(o):
     r = RULE
     o.clip("ru", r["a"], r["end"], 2, '<div id="ru1" class="c sh" style="top:262px;font:800 32px/1 J;letter-spacing:3px;color:#fff">📌 YAAD RAKHIYE</div>'
            '<div id="ru2" class="c sh" style="top:310px;font:800 54px/1.2 J;color:#fff">Going to se sentence banana ho?</div>'
-           f'<div id="ru3" class="c sh" style="top:300px;font:400 110px/1.05 A;color:#fff;white-space:nowrap"><span style="background:{Y};color:#111;padding:0 18px">GOING TO</span> + V1</div>'
-           '<div id="ru4" class="c sh" style="top:440px;font:800 40px/1.2 J;color:#fff">verb ki first form: eat · watch · meet</div>')
+           f'<div id="ru3" class="c sh" style="top:318px;font:400 110px/1.05 A;color:#fff;white-space:nowrap"><span style="background:{Y};color:#111;padding:0 18px">GOING TO</span> + V1</div>'
+           '<div id="ru4" class="c sh" style="top:458px;font:800 40px/1.2 J;color:#fff">verb ki first form: eat · watch · meet</div>')
     o.pop("#ru1", r["a"], "y: -16", 0.3, "power3.out"); o.pop("#ru2", r["q"], "y: -16", 0.3, "power3.out"); o.out("#ru2", r["going"])
     o.pop("#ru3", r["going"], "scale: 1.5", 0.3, "back.out(1.6)"); o.pop("#ru4", r["first"], "y: 16", 0.3, "power3.out"); o.out("#ru .layer > div", r["end"])
     v = lambda w: f'<u style="text-decoration-color:{M};text-decoration-thickness:8px;text-underline-offset:10px">{w}</u>'
