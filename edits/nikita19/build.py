@@ -164,7 +164,8 @@ def mk(html, st, where):
         v = f'<u style="text-decoration-color:{M};text-decoration-thickness:8px;text-underline-offset:10px">'
         return html.replace("<g>", g).replace("</g>", "</span>").replace("<v>", v).replace("</v>", "</u>")
     if where == "wall":
-        return html.replace("<g>", f'<span style="color:{BL}">').replace("</g>", "</span>").replace("<v>", "").replace("</v>", "")
+        return (html.replace("<g>", f'<span style="background:{BL};color:#0B1B33;padding:0 10px;border-radius:10px;text-shadow:none">')
+                .replace("</g>", "</span>").replace("<v>", "").replace("</v>", ""))
     return (html.replace("<g>", '<span style="color:#2563EB">').replace("</g>", "</span>")
             .replace("<v>", '<span style="border:4px solid #111;border-radius:12px;padding:0 10px">').replace("</v>", "</span>"))
 
@@ -235,8 +236,8 @@ def items_a(o):
 def items_b(o):
     A = o.a; tt = item_times()
     def tline(i, t0, t1, icon, lab, prog0, prog1, tmove, head):
-        o.clip(f"tl{i}", t0, t1, 2, f'<div id="th{i}" class="c sh" style="top:262px;max-width:880px;font:800 32px/1.2 J;letter-spacing:1px;color:#fff">{head}</div>'
-               f'<div id="tw{i}" style="left:140px;right:140px;top:345px;height:170px">'
+        o.clip(f"tl{i}", t0, t1, 2, f'<div id="th{i}" class="c sh" style="top:262px;max-width:880px;font:800 40px/1.3 J;color:#fff;text-wrap:balance">{head}</div>'
+               f'<div id="tw{i}" style="left:140px;right:140px;top:375px;height:170px">'
                f'<div style="position:absolute;left:0;right:0;top:60px;height:8px;border-radius:4px;background:rgba(255,255,255,.35)"></div>'
                f'<div id="tp{i}" style="position:absolute;left:0;width:{prog0}%;top:60px;height:8px;border-radius:4px;background:{BL}"></div>'
                f'<div style="position:absolute;left:-14px;top:46px;width:36px;height:36px;border-radius:50%;background:#fff;border:6px solid {BL}"></div>'
@@ -251,7 +252,7 @@ def items_b(o):
     t1 = [(it, t) for it, t in zip(ITEMS, tt) if it[0] == 1]
     ex = [(it, t) for it, t in zip(ITEMS, tt) if it[0] != 1]
     for i, (it, (ht, et, te, ce)) in enumerate(t1):
-        tline(f"a{i}", ht, te, it[5], "ABHI JA RAHI", 0, 88, ht + 0.2, mk(it[2], "b", "wall"))
+        tline(f"a{i}", ht, te, it[5], "JAGAH", 0, 88, ht + 0.2, mk(it[2], "b", "wall"))
     rows = "".join(f'<div id="r1_{i}" style="padding:8px 0;font:800 50px/1.2 J">{it[5]} {mk(it[4], "b", "card")}</div>' for i, (it, _) in enumerate(t1))
     o.clip("l1", t1[0][1][1], EX_START, 3, f'<div id="l1c" class="c card" style="top:1120px;width:860px;text-align:left"><div style="font:800 24px/1 J;letter-spacing:3px;color:#9CA3AF;margin-bottom:8px">ENGLISH MEIN</div>{rows}</div>')
     o.pop("#l1c", t1[0][1][1] - 0.05, "y: 30", 0.3, "power3.out"); o.out("#l1c", EX_START)
@@ -281,7 +282,7 @@ def quiz(o, st):
     acc = Y if st == "a" else BL
     o.clip("qz", q["a"], CLIP, 4, '<div id="qz1" class="c sh" style="top:262px;font:800 34px/1 J;letter-spacing:3px;color:#fff">🧠 QUIZ · AAPKI BAARI</div>'
            '<div id="qz2" class="c sh" style="top:305px;font:800 48px/1.2 J;color:#fff">Iska translation comment karo 👇</div>'
-           f'<div id="qz3" class="c sh" style="top:310px;font:800 72px/1.2 J;color:#fff">"Main <span style="color:{acc}">sone</span> ja rahi hoon" 😴</div>')
+           f'<div id="qz3" class="c sh" style="top:310px;font:800 72px/1.2 J;color:#fff">"Main <span style="background:{acc};color:#111;padding:0 10px;border-radius:10px;text-shadow:none">sone</span> ja rahi hoon" 😴</div>')
     o.pop("#qz1", q["a"], "y: -16", 0.3, "power3.out"); o.pop("#qz2", q["a"] + 0.15, "y: -16", 0.3, "power3.out"); o.out("#qz2", q["hi"])
     o.pop("#qz3", q["hi"], "scale: 1.4", 0.35, "back.out(1.6)")
     o.clip("qzc", q["ask"], CLIP, 5, '<div id="qzcb" class="c card" style="top:1170px;text-align:center"><div style="font:800 40px/1.2 J">English mein kaise bolenge? 🤔</div>'
