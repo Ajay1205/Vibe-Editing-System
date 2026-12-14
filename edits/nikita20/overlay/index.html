@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:Serif;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900}
+:root{--plum:#2A1533;--coral:#FF5A5F;--red:#E11D2E;--green:#22C55E}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.clip{position:absolute;inset:0}.p{position:absolute;inset:0}.p>*{position:absolute}
+.ttl{left:0;top:262px;width:1080px;text-align:center;font:900 58px/1 Serif;color:#fff;letter-spacing:-1px;-webkit-text-stroke:10px var(--plum);paint-order:stroke fill;text-shadow:0 6px 16px rgba(42,21,51,.35)}
+.ttl .w{color:#FFB4B8}.ttl .r{color:#B8F5C9}
+.cnt{right:120px;top:342px;padding:6px 16px;border-radius:26px;background:var(--green);color:#fff;font:800 26px/1 Outfit;letter-spacing:2px}
+.list{left:0;top:400px;width:1080px}
+.row{position:relative;height:118px;display:flex;align-items:center;white-space:nowrap}
+.wr{width:470px;flex:none;text-align:right;padding-right:18px}
+.wr>span{display:inline-block;padding:6px 16px;border-radius:14px;background:#fff;color:var(--plum);font:800 30px/1.2 Outfit;box-shadow:0 6px 16px rgba(42,21,51,.28)}
+.wr>span .x{display:inline-block;color:var(--red);margin-left:8px}
+.ar{width:46px;flex:none;font:900 42px/1 Outfit;color:#fff;-webkit-text-stroke:8px var(--plum);paint-order:stroke fill}
+.en{display:inline-block;padding-left:8px;font:800 54px/1 Serif;color:#fff;-webkit-text-stroke:8px var(--plum);paint-order:stroke fill;text-shadow:0 6px 16px rgba(42,21,51,.35);transform-origin:0 50%}
+.en.hid{filter:blur(11px);opacity:.55}
+.row.on .wr>span{background:var(--coral);color:#fff}.row.on .wr>span .x{color:#fff}.row.cur .en{color:#FFE14D}
+.ok{display:inline-block;font-size:44px;margin-left:10px;opacity:0}
+.q .wr>span{background:#FFE14D}.q .en{color:var(--coral);letter-spacing:8px}
+.gs{left:0;top:1400px;width:1080px;text-align:center;font:800 40px/1 Outfit;color:#fff;-webkit-text-stroke:8px var(--plum);paint-order:stroke fill}
+.pill{left:0;width:1080px;text-align:center}
+.pill span{display:inline-block;padding:12px 26px;border-radius:34px;color:#fff;font:800 36px/1 Outfit;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+
+#root{width:2160px;height:3840px}#stage{transform:scale(2.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.933" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div id="main" class="clip" data-start="0" data-duration="29.933" data-track-index="1"><div class="p"><div class="ttl"><span class="w">Wrong</span> → <span class="r">Right</span> English</div><div class="cnt"><b id="cn">00</b> / 07</div><div class="list"><div class="row" id="r0"><span class="wr"><span>I didn't went<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">I didn't go</span><span class="ok">✅</span></div><div class="row" id="r1"><span class="wr"><span>She don't know<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">She doesn't know</span><span class="ok">✅</span></div><div class="row" id="r2"><span class="wr"><span>I am having two brothers<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">I have two brothers</span><span class="ok">✅</span></div><div class="row" id="r3"><span class="wr"><span>He is more taller<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">He is taller</span><span class="ok">✅</span></div><div class="row" id="r4"><span class="wr"><span>Discuss about it<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">Discuss it</span><span class="ok">✅</span></div><div class="row" id="r5"><span class="wr"><span>Return back<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">Return</span><span class="ok">✅</span></div><div class="row" id="r6"><span class="wr"><span>One of my friend<b class="x">✗</b></span></span><span class="ar">→</span><span class="en hid">One of my friends</span><span class="ok">✅</span></div><div class="row q" id="rq"><span class="wr"><span>Return back the book 🧠</span></span><span class="ar">→</span><span class="en">? ? ?</span><span class="ok"></span></div></div><div class="gs" id="gs">Guess the right English! 👀</div><div class="pill" id="nd" style="top:1460px"><span style="background:#E1306C;font-size:34px">🔔 Follow karo · roz ek English trick</span></div><div class="pill" id="cm" style="top:1388px"><span style="background:var(--coral)">Sahi answer comment karo 👇</span></div><div class="pill" id="fol" style="top:1480px"><span id="fb" style="background:#E1306C">👉 Follow karo · roz ek English trick</span></div><div id="hand" style="left:700px;top:1500px;font-size:90px">👆</div></div></div>
+</div></div><script>for(const r of document.querySelectorAll('.row')){const e=r.querySelector('.en'),k=r.querySelector('.ok');let f=54;
+while(k.offsetLeft+k.offsetWidth>1040&&f>30){f-=1;e.style.fontSize=f+'px'}}
+window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.set("#rq, #nd, #cm, #fol, #hand", {opacity: 0}, 0);
+tl.fromTo("#main .row .wr > span", {scale: 1.08}, {scale: 1, duration: 0.4, stagger: 0.03, ease: "power2.out"}, 0);
+tl.fromTo("#gs", {scale: 1.12}, {scale: 1, duration: 0.4, ease: "back.out(2)"}, 0);
+tl.to("#gs", {opacity: 0, duration: 0.25}, 1.950);
+tl.set("#r0", {attr: {class: "row on"}}, 0.097);
+tl.fromTo("#r0 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 0.097);
+tl.set("#r0", {attr: {class: "row on cur"}}, 2.060);
+tl.to("#r0 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 2.060);
+tl.fromTo("#r0 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 2.060);
+tl.fromTo("#r0 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 2.200);
+tl.set("#cn", {textContent: "01"}, 2.100);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 2.100);
+tl.set("#r0", {attr: {class: "row"}}, 3.250);
+tl.set("#r1", {attr: {class: "row on"}}, 3.250);
+tl.fromTo("#r1 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 3.250);
+tl.set("#r1", {attr: {class: "row on cur"}}, 5.120);
+tl.to("#r1 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 5.120);
+tl.fromTo("#r1 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 5.120);
+tl.fromTo("#r1 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 5.260);
+tl.set("#cn", {textContent: "02"}, 5.160);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 5.160);
+tl.set("#r1", {attr: {class: "row"}}, 6.653);
+tl.set("#r2", {attr: {class: "row on"}}, 6.653);
+tl.fromTo("#r2 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 6.653);
+tl.set("#r2", {attr: {class: "row on cur"}}, 8.510);
+tl.to("#r2 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 8.510);
+tl.fromTo("#r2 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 8.510);
+tl.fromTo("#r2 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 8.650);
+tl.set("#cn", {textContent: "03"}, 8.550);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 8.550);
+tl.set("#r2", {attr: {class: "row"}}, 10.253);
+tl.set("#r3", {attr: {class: "row on"}}, 10.253);
+tl.fromTo("#r3 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 10.253);
+tl.set("#r3", {attr: {class: "row on cur"}}, 11.820);
+tl.to("#r3 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 11.820);
+tl.fromTo("#r3 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 11.820);
+tl.fromTo("#r3 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 11.960);
+tl.set("#cn", {textContent: "04"}, 11.860);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 11.860);
+tl.set("#r3", {attr: {class: "row"}}, 13.217);
+tl.set("#r4", {attr: {class: "row on"}}, 13.217);
+tl.fromTo("#r4 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 13.217);
+tl.set("#r4", {attr: {class: "row on cur"}}, 14.507);
+tl.to("#r4 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 14.507);
+tl.fromTo("#r4 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 14.507);
+tl.fromTo("#r4 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 14.647);
+tl.set("#cn", {textContent: "05"}, 14.547);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 14.547);
+tl.set("#r4", {attr: {class: "row"}}, 15.353);
+tl.set("#r5", {attr: {class: "row on"}}, 15.353);
+tl.fromTo("#r5 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 15.353);
+tl.set("#r5", {attr: {class: "row on cur"}}, 16.327);
+tl.to("#r5 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 16.327);
+tl.fromTo("#r5 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 16.327);
+tl.fromTo("#r5 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 16.467);
+tl.set("#cn", {textContent: "06"}, 16.367);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 16.367);
+tl.set("#r5", {attr: {class: "row"}}, 17.160);
+tl.set("#r6", {attr: {class: "row on"}}, 17.160);
+tl.fromTo("#r6 .wr > span", {scale: 1.2}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 17.160);
+tl.set("#r6", {attr: {class: "row on cur"}}, 18.420);
+tl.to("#r6 .en", {filter: "blur(0px)", opacity: 1, duration: 0.18}, 18.420);
+tl.fromTo("#r6 .en", {scale: 1.3}, {scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}, 18.420);
+tl.fromTo("#r6 .ok", {opacity: 0, scale: 0.2, rotation: -30}, {opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 18.560);
+tl.set("#cn", {textContent: "07"}, 18.460);
+tl.fromTo("#main .cnt", {scale: 1.25}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 18.460);
+tl.set("#r6", {attr: {class: "row"}}, 20.117);
+tl.to("#r0 .x", {scale: 1.8, duration: 0.15, yoyo: true, repeat: 1}, 1.280);
+tl.to("#r1 .x", {scale: 1.8, duration: 0.15, yoyo: true, repeat: 1}, 4.407);
+tl.fromTo("#rq", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 20.117);
+tl.to("#rq .en", {scale: 1.12, duration: 0.45, yoyo: true, repeat: 21, ease: "sine.inOut"}, 20.517);
+tl.fromTo("#cm", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 25.217);
+tl.fromTo("#nd", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 13.417);
+tl.to("#nd", {opacity: 0, duration: 0.2}, 15.717);
+tl.fromTo("#fol", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 27.133);
+tl.fromTo("#hand", {opacity: 0, x: 120, y: 120}, {opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, 27.933);
+tl.to("#fb", {scale: 0.9, duration: 0.08, yoyo: true, repeat: 1}, 28.433);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow", backgroundColor: "#2A1533"}, 28.533);
+tl.to("#hand", {opacity: 0, duration: 0.3}, 28.933);
+window.__timelines["main"] = tl;</script></body></html>
