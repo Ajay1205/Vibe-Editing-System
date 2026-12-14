@@ -10,7 +10,8 @@
   its chip lit. Summary (take 7): two-column MANY | MUCH card. Follow nudge at the MUCH section, end: summary held + Save
   pill + follow tap. Pause-free cut (Nikita 18 EDL), alternating 1.00 / 1.06 punch per piece.
 
-  python3 -I build.py prep [--preview] ; python3 -I mix.py ; hyperframes render overlay ; python3 -I build.py compose [--preview]
+  python3 -I build.py prep [--preview] ; python3 -I mix.py ; hyperframes render overlay ; python3 -I build.py compose [--preview] [--hevc] [--crf N]
+  79 s: H.264 CRF 15 ran past 636 MB, so the master is HEVC CRF 17 (CLAUDE.md: long reels > ~70 s).
 """
 import json, subprocess, sys, pathlib, shutil, random
 import numpy as np
@@ -366,7 +367,10 @@ def compose(preview):
            f"tpad=stop_mode=clone:stop_duration={TAIL}[her];[{k}:v]format=yuva420p[o];[her][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
     W = 1080 if preview else 2160
     out = HERE / "renders" / ("manisha16_preview.mp4" if preview else "manisha16_4k.mp4"); out.parent.mkdir(exist_ok=True)
-    enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"] if preview else ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-profile:v", "high", "-level", "5.2"]
+    crf = sys.argv[sys.argv.index("--crf") + 1] if "--crf" in sys.argv else "17"
+    if preview: enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"]
+    elif "--hevc" in sys.argv: enc = ["-c:v", "libx265", "-preset", "medium", "-crf", crf, "-tag:v", "hvc1", "-x265-params", "log-level=error"]
+    else: enc = ["-c:v", "libx264", "-preset", "medium", "-crf", crf, "-profile:v", "high", "-level", "5.2"]
     subprocess.run(["ffmpeg", "-v", "error", "-stats", "-y", *ins, "-c:v", "libvpx-vp9", "-i", str(HERE / "build" / f"overlay_{W}.webm"), "-i", str(HERE / "build" / "mix.wav"),
                     "-filter_complex", fc, "-map", "[v]", "-map", f"{k + 1}:a", *enc, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                     "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{DUR:.3f}", str(out)], check=True)
