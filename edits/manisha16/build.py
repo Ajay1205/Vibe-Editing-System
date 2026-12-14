@@ -363,13 +363,13 @@ def compose(preview):
     ins, fc = base(preview)
     k = len(RANGE); X = COLOR
     # black & white + film grain until she starts explaining, then colour floods back over 0.6 s
-    fc += (f";[vv]hue=s='clip((t-{X:.3f})/0.25\\,0\\,1)',noise=alls=16:allf=t:enable='lt(t\\,{X + 0.1:.3f})',"
+    fc += (f";[vv]hue=s='clip((t-{X:.3f})/0.25\\,0\\,1)',"
            f"tpad=stop_mode=clone:stop_duration={TAIL}[her];[{k}:v]format=yuva420p[o];[her][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
     W = 1080 if preview else 2160
     out = HERE / "renders" / ("manisha16_preview.mp4" if preview else "manisha16_4k.mp4"); out.parent.mkdir(exist_ok=True)
     crf = sys.argv[sys.argv.index("--crf") + 1] if "--crf" in sys.argv else "17"
     if preview: enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"]
-    elif "--hevc" in sys.argv: enc = ["-c:v", "libx265", "-preset", "medium", "-crf", crf, "-tag:v", "hvc1", "-x265-params", "log-level=error"]
+    elif "--hevc" in sys.argv: enc = ["-c:v", "libx265", "-preset", "fast", "-crf", crf, "-tag:v", "hvc1", "-x265-params", "log-level=error"]
     else: enc = ["-c:v", "libx264", "-preset", "medium", "-crf", crf, "-profile:v", "high", "-level", "5.2"]
     subprocess.run(["ffmpeg", "-v", "error", "-stats", "-y", *ins, "-c:v", "libvpx-vp9", "-i", str(HERE / "build" / f"overlay_{W}.webm"), "-i", str(HERE / "build" / "mix.wav"),
                     "-filter_complex", fc, "-map", "[v]", "-map", f"{k + 1}:a", *enc, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
