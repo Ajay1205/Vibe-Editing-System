@@ -144,7 +144,7 @@ def overlay(preview):
                    f'<span class="en hid">{r}</span><span class="ok">✅</span></div>' for k, (w, r, _, _) in enumerate(P))
     rows += '<div class="row q" id="rq"><span class="wr"><span>Return back the book 🧠</span></span><span class="ar">→</span><span class="en">? ? ?</span><span class="ok"></span></div>'
     els = (f'<div id="main" class="clip" data-start="0" data-duration="{DUR:.3f}" data-track-index="1"><div class="p">'
-           '<div class="ttl"><span class="w">Wrong</span> → <span class="r">Right</span> English</div><div class="cnt"><b id="cn">00</b> / 07</div>'
+           '<div class="ttl"><span class="w">Wrong</span> → <span class="r">Right</span> English</div><div class="cnt">0<b id="cn">0</b> / 07</div>'
            f'<div class="list">{rows}</div><div class="gs" id="gs">Guess the right English! 👀</div>'
            '<div class="pill" id="nd" style="top:1460px"><span style="background:#E1306C;font-size:34px">🔔 Follow karo · roz ek English trick</span></div>'
            '<div class="pill" id="cm" style="top:1388px"><span style="background:var(--coral)">Sahi answer comment karo 👇</span></div>'
@@ -162,7 +162,7 @@ def overlay(preview):
                f'tl.to("{R} .en", {{filter: "blur(0px)", opacity: 1, duration: 0.18}}, {rt - 0.04:.3f});',
                f'tl.fromTo("{R} .en", {{scale: 1.3}}, {{scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false}}, {rt - 0.04:.3f});',
                f'tl.fromTo("{R} .ok", {{opacity: 0, scale: 0.2, rotation: -30}}, {{opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)", immediateRender: false}}, {rt + 0.1:.3f});',
-               f'tl.set("#cn", {{textContent: "0{k + 1}"}}, {rt:.3f});',
+               f'tl.set("#cn", {{textContent: "{k + 1}"}}, {rt:.3f});',
                f'tl.fromTo("#main .cnt", {{scale: 1.25}}, {{scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}}, {rt:.3f});']
         nxt = P[k + 1][2] if k + 1 < len(P) else QUIZ_T
         js.append(f'tl.set("{R}", {{attr: {{class: "row"}}}}, {nxt:.3f});')
