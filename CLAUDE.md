@@ -453,6 +453,23 @@ friend) + quiz "Return back the book" (answer never shown). `build.py prep|overl
 - GSAP `textContent: "03"` renders "3" (parsed as a number): keep the leading 0 in the markup and set only the digit.
 - 30 s H.264 CRF 15 = 110 MB, -14.1 LUFS; pause-free EDL as Nikita 18; marimba note per answer, click per wrong line.
 
+## Manisha 16 "Much vs Many" (`edits/manisha16`, 7 takes, 14 Dec) -- PREMIUM "Broadcast" look
+
+User: "very premium editing ... make this the bestest edit". Board `board/make.py` ("This looks amazing"), built 4K directly.
+`build.py prep|overlay|compose [--preview] [--hevc] [--crf N]` + `mix.py` (her -13.1 chain, master 0 dB -> -14.2 LUFS).
+- Intro (her question): her picture B&W (`hue=s=` expression) + CRT overlay (scanlines, animated SVG static, rolling band,
+  vignette), TV switch-on on frame 1 (black halves open from a bright line). User: keep the QUESTION IN COLOUR (yellow
+  blank, amber MUCH / teal MANY pills) and NO REC / channel / timecode. Colour snaps back in 0.25 s with a soft flash +
+  RGB glitch strips as she starts explaining (user: "very swift and nice"). User's riser (assets/intro_sfx.mp3) crests
+  on the colour return.
+- Instrument Serif italic titles (teal Many / amber Much), Inter, glass sentence cards low on her chest (y 1430: she sits
+  low, face ~900-1110); friends count 1-5, day tiles light 1-7, night sky over the WHOLE top (user) with a star counter
+  spinning to ∞ + "still MANY" stamp, beaker that fills on "measure" + chips lit per example, two-column summary.
+- Gotchas: an escaped-quote typo in one JS line killed the whole GSAP timeline (snapshots then show every element static)
+  -- probe the page with playwright (`tl.seek`) and watch for pageerror. 79 s at H.264 CRF 15 ran past 636 MB and the
+  ffmpeg grain filter at 4K made x265 crawl (0.7 fps, 200 Mbit/s): dropped it (overlay static is enough), HEVC CRF 17
+  preset fast -> 153 MiB, ~15 min.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
