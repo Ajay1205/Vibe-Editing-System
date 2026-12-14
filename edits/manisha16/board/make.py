@@ -54,9 +54,9 @@ def many():
 def stars():
     import random
     rnd = random.Random(7)
-    st = "".join(f'<i style="position:absolute;left:{rnd.randint(130, 950)}px;top:{rnd.randint(270, 700)}px;width:{s}px;height:{s}px;border-radius:50%;background:#fff;box-shadow:0 0 {s * 3}px #fff;opacity:{rnd.uniform(.5, 1):.2f}"></i>'
-                 for s in [rnd.choice([4, 5, 6, 8, 10]) for _ in range(46)])
-    return ('<div class="a" style="left:0;right:0;top:250px;height:520px;background:linear-gradient(rgba(8,12,40,.82),rgba(8,12,40,0))"></div>' + st +
+    st = "".join(f'<i style="position:absolute;left:{rnd.randint(130, 950)}px;top:{rnd.randint(20, 700)}px;width:{s}px;height:{s}px;border-radius:50%;background:#fff;box-shadow:0 0 {s * 3}px #fff;opacity:{rnd.uniform(.5, 1):.2f}"></i>'
+                 for s in [rnd.choice([4, 5, 6, 8, 10]) for _ in range(70)])
+    return ('<div class="a" style="left:0;right:0;top:0;height:820px;background:linear-gradient(rgba(6,9,32,.95) 0%,rgba(8,12,40,.85) 60%,rgba(8,12,40,0) 100%)"></div>' + st +
             f'<div class="a c sh" style="top:330px;font:italic 400 150px/1 S;color:#fff">∞ <span style="font-size:90px;color:{TEAL}">stars</span></div>'
             f'<div class="a" style="right:150px;top:560px;padding:12px 22px;border:5px solid {TEAL};border-radius:14px;color:{TEAL};font:800 34px/1.1 I;transform:rotate(-8deg);background:rgba(8,12,40,.6)">EXCEPTION<br><span style="font-size:26px">gin nahi sakte · still MANY</span></div>' +
             card(f'How <span style="color:{TEAL};font-style:italic;font-family:S;font-size:66px">many</span> stars are there in the sky?'))
