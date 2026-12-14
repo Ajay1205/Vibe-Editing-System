@@ -27,9 +27,11 @@ def intro():
             '<div class="a" style="inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)"></div>'
             '<div class="a" style="left:130px;top:262px;font:44px/1 V;color:#fff;letter-spacing:2px"><span style="color:#FF3B3B">●</span> REC</div>'
             '<div class="a" style="right:130px;top:262px;font:44px/1 V;color:#fff;letter-spacing:2px">CH 01 ▸ 00:00:02</div>'
-            f'<div class="a c" style="top:380px;font:italic 400 64px/1 S;color:#fff;{rgb}">Question of the day</div>'
-            f'<div class="a c" style="top:470px;font:800 88px/1.05 I;color:#fff;letter-spacing:-2px;{rgb}">How <span style="display:inline-block;width:200px;border-bottom:8px solid #fff;transform:translateY(-14px)"></span> friends<br>do you have?</div>'
-            f'<div class="a c" style="top:690px;font:56px/1 V;color:#fff;letter-spacing:6px;{rgb}">MUCH &nbsp;ya&nbsp; MANY?</div>')
+            f'<div class="a c" style="top:380px;padding:6px 22px;border-radius:12px;background:#fff;font:italic 400 56px/1 S;color:#111">Question of the day</div>'
+            f'<div class="a c" style="top:470px;font:800 88px/1.05 I;color:#fff;letter-spacing:-2px;text-shadow:0 6px 24px rgba(0,0,0,.7)">How <span style="display:inline-block;width:200px;height:84px;border-radius:14px;background:#FFE14D;transform:translateY(12px);box-shadow:0 0 30px rgba(255,225,77,.6)"></span> friends<br>do you have?</div>'
+            f'<div class="a c" style="top:690px;display:flex;gap:22px;align-items:center;font:800 54px/1 I">'
+            f'<span style="padding:12px 30px;border-radius:40px;background:{AMBER};color:#111">MUCH</span><span style="color:#fff;font:italic 400 52px/1 S">ya</span>'
+            f'<span style="padding:12px 30px;border-radius:40px;background:{TEAL};color:#111">MANY?</span></div>')
 
 
 def card(html, top=1430):
