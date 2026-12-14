@@ -440,6 +440,19 @@ quiz ("Main sone ja rahi hoon" -> English? answer never shown). `build.py prep|o
   AM / IS / ARE + GOING TO + V1 card. Coloured words straight on the bright wall are unreadable: put them on a pill.
 - Her "going to school / going out" are go + place, not going to + V1; B labels the school card "going to + jagah (place)".
 
+## Nikita 20 "Wrong -> Right English" (`edits/nikita20`, 4 takes, 14 Dec)
+
+7 pairs (didn't went / she don't know / am having two brothers / more taller / discuss about / return back / one of my
+friend) + quiz "Return back the book" (answer never shown). `build.py prep|overlay|compose [--preview]` + `mix.py n`.
+- Boards: board_opts/make.py (red pen / autocorrect / diff), make_list.py (list on a dark panel) -> user: "the left should
+  be wrong, then an arrow, then on the right the right answer, similar to the positive feelings words" -> make_rows.py
+  (Nikita 7/10 rows over her, approved; user then said "4k directly", no preview).
+- Rows: wrong sentence on a white Outfit pill with a red ✗ (coral while she says it) -> big Fraunces 800 answer with an
+  8 px plum stroke, blurred until she says it (yellow while current), ✅ at the row end; per-row font fit so the ✅ ends by
+  x 1040 (measure offsetLeft/offsetWidth, not getBoundingClientRect, so it also works under the 4K scale transform).
+- GSAP `textContent: "03"` renders "3" (parsed as a number): keep the leading 0 in the markup and set only the digit.
+- 30 s H.264 CRF 15 = 110 MB, -14.1 LUFS; pause-free EDL as Nikita 18; marimba note per answer, click per wrong line.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
