@@ -73,3 +73,9 @@ edits/*/fonts/*.woff2
 edits/*/board_opts/fonts/
 edits/*/board_opts/bg*/
 edits/*/board_opts/board*.jpg
+edits/*/board/_*.html
+edits/*/board/*.png
+edits/*/board/bg/
+edits/*/board/fonts/
+edits/*/board/board.jpg
+edits/*/board_opts/_*.html
