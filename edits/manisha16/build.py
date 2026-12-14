@@ -214,8 +214,8 @@ def card(o, i, a, b, html):
 
 def title(o, i, a, b, word, col, sub, left=None):
     pos = f"left:{left}px" if left else "left:0;right:0;margin:0 auto;width:fit-content;text-align:center"
-    o.clip(f"tt{i}", a, b, 3, f'<div id="tl{i}" class="sh" style="{pos};top:262px"><span class="lab" style="color:{col}">{sub}</span></div>'
-           f'<div id="tw{i}" class="sh" style="{pos};top:300px;font:italic 400 170px/1 S;color:{col};letter-spacing:-3px">{word}</div>')
+    o.clip(f"tt{i}", a, b, 3, f'<div id="tl{i}" class="sh" style="{pos};top:262px"><span class="lab" style="color:{col};display:inline-block;padding:10px 18px 9px 22px;border-radius:24px;background:rgba(14,14,18,.78);text-shadow:none">{sub}</span></div>'
+           f'<div id="tw{i}" class="sh" style="{pos};top:312px;font:italic 400 170px/1 S;color:{col};letter-spacing:-3px;text-shadow:0 4px 30px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.45)">{word}</div>')
     o.rise(f"#tl{i}", a); o.pop(f"#tw{i}", a + 0.05, "scale: 0.85, filter: \"blur(14px)\"", 0.6, "power3.out"); o.a(f'tl.set("#tw{i}", {{filter: "blur(0px)"}}, {a + 0.65:.3f});')
     o.out(f"#tt{i} .layer > *", b)
 
