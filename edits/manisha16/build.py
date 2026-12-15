@@ -110,11 +110,10 @@ def synth():
 def cues():
     s = synth()
     fx = [dict(name="riser", file="assets/intro_sfx.mp3", t=max(0.0, COLOR - 3.1), lu=-2),
-          dict(name="static", file=s["static"], t=0.0, lu=-20),
-          dict(name="click", t=0.02, lu=-17),
+          dict(name="click-soft", t=0.02, lu=-17), dict(name="click-soft", t=COLOR / 3, lu=-17), dict(name="click-soft", t=2 * COLOR / 3, lu=-17),
           dict(name="pop", t=T(1, 3.0), lu=-16), dict(name="pop", t=T(1, 4.38), lu=-16),
-          dict(name="whoosh-cinematic", t=COLOR - 0.05, lu=-14), dict(name="sparkle", t=COLOR + 0.1, lu=-17),
-          dict(name="pop", t=T(2, 0.33), lu=-16)]
+          dict(name="whoosh-cinematic", t=COLOR - 0.05, lu=-14), dict(name="sparkle", t=COLOR + 0.1, lu=-17), dict(name="ping", t=COLOR + 0.02, lu=-15),
+          dict(name="pop", t=COLOR + 1.5, lu=-16)]
     for k in range(5): fx.append(dict(name="click-soft", t=T(2, 6.4) + k * 0.36, lu=-17))
     fx.append(dict(name="whoosh-short", t=T(2, 10.1), lu=-19))
     for k in range(7): fx.append(dict(name=f"m{k}", file=s[f"m{k}"], t=T(3, 6.9) + k * 0.12, lu=-17))
@@ -166,45 +165,40 @@ def noise_svg(seed):
 
 
 def intro(o):
-    A = o.a; X = COLOR
-    # CRT layer (over her B&W picture)
-    o.clip("crt", 0, X + 0.3, 1, '<div id="crt" style="inset:0">'
-           '<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 2px,transparent 2px 5px)"></div>'
-           + "".join(f'<div class="nz" id="nz{i}" style="position:absolute;inset:0;opacity:0;mix-blend-mode:overlay">{noise_svg(i + 3)}</div>' for i in range(3)) +
-           '<div id="band" style="position:absolute;left:0;right:0;top:-200px;height:150px;background:linear-gradient(transparent,rgba(255,255,255,.16),transparent)"></div>'
-           '<div id="line" style="position:absolute;left:0;right:0;top:900px;height:4px;background:rgba(255,255,255,.3)"></div>'
-           '<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.72) 100%)"></div>'
-           '</div>')
-    for f in range(0, int((X + 0.3) * FPS), 2):
-        A(f'tl.set(".nz", {{opacity: 0}}, {f / FPS:.3f}); tl.set("#nz{(f // 2) % 3}", {{opacity: 0.3}}, {f / FPS:.3f});')
-    A(f'tl.fromTo("#band", {{y: 0}}, {{y: 2200, duration: 2.2, ease: "none", repeat: 2, immediateRender: false}}, 0.1);')
-    A(f'tl.fromTo("#line", {{y: 0}}, {{y: -600, duration: 1.6, ease: "none", repeat: 3, yoyo: true, immediateRender: false}}, 0);')
-    A(f'tl.to("#crt", {{opacity: 0, duration: 0.12}}, {X:.3f});')
-    # TV switch-on: black halves open from a bright line (the question sits above it, readable from frame 1)
-    o.clip("on", 0, 0.5, 2, '<div id="onT" style="left:0;right:0;top:0;height:960px;background:#000"></div><div id="onB" style="left:0;right:0;top:960px;height:960px;background:#000"></div>'
-           '<div id="onL" style="left:0;right:0;top:954px;height:12px;background:#fff;box-shadow:0 0 40px 10px #fff;transform:scaleX(0)"></div>')
-    A('tl.to("#onL", {scaleX: 1, duration: 0.1, ease: "power2.out"}, 0);')
-    A('tl.to("#onT", {y: -960, duration: 0.22, ease: "power2.in"}, 0.08); tl.to("#onB", {y: 960, duration: 0.22, ease: "power2.in"}, 0.08);')
-    A('tl.to("#onL", {opacity: 0, scaleY: 6, duration: 0.25}, 0.18);')
-    # the question, in colour
-    q = (f'<div id="q0" class="c" style="top:380px;padding:6px 22px;border-radius:12px;background:#fff;font:italic 400 56px/1 S;color:#111">Question of the day</div>'
-         f'<div id="q1" class="c" style="top:470px;font:800 88px/1.05 I;color:#fff;letter-spacing:-2px;text-shadow:0 6px 24px rgba(0,0,0,.7)">How '
-         f'<span id="qb" style="display:inline-block;width:200px;height:84px;border-radius:14px;background:#FFE14D;transform:translateY(12px);box-shadow:0 0 30px rgba(255,225,77,.6)"></span> friends<br>do you have?</div>'
-         f'<div class="c" style="top:690px;display:flex;gap:22px;align-items:center;font:800 54px/1 I">'
-         f'<span id="qm1" style="padding:12px 30px;border-radius:40px;background:{AMBER};color:#111">MUCH</span><span id="qya" style="color:#fff;font:italic 400 52px/1 S;text-shadow:0 4px 16px rgba(0,0,0,.6)">ya</span>'
-         f'<span id="qm2" style="padding:12px 30px;border-radius:40px;background:{TEAL};color:#111">MANY?</span></div>')
-    o.clip("q", 0, X + 0.25, 5, q, z=6)
-    A('tl.fromTo("#q0", {opacity: 0, y: -14}, {opacity: 1, y: 0, duration: 0.3, immediateRender: false}, 0.15); tl.set("#q0", {opacity: 0}, 0);')
-    A('tl.fromTo("#q1", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "power2.out"}, 0);')
-    A(f'tl.to("#qb", {{opacity: 0.45, duration: 0.35, yoyo: true, repeat: {int(X / 0.35)}, ease: "sine.inOut"}}, 0.4);')
-    o.pop("#qm1", T(1, 3.0), "scale: 0.3", 0.35); o.pop("#qya", T(1, 3.9), "y: 10", 0.25, "power2.out"); o.pop("#qm2", T(1, 4.38), "scale: 0.3", 0.35)
-    o.out("#q .layer > *", X + 0.25, 0.25)
-    # colour-return hit: white flash + RGB glitch strips
-    o.clip("hit", X - 0.06, X + 0.45, 4, '<div id="fl" style="inset:0;background:#fff;opacity:0"></div>'
-           '<div id="g1" style="left:0;right:0;top:620px;height:70px;background:rgba(255,40,80,.45);mix-blend-mode:screen;opacity:0"></div>'
-           '<div id="g2" style="left:0;right:0;top:1180px;height:46px;background:rgba(40,220,255,.45);mix-blend-mode:screen;opacity:0"></div>', z=20)
-    A(f'tl.set("#fl", {{opacity: 0.55}}, {X:.3f}); tl.to("#fl", {{opacity: 0, duration: 0.22, ease: "power2.out"}}, {X + 0.01:.3f});')
-    A(f'tl.set(["#g1", "#g2"], {{opacity: 1}}, {X - 0.05:.3f}); tl.to("#g1", {{x: 80, duration: 0.15}}, {X - 0.05:.3f}); tl.to("#g2", {{x: -60, duration: 0.15}}, {X - 0.05:.3f}); tl.set(["#g1", "#g2"], {{opacity: 0}}, {X + 0.12:.3f});')
+    """Quiz-countdown opening (user picked option B of board/make_intro.py after the B&W TV intro "hasn't worked at all")."""
+    A = o.a; X = COLOR; END = X + 1.25
+    blank = '<span id="qb" style="display:inline-block;width:170px;height:66px;border-radius:12px;background:#FFE14D;transform:translateY(9px)"></span>'
+    btn = lambda i, l, w, col: (f'<div id="bt{i}" style="flex:1;display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:26px;background:rgba(255,255,255,.12);border:3px solid {col}">'
+                                f'<span style="width:60px;height:60px;border-radius:50%;background:{col};color:#111;font:800 34px/60px I;text-align:center">{l}</span>'
+                                f'<span style="font:800 48px/1 I;color:#fff">{w}<span class="tick" style="opacity:0"> ✓</span></span></div>')
+    conf = "".join(f'<i class="cf" style="position:absolute;left:{x}px;top:{y}px;width:16px;height:26px;background:{c};border-radius:3px;opacity:0"></i>'
+                   for x, y, c in ((200, 430, TEAL), (300, 390, AMBER), (420, 350, "#F472B6"), (640, 360, AMBER), (770, 400, "#F472B6"), (880, 440, TEAL),
+                                   (250, 330, "#F472B6"), (520, 320, TEAL), (840, 330, AMBER)))
+    o.clip("qz", 0, END + 0.3, 5,
+           '<svg id="ring" style="left:470px;top:262px" width="140" height="140"><circle cx="70" cy="70" r="60" fill="rgba(14,14,18,.85)" stroke="rgba(255,255,255,.2)" stroke-width="10"/>'
+           f'<circle id="rg" cx="70" cy="70" r="60" fill="none" stroke="{AMBER}" stroke-width="10" stroke-dasharray="377" stroke-dashoffset="0" transform="rotate(-90 70 70)"/>'
+           '<text id="rn" x="70" y="88" text-anchor="middle" font-family="I" font-weight="800" font-size="56" fill="#fff">3</text></svg>'
+           '<div id="ok" class="c" style="top:280px;padding:14px 30px;border-radius:40px;background:#16A34A;color:#fff;font:800 44px/1 I;opacity:0">✓ Sahi jawab</div>'
+           + conf +
+           f'<div id="qc" class="c" style="top:410px;width:900px;padding:30px;border-radius:32px;background:rgba(14,14,18,.84);border:1.5px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.35)">'
+           f'<div style="font:600 26px/1 I;letter-spacing:5px;color:{AMBER};text-align:center">QUIZ · 1 QUESTION</div>'
+           f'<div style="margin:18px 0 24px;font:800 54px/1.2 I;color:#fff;text-align:center">How {blank}<span id="qw" style="display:none;color:{TEAL}">many</span> friends do you have?</div>'
+           f'<div style="display:flex;gap:18px">{btn(0, "A", "MUCH", AMBER)}{btn(1, "B", "MANY", TEAL)}</div></div>', z=6)
+    A('tl.fromTo("#qc", {scale: 1.05}, {scale: 1, duration: 0.5, ease: "power2.out"}, 0);')
+    A(f'tl.to("#rg", {{attr: {{"stroke-dashoffset": 377}}, duration: {X:.3f}, ease: "none"}}, 0);')
+    for k, t in ((2, X / 3), (1, 2 * X / 3)):
+        A(f'tl.set("#rn", {{textContent: "{k}"}}, {t:.3f}); tl.fromTo("#ring", {{scale: 1.15}}, {{scale: 1, duration: 0.25, ease: "back.out(3)", transformOrigin: "50% 50%", immediateRender: false}}, {t:.3f});')
+    A(f'tl.to("#qb", {{opacity: 0.5, duration: 0.35, yoyo: true, repeat: {int(X / 0.35)}, ease: "sine.inOut"}}, 0.4);')
+    for i, t in ((0, T(1, 3.0)), (1, T(1, 4.38))):
+        A(f'tl.fromTo("#bt{i}", {{scale: 1}}, {{scale: 1.07, duration: 0.15, yoyo: true, repeat: 1, immediateRender: false}}, {t:.3f});')
+    # reveal as she starts explaining
+    A(f'tl.set("#ring", {{opacity: 0}}, {X:.3f}); tl.fromTo("#ok", {{opacity: 0, scale: 0.5}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)", immediateRender: false}}, {X:.3f});')
+    A(f'tl.set("#qb", {{display: "none"}}, {X:.3f}); tl.set("#qw", {{display: "inline"}}, {X:.3f});')
+    A(f'tl.to("#bt1", {{backgroundColor: "#16A34A", borderColor: "#16A34A", duration: 0.15}}, {X:.3f}); tl.set("#bt1 .tick", {{opacity: 1}}, {X:.3f});')
+    A(f'tl.fromTo("#bt1", {{scale: 1}}, {{scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, immediateRender: false}}, {X:.3f});')
+    A(f'tl.to("#bt0", {{opacity: 0.4, duration: 0.2}}, {X:.3f});')
+    A(f'tl.fromTo(".cf", {{opacity: 1, y: 0, rotation: 0}}, {{opacity: 0, y: 260, rotation: 220, duration: 1.1, stagger: 0.03, ease: "power1.in", immediateRender: false}}, {X + 0.05:.3f});')
+    A(f'tl.to(["#qc", "#ok"], {{opacity: 0, y: -40, duration: 0.3, ease: "power2.in"}}, {END:.3f});')
 
 
 def card(o, i, a, b, html):
@@ -228,7 +222,7 @@ def sweep(o, i, t, col):
 def many(o):
     A = o.a; S = SEC
     sweep(o, 0, S["many"], TEAL)
-    title(o, "m", T(2, 0.33), S["exc"], "Many", TEAL, "jinhe gin sakte hain · count")
+    title(o, "m", max(T(2, 0.33), COLOR + 1.45), S["exc"], "Many", TEAL, "jinhe gin sakte hain · count")
     av = "".join(f'<div id="av{i}" style="display:flex;flex-direction:column;align-items:center;gap:10px"><div style="width:100px;height:100px;border-radius:50%;background:rgba(14,14,18,.7);border:3px solid {TEAL};font:60px/94px sans-serif;text-align:center">{e}</div>'
                  f'<span class="sh" style="font:800 30px/1 I;color:#fff">{i + 1}</span></div>' for i, e in enumerate(["🧑", "👩", "🧔", "👱‍♀️", "👨"]))
     o.clip("avs", T(2, 6.3), S["days"], 4, f'<div class="c" style="top:500px;display:flex;gap:26px">{av}</div>')
@@ -362,9 +356,8 @@ def base(preview):
 def compose(preview):
     ins, fc = base(preview)
     k = len(RANGE); X = COLOR
-    # black & white + film grain until she starts explaining, then colour floods back over 0.6 s
-    fc += (f";[vv]hue=s='clip((t-{X:.3f})/0.25\\,0\\,1)',"
-           f"tpad=stop_mode=clone:stop_duration={TAIL}[her];[{k}:v]format=yuva420p[o];[her][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
+    # full colour throughout (the B&W opening was dropped for the quiz countdown)
+    fc += (f";[vv]tpad=stop_mode=clone:stop_duration={TAIL}[her];[{k}:v]format=yuva420p[o];[her][o]overlay=0:0:format=yuv420,format=yuv420p[v]")
     W = 1080 if preview else 2160
     out = HERE / "renders" / ("manisha16_preview.mp4" if preview else "manisha16_4k.mp4"); out.parent.mkdir(exist_ok=True)
     crf = sys.argv[sys.argv.index("--crf") + 1] if "--crf" in sys.argv else "17"
