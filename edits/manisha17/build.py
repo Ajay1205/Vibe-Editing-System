@@ -113,19 +113,19 @@ CSS = f"""@font-face{{font-family:Serif;src:url(fonts/fraunces.woff2) format("wo
 .ttl b{{color:#FFE14D}}
 .cnt{{right:120px;top:338px;padding:6px 16px;border-radius:26px;background:{NAVY};color:#fff;font:800 26px/1 Outfit;letter-spacing:2px}}
 .sub{{left:120px;top:338px;padding:6px 16px;border-radius:26px;background:#fff;color:{NAVY};font:800 26px/1 Outfit}}
-.list{{left:0;top:396px;width:1080px}}
-.row{{position:relative;height:92px;display:flex;align-items:center;white-space:nowrap}}
-.yr{{width:400px;flex:none;text-align:right;padding-right:16px}}
-.yr>span{{display:inline-block;padding:6px 18px;border-radius:12px;background:#fff;color:{NAVY};font:900 38px/1.15 Serif;box-shadow:0 6px 16px rgba(17,24,39,.28);transform-origin:100% 50%}}
+.list{{left:0;top:392px;width:1080px}}
+.row{{position:relative;height:98px;display:flex;align-items:center;white-space:nowrap}}
+.yr{{width:390px;flex:none;text-align:right;padding-right:16px}}
+.yr>span{{display:inline-block;padding:6px 18px;border-radius:12px;background:#fff;color:{NAVY};font:900 44px/1.12 Serif;box-shadow:0 6px 16px rgba(17,24,39,.28);transform-origin:100% 50%}}
 .ar{{width:44px;flex:none;font:900 40px/1 Outfit;color:#fff;-webkit-text-stroke:8px {NAVY};paint-order:stroke fill}}
-.en{{display:inline-block;padding-left:8px;font:900 56px/1 Serif;letter-spacing:-.5px;-webkit-text-stroke:9px {NAVY};paint-order:stroke fill;text-shadow:0 6px 16px rgba(17,24,39,.35);transform-origin:0 50%}}
+.en{{display:inline-block;padding-left:8px;font:900 64px/1 Serif;letter-spacing:-.5px;-webkit-text-stroke:10px {NAVY};paint-order:stroke fill;text-shadow:0 6px 16px rgba(17,24,39,.35);transform-origin:0 50%}}
 .en.hid{{filter:blur(11px);opacity:.5}}
 .row.on .yr>span{{background:#FFE14D}}
 .pill{{left:0;width:1080px;text-align:center}}
 .pill span{{display:inline-block;padding:12px 26px;border-radius:34px;color:#fff;font:800 36px/1 Outfit;box-shadow:0 8px 20px rgba(0,0,0,.3)}}
 """
-FIT = """for(const r of document.querySelectorAll('.row')){const e=r.querySelector('.en');let f=56;
-while(e.offsetLeft+e.offsetWidth>1030&&f>34){f-=1;e.style.fontSize=f+'px'}}"""
+FIT = """for(const r of document.querySelectorAll('.row')){const e=r.querySelector('.en');let f=64;
+while(e.offsetLeft+e.offsetWidth>1040&&f>38){f-=1;e.style.fontSize=f+'px'}}"""
 
 
 def overlay(preview):
@@ -139,10 +139,10 @@ def overlay(preview):
     els = (f'<div id="main" class="clip" data-start="0" data-duration="{DUR:.3f}" data-track-index="1"><div class="p">'
            '<div class="ttl">Har <b>Generation</b> ka naam</div><div class="sub" id="sb">Aap kaunsi ho? 🤔</div><div class="cnt"><b id="cnA">0</b><b id="cn0">0</b> / 11</div>'
            f'<div class="list">{rows}</div>'
-           '<div class="pill" id="nd" style="top:1440px"><span style="background:#E1306C;font-size:32px">🔔 Follow karo · roz ek English trick</span></div>'
-           f'<div class="pill" id="cm" style="top:1428px"><span style="background:{NAVY}">Aap kaunsi generation ho? Comment karo 👇</span></div>'
-           '<div class="pill" id="fol" style="top:1515px"><span id="fb" style="background:#E1306C">👉 Follow karo · roz ek English trick</span></div>'
-           '<div id="hand" style="left:720px;top:1530px;font-size:80px">👆</div></div></div>')
+           '<div class="pill" id="nd" style="top:1482px"><span style="background:#E1306C;font-size:32px">🔔 Follow karo · roz ek English trick</span></div>'
+           f'<div class="pill" id="cm" style="top:1478px"><span style="background:{NAVY}">Aap kaunsi generation ho? Comment karo 👇</span></div>'
+           '<div class="pill" id="fol" style="top:1548px"><span id="fb" style="background:#E1306C;font-size:30px;padding:10px 24px">👉 Follow karo · roz ek English trick</span></div>'
+           '<div id="hand" style="left:700px;top:1545px;font-size:72px">👆</div></div></div>')
     js = ['tl.set("#nd, #cm, #fol, #hand", {opacity: 0}, 0);',
           'tl.fromTo("#main .row .yr > span", {scale: 1.08}, {scale: 1, duration: 0.4, stagger: 0.02, ease: "power2.out"}, 0);']
     for k, (y, n, c, t) in enumerate(G):
