@@ -470,6 +470,15 @@ User: "very premium editing ... make this the bestest edit". Board `board/make.p
   ffmpeg grain filter at 4K made x265 crawl (0.7 fps, 200 Mbit/s): dropped it (overlay static is enough), HEVC CRF 17
   preset fast -> 153 MiB, ~15 min.
 
+## Manisha 17 "Har Generation ka naam" (`edits/manisha17`, 3 takes, 15 Dec)
+
+User: "similar make as Nikita's feelings in English", inspired by another creator's reel (years on white pills, each
+generation name in its own bright colour). `build.py prep|overlay|compose [--preview]` + `mix.py n` (master +0.6 dB ->
+-14.0 LUFS). 11 rows: year range pill (Fraunces 44) -> name (Fraunces 64, navy 10 px outline, one colour per generation),
+names blurred until she says them, pill yellow while current, counter 00 -> 11 (two digit spans: a selector bound to a
+node replaced by innerHTML updates a detached node). Take 1's flub ("yaad main bhool gayi") cut. End: "Aap kaunsi
+generation ho? Comment karo" + follow tap. User: "make the font a little bigger" (was 38 / 56). 19 s H.264 CRF 15 = 64 MB.
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new

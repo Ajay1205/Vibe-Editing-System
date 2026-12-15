@@ -95,7 +95,7 @@ def main():
         bed[i:j] += snd[: j - i] * g
     write(BUILD / f"sfx_{ST}.wav", bed)
 
-    master = "volume=0.0dB,alimiter=limit=0.75:attack=2:release=50:level=disabled,aresample=48000[out]"
+    master = "volume=0.6dB,alimiter=limit=0.75:attack=2:release=50:level=disabled,aresample=48000[out]"
     if MUSIC:
         graph = ("[0]asplit=2[v][k1];"
                  f"[1]aresample=48000,aformat=channel_layouts=stereo,volume={MUSIC_DB}dB,"
