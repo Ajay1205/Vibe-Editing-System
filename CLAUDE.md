@@ -462,6 +462,11 @@ User: "very premium editing ... make this the bestest edit". Board `board/make.p
   blank, amber MUCH / teal MANY pills) and NO REC / channel / timecode. Colour snaps back in 0.25 s with a soft flash +
   RGB glitch strips as she starts explaining (user: "very swift and nice"). User's riser (assets/intro_sfx.mp3) crests
   on the colour return.
+- REVISED (15 Dec, user: "the black and white edit hasn't worked at all, give me another style"): the B&W + CRT opening
+  was dropped; board/make_intro.py offered poll / quiz countdown / spotlight, user picked the QUIZ COUNTDOWN: dark card
+  "QUIZ · 1 QUESTION" above her head with a yellow blank + A MUCH / B MANY buttons, ring ticking 3-2-1 over the question,
+  on her explanation the blank becomes "many", B turns green ✓, "✓ Sahi jawab" + confetti, card leaves 1.25 s later.
+  Her picture stays in full colour throughout. HEVC CRF 17 = 137 MiB.
 - Instrument Serif italic titles (teal Many / amber Much), Inter, glass sentence cards low on her chest (y 1430: she sits
   low, face ~900-1110); friends count 1-5, day tiles light 1-7, night sky over the WHOLE top (user) with a star counter
   spinning to ∞ + "still MANY" stamp, beaker that fills on "measure" + chips lit per example, two-column summary.
