@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:J;font-weight:800;src:url(fonts/pjs800.woff2)}@font-face{font-family:J;font-weight:600;src:url(fonts/pjs600.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:J}
+.clip{position:absolute;inset:0}.p{position:absolute;inset:0}.p>*{position:absolute}.c{left:0;right:0;margin:0 auto;width:fit-content;text-align:center}
+.sh{text-shadow:0 4px 22px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
+.opt{display:flex;align-items:center;gap:20px;width:700px;padding:14px 22px;border-radius:26px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.opt b{flex:none;width:64px;height:64px;border-radius:50%;background:#1F5BD8;color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px/1 J}
+.opt span{font:800 44px/1.1 J;color:#111;text-align:left}
+.opt.on{background:#1F5BD8}.opt.on b{background:#fff;color:#1F5BD8}.opt.on span{color:#fff}
+.chip{padding:14px 28px;border-radius:40px;background:#fff;font:800 36px/1 J;color:#111;box-shadow:0 10px 24px rgba(0,0,0,.3);white-space:nowrap}.chip b{color:#1F5BD8}
+
+#root{width:2160px;height:3840px}#stage{transform:scale(2.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.600" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div id="main" class="clip" data-start="0" data-duration="16.600" data-track-index="1"><div class="p"><div class="c" id="qz" style="top:268px;padding:10px 22px;border-radius:30px;background:#1F5BD8;font:800 26px/1 J;color:#fff;letter-spacing:2px">🧠 QUIZ · SIRF 1 SAHI</div><div class="c" id="q" style="top:322px;padding:16px 36px 20px;border-radius:30px;background:#FFD43B;font:800 66px/1.1 J;color:#111;box-shadow:0 14px 34px rgba(0,0,0,.35);transform:rotate(-1.5deg)">“Kya aapne<br>khana khaya?” 🍛</div><div class="c sh" id="qs" style="top:536px;font:600 40px/1 J;color:#fff">English mein kaise bolenge?</div><div class="c" id="nd" style="top:528px"><div class="chip" style="background:#E1306C;color:#fff;font-size:32px">🔔 Follow karo for daily English</div></div><div class="c" id="fol" style="top:528px"><div class="chip" id="fb" style="background:#E1306C;color:#fff;font-size:34px">👉 Follow karo · roz ek English trick</div></div><div id="hand" style="left:780px;top:566px;font-size:84px">👆</div><div class="c" style="top:612px"><div class="chip" id="ch0">🤔 2 options sahi lagenge…</div></div><div class="c" style="top:612px"><div class="chip" id="ch1">☝️ Par sahi answer sirf 1!</div></div><div class="c" style="top:612px"><div class="chip" id="ch2">Comment karo: <b>A, B, C ya D?</b> 👇</div></div><div class="c" id="ol" style="top:1160px;display:flex;flex-direction:column;gap:14px"><div class="opt" id="o0"><b>A</b><span>Do you had food?</span></div><div class="opt" id="o1"><b>B</b><span>Did you have food?</span></div><div class="opt" id="o2"><b>C</b><span>Did you ate food?</span></div><div class="opt" id="o3"><b>D</b><span>Did you had food?</span></div></div></div></div>
+</div></div><script>
+window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.set("#nd, #fol, #hand", {opacity: 0}, 0);
+tl.fromTo("#q", {scale: 1.12, rotation: -1.5}, {scale: 1, rotation: -1.5, duration: 0.45, ease: "back.out(2)"}, 0);
+tl.fromTo("#ol .opt", {x: -60}, {x: 0, duration: 0.4, stagger: 0.12, ease: "back.out(1.8)"}, 0);
+tl.fromTo("#ol .opt", {scale: 1}, {scale: 1.05, duration: 0.14, yoyo: true, repeat: 1, stagger: 0.08, immediateRender: false}, 3.873);
+tl.set("#ch0", {opacity: 0}, 0);
+tl.fromTo("#ch0", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 5.093);
+tl.to("#ch0", {opacity: 0, duration: 0.15}, 7.203);
+tl.set("#ch1", {opacity: 0}, 0);
+tl.fromTo("#ch1", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 7.353);
+tl.to("#ch1", {opacity: 0, duration: 0.15}, 9.390);
+tl.set("#ch2", {opacity: 0}, 0);
+tl.fromTo("#ch2", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 9.540);
+tl.to("#qs", {opacity: 0, duration: 0.15}, 7.683);
+tl.fromTo("#nd", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 7.833);
+tl.to("#nd", {opacity: 0, duration: 0.2}, 9.250);
+tl.to("#qs", {opacity: 1, duration: 0.2}, 9.450);
+tl.set("#o0", {attr: {class: "opt on"}}, 10.970);
+tl.fromTo("#o0", {scale: 1.08}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 10.970);
+tl.set("#o0", {attr: {class: "opt"}}, 11.503);
+tl.set("#o1", {attr: {class: "opt on"}}, 11.503);
+tl.fromTo("#o1", {scale: 1.08}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 11.503);
+tl.set("#o1", {attr: {class: "opt"}}, 12.190);
+tl.set("#o2", {attr: {class: "opt on"}}, 12.190);
+tl.fromTo("#o2", {scale: 1.08}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 12.190);
+tl.set("#o2", {attr: {class: "opt"}}, 12.770);
+tl.set("#o3", {attr: {class: "opt on"}}, 12.770);
+tl.fromTo("#o3", {scale: 1.08}, {scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false}, 12.770);
+tl.set("#o3", {attr: {class: "opt"}}, 13.300);
+tl.to("#qs", {opacity: 0, duration: 0.15}, 13.350);
+tl.fromTo("#fol", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 13.500);
+tl.fromTo("#hand", {opacity: 0, x: 120, y: 120}, {opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, 14.300);
+tl.to("#fb", {scale: 0.9, duration: 0.08, yoyo: true, repeat: 1}, 14.800);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow", backgroundColor: "#111"}, 14.900);
+tl.to("#hand", {opacity: 0, duration: 0.3}, 15.300);
+tl.to("#ch2", {scale: 1.06, duration: 0.45, yoyo: true, repeat: 14, ease: "sine.inOut"}, 10.040);
+window.__timelines["main"] = tl;</script></body></html>
