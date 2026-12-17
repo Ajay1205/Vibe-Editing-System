@@ -486,12 +486,15 @@ generation ho? Comment karo" + follow tap. User: "make the font a little bigger"
 
 ## Nikita 21 quiz "Kya aapne khana khaya?" (`edits/nikita21`, 1 take, 17 Dec)
 
-`build.py prep|overlay|compose [--preview]` + `mix.py n` (master -0.8 dB -> -14.0 LUFS); 4K H.264 CRF 15, 16.6 s, 47 MiB.
+`build.py prep|overlay|compose [--preview]` + `mix.py n` (master -0.8 dB -> -14.0 LUFS); 4K H.264 CRF 15, 16.9 s, 48 MiB.
 - User's layout: question ABOVE her head on a yellow #FFD43B card ("highlight the question"), four options ONE BELOW ANOTHER
   under her chin (white cards, blue letter circles, 44 px Plus Jakarta Sans; a 2x2 grid was too small). Each option lights blue
   only as she reads its letter; the answer is never shown. Chips: "2 options sahi lagenge" -> "sahi sirf 1" -> "Comment karo".
 - Options (user): A Do you had food? / B Did you have food? (correct, user's choice over "Have you eaten") / C Did you ate food?
   / D Did you had food?
+- User: "take breaks between A, B, C and D, it goes extremely fast" -> "use her natural breaks as it is": the pause-free cut
+  is switched off from "Option A" to the end (NATURAL_FROM); a looped ping-pong hold was tried and dropped. RULE for quiz
+  option read-outs: keep her own pauses between options. Compose now uses one input per EDL piece (-ss/-t), setsar after scale.
 
 ## Working rules (from the guide)
 

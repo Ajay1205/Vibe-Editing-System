@@ -15,6 +15,9 @@ FPS, SR, TAIL = 30, 48000, 3.4
 ZOOMS, PIVOT = (1.0, 1.08), (0.5, 0.42)
 RANGE = {1: (0.0, 14.35)}
 PRE, POST, MERGE = 0.07, 0.14, 0.30
+BREAK = 0.6
+BREAK_AT, BREAK_GAPS = [], []        # (looped-hold breaks: tried, user preferred her natural pauses instead)
+NATURAL_FROM = 11.5                  # user: "use her natural breaks as it is": from "Option A" to D the take plays uncut
 
 
 def edl():
@@ -32,10 +35,37 @@ def edl():
             if out and out[-1]["take"] == tk and na <= out[-1]["nb"]:
                 out[-1]["nb"] = nb; continue
             out.append(dict(take=tk, na=na, nb=nb))
+    # user: "take breaks between A, B, C and D, it goes extremely fast" -> after each letter a BREAK seconds hold made of
+    # her own silent frames played back and forth (ping-pong, no freeze), silent audio; the option stays lit meanwhile.
+    keep = [e for e in out if e["nb"] / FPS > NATURAL_FROM]
+    if len(keep) > 1:
+        out = [e for e in out if e not in keep[1:]]; keep[0]["nb"] = keep[-1]["nb"]
+    for cut in BREAK_AT:
+        f = int(round(cut * FPS))
+        for i, e in enumerate(out):
+            if e["take"] == 1 and e["na"] < f < e["nb"]:
+                out[i:i + 1] = [dict(e, nb=f), dict(e, na=f)]; break
+    res = []
+    for e in out:
+        res.append(e)
+        f = e["nb"]
+        if any(abs(f - int(round(c * FPS))) <= 1 for c in BREAK_AT) or any(abs(e["b0"] - c) < 0.02 for c in BREAK_AT if "b0" in e):
+            pass
+    out2 = []
+    for i, e in enumerate(out):
+        out2.append(e)
+        for g0, g1 in BREAK_GAPS:
+            if abs(e["nb"] / FPS - g0) < 0.04:
+                out2.append(dict(take=0, na=int(round(g0 * FPS)), nb=int(round(g1 * FPS)), hold=int(round(BREAK * FPS))))
+    out = out2
     for e in out:
         e["a"], e["b"] = e["na"] / FPS, e["nb"] / FPS
-        e["start"] = pos; pos += (e["nb"] - e["na"]) / FPS; e["end"] = pos
-    for i, e in enumerate(out): e["z"] = i % 2
+        n = e["hold"] if e["take"] == 0 else e["nb"] - e["na"]
+        e["start"] = pos; pos += n / FPS; e["end"] = pos
+    zi = 0
+    for e in out:
+        if e["take"] == 0: e["z"] = out[out.index(e) - 1]["z"]
+        else: e["z"] = zi % 2; zi += 1
     return out
 
 
@@ -64,6 +94,8 @@ def voice():
     (HERE / "build").mkdir(exist_ok=True)
     parts, cache = [], {}
     for e in E:
+        if e["take"] == 0:
+            parts.append(np.zeros((e["hold"] * SR // FPS, 2), np.float32)); continue
         if e["take"] not in cache:
             pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(RAW / "take.mov"), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
             cache[e["take"]] = np.frombuffer(pcm, np.float32).reshape(-1, 2)
@@ -165,25 +197,25 @@ window.__timelines["main"] = tl;</script></body></html>'''
 
 def base(preview):
     W, H = (1080, 1920) if preview else (2160, 3840)
-    ins, parts, takes = [], [], list(RANGE)
-    for i, tk in enumerate(takes):
-        ins += ["-i", str(RAW / "take.mov")]
-        pcs = [e for e in E if e["take"] == tk]
-        sel = "+".join(f"between(n,{e['na']},{e['nb'] - 1})" for e in pcs)
-        t0 = pcs[0]["start"]
-        zon = "+".join(f"between(t,{e['start'] - t0:.4f},{e['end'] - t0 - 0.001:.4f})" for e in pcs if e["z"])
-        z = ZOOMS[1]
-        parts.append(f"[{i}:v]fps={FPS},select='{sel}',setpts=N/{FPS}/TB,setsar=1,format=yuv420p,split[p{i}][q{i}];"
-                     f"[p{i}]scale={W}:{H}:flags=lanczos[s{i}];"
-                     f"[q{i}]crop=iw/{z}:ih/{z}:(iw-iw/{z})*{PIVOT[0]}:(ih-ih/{z})*{PIVOT[1]},scale={W}:{H}:flags=lanczos[z{i}];"
-                     f"[s{i}][z{i}]overlay=0:0:enable='{zon or 0}',format=yuv420p[v{i}]")
-    fc = ";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(len(takes))) + f"concat=n={len(takes)}:v=1:a=0[vv]"
+    ins, parts = [], []
+    z = ZOOMS[1]
+    for i, e in enumerate(E):
+        ins += ["-ss", f"{e['a']:.4f}", "-t", f"{e['b'] - e['a'] + 0.2:.4f}", "-i", str(RAW / "take.mov")]
+        k = e["nb"] - e["na"]
+        if e["take"] == 0:
+            src = (f"[{i}:v]fps={FPS},trim=end_frame={k},setpts=N/{FPS}/TB,split[pf{i}][pr{i}];[pr{i}]reverse[prr{i}];"
+                   f"[pf{i}][prr{i}]concat=n=2:v=1:a=0,loop=loop=-1:size={2 * k},trim=end_frame={e['hold']},setpts=N/{FPS}/TB")
+        else:
+            src = f"[{i}:v]fps={FPS},trim=end_frame={k},setpts=N/{FPS}/TB"
+        fit = (f"crop=iw/{z}:ih/{z}:(iw-iw/{z})*{PIVOT[0]}:(ih-ih/{z})*{PIVOT[1]},scale={W}:{H}:flags=lanczos" if e["z"] else f"scale={W}:{H}:flags=lanczos")
+        parts.append(f"{src},format=yuv420p,{fit},setsar=1[v{i}]")
+    fc = ";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(len(E))) + f"concat=n={len(E)}:v=1:a=0[vv]"
     return ins, fc
 
 
 def compose(preview):
     ins, fc = base(preview)
-    k = len(RANGE)
+    k = len(E)
     fc += f";[vv]tpad=stop_mode=clone:stop_duration={TAIL}[her];[{k}:v]format=yuva420p[o];[her][o]overlay=0:0:format=yuv420,format=yuv420p[v]"
     W = 1080 if preview else 2160
     out = HERE / "renders" / ("nikita21_preview.mp4" if preview else "nikita21_4k.mp4"); out.parent.mkdir(exist_ok=True)
