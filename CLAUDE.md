@@ -484,6 +484,15 @@ names blurred until she says them, pill yellow while current, counter 00 -> 11 (
 node replaced by innerHTML updates a detached node). Take 1's flub ("yaad main bhool gayi") cut. End: "Aap kaunsi
 generation ho? Comment karo" + follow tap. User: "make the font a little bigger" (was 38 / 56). 19 s H.264 CRF 15 = 64 MB.
 
+## Nikita 21 quiz "Kya aapne khana khaya?" (`edits/nikita21`, 1 take, 17 Dec)
+
+`build.py prep|overlay|compose [--preview]` + `mix.py n` (master -0.8 dB -> -14.0 LUFS); 4K H.264 CRF 15, 16.6 s, 47 MiB.
+- User's layout: question ABOVE her head on a yellow #FFD43B card ("highlight the question"), four options ONE BELOW ANOTHER
+  under her chin (white cards, blue letter circles, 44 px Plus Jakarta Sans; a 2x2 grid was too small). Each option lights blue
+  only as she reads its letter; the answer is never shown. Chips: "2 options sahi lagenge" -> "sahi sirf 1" -> "Comment karo".
+- Options (user): A Do you had food? / B Did you have food? (correct, user's choice over "Have you eaten") / C Did you ate food?
+  / D Did you had food?
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
