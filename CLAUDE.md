@@ -496,6 +496,18 @@ generation ho? Comment karo" + follow tap. User: "make the font a little bigger"
   is switched off from "Option A" to the end (NATURAL_FROM); a looped ping-pong hold was tried and dropped. RULE for quiz
   option read-outs: keep her own pauses between options. Compose now uses one input per EDL piece (-ss/-t), setsar after scale.
 
+## Manisha 18 "Personality Words" (`edits/manisha18`, 3 takes, 20 Dec)
+
+User: "hindi to english words, similar edit done before for nikita -- use same template" -> the Nikita 7/10 + Manisha 17
+list (`build.py prep|overlay|compose [--preview]` + `mix.py n`, master +0.2 dB -> -14.0 LUFS). She says the ENGLISH word
+first, then the Hindi meaning, then a short explanation: Blunt/मुँहफट, Fickle/चंचल, Stingy/कंजूस, Naive/भोला-भाला (Whisper
+heard "Knife"), Impulsive/उतावला, Talkative/बातूनी. Hindi pill (Mukta 800) visible from frame 1 -> English (Fraunces, navy
+stroke) unblurs on her English word, pill pulses on her Hindi word, her explanation on a white pill at y 1452.
+- User: "a little readable and a little bigger fonts" -> Hindi 52 px, English 76 px with a 13 px navy stroke, rows 88 px
+  (list 384-912, ends just above her head; she sits low). 31.2 s H.264 CRF 15 = 129 MiB.
+- New container: template fonts are git-ignored, re-fetched from npm (@fontsource-variable/fraunces, /outfit,
+  @fontsource/mukta 800); GSAP copied from node_modules (edits/nikita16/overlay/vendor no longer exists).
+
 ## Working rules (from the guide)
 
 - NEW video with a new design: first send the user a style-board IMAGE (3-4 real frames of the speaker with the new
