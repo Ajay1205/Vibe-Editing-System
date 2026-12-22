@@ -518,3 +518,13 @@ stroke) unblurs on her English word, pill pulses on her Hindi word, her explanat
 - Rough cut first, effects after. Never cut inside a word.
 - Snapshot frames and check them before showing work. Save a version (v1, v2...) before each round of notes.
 - Reels safe zone: no text in the bottom 20% or near the right edge.
+
+## Nikita 22 "had to" Word Bridge (`edits/nikita22`, 2 takes, 22 Dec)
+
+मुझे ___ पड़ा -> I had to + V1: intro lines, "पड़ा = had to" + important / routine काम, 4 examples, quiz "मुझे मीटिंग कैंसल
+करनी पड़ी". `build.py prep|overlay|compose [--preview]` + `mix.py n` (master -0.4 dB -> -14.1 LUFS); 37.6 s H.264 CRF 15 = 132 MiB.
+- User asked for "nice designs where people can learn from"; board (`board/make.py`) A formula map / B to-do list / C word
+  bridge -> user chose C: Hindi word chips above English word chips on her chest, coloured connector lines draw from each
+  Hindi word to the English word it becomes (पड़ा -> had to yellow, verb -> V1 blue). Paths are baked from chip positions
+  measured in a browser first (two-pass overlay). English sentence above her head with n/4.
+- Quiz (user): translate every word except the target: "I ? ? ? cancel the meeting" -- only "had to" is blanked.
