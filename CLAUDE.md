@@ -528,3 +528,14 @@ stroke) unblurs on her English word, pill pulses on her Hindi word, her explanat
   Hindi word to the English word it becomes (पड़ा -> had to yellow, verb -> V1 blue). Paths are baked from chip positions
   measured in a browser first (two-pass overlay). English sentence above her head with n/4.
 - Quiz (user): translate every word except the target: "I ? ? ? cancel the meeting" -- only "had to" is blanked.
+
+## Manisha 19 "हम · तुम · वो → English" (`edits/manisha19`, 3 takes, 23 Dec)
+
+User: "same side written things as last manisha" -> the Manisha 18 list (`build.py prep|overlay|compose [--preview]` +
+`mix.py n`, master +0.4 dB -> -14.0 LUFS); 22.5 s H.264 CRF 15 = 75 MiB. She says the HINDI first, then the English: hum sab
+-> all of us, none of us, none of you, both of them, all of them, none of them, some of you, most of us. Row lights on her
+Hindi, English unblurs on her English. 8 rows (84 px, Hindi 52 / English 76 with fit) split in two blocks of 4: above her
+head (338-674) and on her chest (1190-1526) so her face stays clear; "Guess before I say it" / follow nudge / follow tap at
+y 1540; end comment line replaces the title.
+- Take 3 opened with "हम में से एक" -> she said "one of you" (should be "one of us"): user chose to CUT that pair.
+- Drive "Sign-in" HTML instead of video = the files were not link-shared yet; after sharing, the same curl works.
