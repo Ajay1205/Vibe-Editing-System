@@ -83,3 +83,5 @@ edits/nikita21/board/bg/
 edits/nikita21/board/fonts/
 edits/nikita21/board/_*
 edits/*/board/_shot*.js
+edits/*/pdf/*.pdf
+edits/*/pdf/sheet.html
