@@ -539,3 +539,18 @@ head (338-674) and on her chest (1190-1526) so her face stays clear; "Guess befo
 y 1540; end comment line replaces the title.
 - Take 3 opened with "हम में से एक" -> she said "one of you" (should be "one of us"): user chose to CUT that pair.
 - Drive "Sign-in" HTML instead of video = the files were not link-shared yet; after sharing, the same curl works.
+
+## Nikita 23 "PUSH vs PULL" (`edits/nikita23`, 6 takes V1-V6 in the user's order, 25 Dec)
+
+V1 quiz hook (door towards you: push or pull? -> pull ✓), V2 retention "end tak dekhiye, comment PDF, DM mein quizzes",
+V3 push, V4 pull, V5 "yaad rakhiye" away / towards you, V6 pull the chair / push the box. `build.py prep|overlay|compose
+[--preview]` + `mix.py n` (master -0.6 dB -> -14.0 LUFS); 61.6 s H.264 CRF 15 = 254 MiB.
+- User: V2 "should be BLACK AND WHITE, without the weird sound effect, just to get people hooked" -> `BW = {2}` (hue=s=0 +
+  contrast 1.08 on that take only), every SFX inside V2 dropped in cues(); only the CTA (yellow "देखिए", pink Comment "PDF")
+  stays in colour.
+- Board v1 (arrows card / metal door signs / tug meter slider) -> "the edits arent good honestly". Board v2 (`make2.py`):
+  D Bold Box / E illustrated scene card / F big words + subtitles -> user: "d is better". D = Nikita 16 C2 language: Anton
+  word in a tilted colour box (push coral #FF5A36, pull blue #2F6BFF) + dark Hindi pill above her head, a small moving
+  graphic under her chin (parcel shoved away / chair pulled in, speed lines), English example in Anton with the verb boxed +
+  Hindi meaning pill (she says only Hindi examples in V3/V4; we add the English: push the door/trolley, pull the rope/drawer).
+- End: "PDF चाहिए? Comment “PDF” 📩" + follow tap. The user prefers BOLD, punchy text over cards/diagrams for Nikita.
