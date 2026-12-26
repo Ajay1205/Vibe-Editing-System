@@ -151,14 +151,15 @@ def overlay(preview):
         pages.append(html.replace(f'id="{pid}"', f'id="{pid}" style="z-index:{100 - z}"', 1))
     for z, (pid, t0, t1, html) in enumerate(order):
         if z == 0:
-            A(f'tl.fromTo("#{pid}", {{opacity: 0, y: -40}}, {{opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)"}}, 0);')
+            pass   # first page is fully on screen from frame 1 (readable hook)
         else:
             A(f'tl.set("#{pid}", {{opacity: 0}}, 0); tl.set("#{pid}", {{opacity: 1}}, {t0 - 0.05:.3f});')
         if t1 < DUR:   # tear off: the page swings down from its top-left corner and drops away
             A(f'tl.to("#{pid}", {{rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}}, {t1 - 0.05:.3f});')
     for k, (en, hi, use, et, ht) in enumerate(P):
-        A(f'tl.set("#p{k}e, #p{k}h, #p{k}u", {{opacity: 0}}, 0);')
-        A(f'tl.fromTo("#p{k}e", {{opacity: 0, y: 18, scale: 0.92}}, {{opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}}, {et + 0.02:.3f});')
+        A(f'tl.set("#p{k}h, #p{k}u", {{opacity: 0}}, 0);')
+        if et >= 0.05: A(f'tl.set("#p{k}e", {{opacity: 0}}, 0);')   # b: phrase 1 is on screen from frame 1
+        if et >= 0.05: A(f'tl.fromTo("#p{k}e", {{opacity: 0, y: 18, scale: 0.92}}, {{opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}}, {et + 0.02:.3f});')
         A(f'tl.fromTo("#p{k}h", {{opacity: 0, y: 14}}, {{opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}}, {ht:.3f});')
         A(f'tl.fromTo("#p{k}u", {{opacity: 0, scale: 0.8}}, {{opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}}, {ht + 0.45:.3f});')
     if V == "b":

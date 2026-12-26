@@ -23,8 +23,8 @@
 .btn{display:inline-block;padding:14px 28px;border-radius:40px;color:#fff;font:800 34px/1 J;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .cc{left:0;width:1080px;text-align:center}
 
-#root{width:1080px;height:1920px}#stage{transform:scale(1.0)}</style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="25.767" data-width="1080" data-height="1920" data-fps="30"><div id="stage">
+#root{width:2160px;height:3840px}#stage{transform:scale(2.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.767" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
 <div class="clip" data-start="0" data-duration="25.767" data-track-index="1"><div class="p">
 <div class="pg" id="p0" style="z-index:100"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">01<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p0e">You got this!</div><div class="hi" id="p0h">तुम कर लोगे 💪</div><div class="use" id="p0u">🗣️ जब कोई nervous हो</div></div></div>
 <div class="pg" id="p1" style="z-index:99"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">02<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p1e">That makes sense</div><div class="hi" id="p1h">बात तो सही है 👍</div><div class="use" id="p1u">🗣️ जब बात समझ आ जाए</div></div></div>
@@ -37,7 +37,6 @@
 </div></div></div></div><script>
 window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
 tl.set("#nd, #fol, #hand", {opacity: 0}, 0);
-tl.fromTo("#p0", {opacity: 0, y: -40}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)"}, 0);
 tl.to("#p0", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 2.817);
 tl.set("#p1", {opacity: 0}, 0); tl.set("#p1", {opacity: 1}, 2.817);
 tl.to("#p1", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 5.683);
@@ -48,23 +47,26 @@ tl.to("#p3", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "p
 tl.set("#p4", {opacity: 0}, 0); tl.set("#p4", {opacity: 1}, 12.587);
 tl.to("#p4", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 16.617);
 tl.set("#pr", {opacity: 0}, 0); tl.set("#pr", {opacity: 1}, 16.617);
-tl.set("#p0e, #p0h, #p0u", {opacity: 0}, 0);
-tl.fromTo("#p0e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 0.020);
+tl.set("#p0h, #p0u", {opacity: 0}, 0);
 tl.fromTo("#p0h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 1.147);
 tl.fromTo("#p0u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 1.597);
-tl.set("#p1e, #p1h, #p1u", {opacity: 0}, 0);
+tl.set("#p1h, #p1u", {opacity: 0}, 0);
+tl.set("#p1e", {opacity: 0}, 0);
 tl.fromTo("#p1e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 2.887);
 tl.fromTo("#p1h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 4.023);
 tl.fromTo("#p1u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 4.473);
-tl.set("#p2e, #p2h, #p2u", {opacity: 0}, 0);
+tl.set("#p2h, #p2u", {opacity: 0}, 0);
+tl.set("#p2e", {opacity: 0}, 0);
 tl.fromTo("#p2e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 5.753);
 tl.fromTo("#p2h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 6.947);
 tl.fromTo("#p2u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 7.397);
-tl.set("#p3e, #p3h, #p3u", {opacity: 0}, 0);
+tl.set("#p3h, #p3u", {opacity: 0}, 0);
+tl.set("#p3e", {opacity: 0}, 0);
 tl.fromTo("#p3e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 9.003);
 tl.fromTo("#p3h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 11.017);
 tl.fromTo("#p3u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.467);
-tl.set("#p4e, #p4h, #p4u", {opacity: 0}, 0);
+tl.set("#p4h, #p4u", {opacity: 0}, 0);
+tl.set("#p4e", {opacity: 0}, 0);
 tl.fromTo("#p4e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 12.657);
 tl.fromTo("#p4h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 14.327);
 tl.fromTo("#p4u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 14.777);
