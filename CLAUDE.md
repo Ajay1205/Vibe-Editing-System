@@ -554,3 +554,16 @@ V3 push, V4 pull, V5 "yaad rakhiye" away / towards you, V6 pull the chair / push
   graphic under her chin (parcel shoved away / chair pulled in, speed lines), English example in Anton with the verb boxed +
   Hindi meaning pill (she says only Hindi examples in V3/V4; we add the English: push the door/trolley, pull the rope/drawer).
 - End: "PDF चाहिए? Comment “PDF” 📩" + follow tap. The user prefers BOLD, punchy text over cards/diagrams for Nikita.
+
+## Manisha 20 "5 daily phrases" Tear-off Calendar (`edits/manisha20`, 3 takes, 26 Dec)
+
+You got this! / That makes sense / What a shame / What's the catch? / So far so good, each + her Hindi meaning; take 1
+intro, take 3 follow line. User asked for TWO videos: `a` = my own edit (her intro first), `b` = starts at 0:03 straight on
+"You got this" (`RANGE[1]` from 3.12). `build.py prep|overlay|compose <a|b> [--preview]` + `mix.py <a|b>` (her chain,
+master +0.4 dB -> -14.0 LUFS); overlays in `overlay_a/`, `overlay_b/`. a 28.8 s = 110 MiB, b 25.8 s = 96 MiB (H.264 CRF 15).
+- Board (`board/make.py`) G calendar / H sticker pop / I highlighter notes -> user: "G is better". G = a cream desk-calendar
+  page above her head (berry #C2185B header "DAILY PHRASE 01/05" + binder rings, Fraunces English, Hindi meaning in red,
+  "🗣️ kab bolein" chip that we add); each page tears away (rotates -9°, drops, fades) to reveal the next; recap page with all
+  5 + "Save karo" during her follow line. Soft whoosh per page, marimba note on each Hindi meaning.
+- The first page must be fully on screen at t=0 (a fade-in made frame 1 unreadable in the first 4K render).
+- Account name for branding: @speaksure.in (Nikita 23 practice PDF, `edits/nikita23/pdf/make_pdf.py`).
