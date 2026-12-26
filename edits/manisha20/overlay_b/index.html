@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:A;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:S;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:S;font-weight:100 900;src:url(fonts/mukta-devanagari-800-normal.woff2);unicode-range:U+0900-097F}
+@font-face{font-family:J;font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:J;font-weight:600;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:J;font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2);unicode-range:U+0900-097F}
+@font-face{font-family:J;font-weight:600;src:url(fonts/mukta-devanagari-600-normal.woff2);unicode-range:U+0900-097F}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:J}
+.clip{position:absolute;inset:0}.p{position:absolute;inset:0}.p>*{position:absolute}
+.pg{left:160px;top:262px;width:760px;border-radius:26px;background:#FFF8EE;box-shadow:0 22px 50px rgba(0,0,0,.35);overflow:hidden;transform-origin:0 0}
+.hd{height:88px;background:#C2185B;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#fff}
+.hd .l{font:800 26px/1 J;letter-spacing:3px} .hd .r{font:400 40px/1 A} .hd .r i{font-style:normal;opacity:.6;font-size:26px}
+.rings{position:absolute;left:0;right:0;top:78px;display:flex;justify-content:space-around}
+.rings i{width:22px;height:22px;border-radius:11px;background:#5a1030}
+.bd{padding:30px 36px 32px;text-align:center}
+.en{font:800 76px/1.08 S;color:#1E1B2E;letter-spacing:-1px;white-space:nowrap}
+.hi{margin-top:16px;font:800 46px/1.2 J;color:#D7263D}
+.use{margin-top:18px;display:inline-block;padding:8px 18px;border-radius:20px;background:#F3E6D6;font:600 30px/1.2 J;color:#6B5B4B}
+.rc{display:flex;align-items:center;gap:16px;padding:9px 0;border-bottom:2px dashed #E7D9C6;text-align:left}
+.rc b{flex:none;width:44px;height:44px;border-radius:22px;background:#C2185B;color:#fff;font:400 26px/44px A;text-align:center}
+.rc span{font:800 36px/1.15 S;color:#1E1B2E} .rc em{font-style:normal;margin-left:auto;font:800 26px/1.2 J;color:#D7263D}
+.btn{display:inline-block;padding:14px 28px;border-radius:40px;color:#fff;font:800 34px/1 J;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.cc{left:0;width:1080px;text-align:center}
+
+#root{width:1080px;height:1920px}#stage{transform:scale(1.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.767" data-width="1080" data-height="1920" data-fps="30"><div id="stage">
+<div class="clip" data-start="0" data-duration="25.767" data-track-index="1"><div class="p">
+<div class="pg" id="p0" style="z-index:100"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">01<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p0e">You got this!</div><div class="hi" id="p0h">तुम कर लोगे 💪</div><div class="use" id="p0u">🗣️ जब कोई nervous हो</div></div></div>
+<div class="pg" id="p1" style="z-index:99"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">02<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p1e">That makes sense</div><div class="hi" id="p1h">बात तो सही है 👍</div><div class="use" id="p1u">🗣️ जब बात समझ आ जाए</div></div></div>
+<div class="pg" id="p2" style="z-index:98"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">03<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p2e">What a shame</div><div class="hi" id="p2h">बड़ी शर्म की बात है 😔</div><div class="use" id="p2u">🗣️ जब कुछ बुरा हो जाए</div></div></div>
+<div class="pg" id="p3" style="z-index:97"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">04<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p3e">What's the catch?</div><div class="hi" id="p3h">मामला क्या है? 🤨</div><div class="use" id="p3u">🗣️ जब offer too good लगे</div></div></div>
+<div class="pg" id="p4" style="z-index:96"><div class="hd"><span class="l">DAILY PHRASE</span><span class="r">05<i> / 05</i></span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div class="en" id="p4e">So far so good</div><div class="hi" id="p4h">अब तक सब सही चल रहा है ✅</div><div class="use" id="p4u">🗣️ जब कोई पूछे: कैसा चल रहा है?</div></div></div>
+<div class="pg" id="pr" style="z-index:95"><div class="hd"><span class="l">आज के 5 PHRASES</span><span class="r">✅</span></div><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bd"><div style="margin-top:-6px"><div class="rc"><b>1</b><span>You got this!</span><em>तुम कर लोगे</em></div><div class="rc"><b>2</b><span>That makes sense</span><em>बात तो सही है</em></div><div class="rc"><b>3</b><span>What a shame</span><em>बड़ी शर्म की बात है</em></div><div class="rc"><b>4</b><span>What's the catch?</span><em>मामला क्या है?</em></div><div class="rc"><b>5</b><span>So far so good</span><em>अब तक सब सही चल रहा है</em></div></div><div style="margin-top:16px;font:800 30px/1.2 J;color:#6B5B4B">📌 Save karo · roz practice karo</div></div></div>
+<div id="bh" class="cc" style="top:700px;z-index:200"><span class="btn" style="background:#FFC94A;color:#1E1B2E;font-size:32px">5 phrases · हर दिन use करो 📌</span></div>
+<div id="nd" class="cc" style="top:1440px"><span class="btn" style="background:#E1306C;font-size:32px">🔔 Follow karo for daily English</span></div><div id="fol" class="cc" style="top:1440px"><span id="fb" class="btn" style="background:#E1306C">👉 Follow karo · roz ek English trick</span></div><div id="hand" style="left:740px;top:1460px;font-size:76px">👆</div>
+</div></div></div></div><script>
+window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.set("#nd, #fol, #hand", {opacity: 0}, 0);
+tl.fromTo("#p0", {opacity: 0, y: -40}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)"}, 0);
+tl.to("#p0", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 2.817);
+tl.set("#p1", {opacity: 0}, 0); tl.set("#p1", {opacity: 1}, 2.817);
+tl.to("#p1", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 5.683);
+tl.set("#p2", {opacity: 0}, 0); tl.set("#p2", {opacity: 1}, 5.683);
+tl.to("#p2", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 8.933);
+tl.set("#p3", {opacity: 0}, 0); tl.set("#p3", {opacity: 1}, 8.933);
+tl.to("#p3", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 12.587);
+tl.set("#p4", {opacity: 0}, 0); tl.set("#p4", {opacity: 1}, 12.587);
+tl.to("#p4", {rotation: -9, y: 120, x: -30, opacity: 0, duration: 0.38, ease: "power2.in"}, 16.617);
+tl.set("#pr", {opacity: 0}, 0); tl.set("#pr", {opacity: 1}, 16.617);
+tl.set("#p0e, #p0h, #p0u", {opacity: 0}, 0);
+tl.fromTo("#p0e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 0.020);
+tl.fromTo("#p0h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 1.147);
+tl.fromTo("#p0u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 1.597);
+tl.set("#p1e, #p1h, #p1u", {opacity: 0}, 0);
+tl.fromTo("#p1e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 2.887);
+tl.fromTo("#p1h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 4.023);
+tl.fromTo("#p1u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 4.473);
+tl.set("#p2e, #p2h, #p2u", {opacity: 0}, 0);
+tl.fromTo("#p2e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 5.753);
+tl.fromTo("#p2h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 6.947);
+tl.fromTo("#p2u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 7.397);
+tl.set("#p3e, #p3h, #p3u", {opacity: 0}, 0);
+tl.fromTo("#p3e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 9.003);
+tl.fromTo("#p3h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 11.017);
+tl.fromTo("#p3u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.467);
+tl.set("#p4e, #p4h, #p4u", {opacity: 0}, 0);
+tl.fromTo("#p4e", {opacity: 0, y: 18, scale: 0.92}, {opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false}, 12.657);
+tl.fromTo("#p4h", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 14.327);
+tl.fromTo("#p4u", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 14.777);
+tl.to("#bh", {opacity: 0, duration: 0.25}, 2.567);
+tl.fromTo("#nd", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 9.183);
+tl.to("#nd", {opacity: 0, duration: 0.2}, 11.283);
+tl.fromTo("#fol", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 16.867);
+tl.fromTo("#hand", {opacity: 0, x: 120, y: 120}, {opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, 22.267);
+tl.to("#fb", {scale: 0.9, duration: 0.08, yoyo: true, repeat: 1}, 22.767);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow", backgroundColor: "#1E1B2E"}, 22.867);
+tl.to("#hand", {opacity: 0, duration: 0.3}, 23.267);
+window.__timelines["main"] = tl;</script></body></html>
