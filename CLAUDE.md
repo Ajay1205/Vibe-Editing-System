@@ -54,6 +54,8 @@ No compromise on video quality, sound, transitions, captions or sound effects.
   level; true peak at or below -1.5 dBFS after AAC. Check with `ffmpeg -af ebur128=peak=true`.
 - Safe zone (1080x1920 stage): nothing in the top 250 px, the bottom 320 px or 120 px each side. Never cover her face.
 - Before sending any render: decode the whole file, check loudness and peaks, and look at frames at every caption beat.
+- Never put a full colour filter on the speaker as part of a design (sepia/warm tint + dark vignette over the whole frame was
+  called "so bad, it puts a full filter on her", 28 Dec). Style lives in the graphics; her picture stays as shot.
 - Never let two encodes write the same output file; wait loops must not `pgrep` their own command line.
 
 ## Where final videos go
