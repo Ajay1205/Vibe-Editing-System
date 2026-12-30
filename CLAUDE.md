@@ -569,3 +569,12 @@ master +0.4 dB -> -14.0 LUFS); overlays in `overlay_a/`, `overlay_b/`. a 28.8 s 
   5 + "Save karo" during her follow line. Soft whoosh per page, marimba note on each Hindi meaning.
 - The first page must be fully on screen at t=0 (a fade-in made frame 1 unreadable in the first 4K render).
 - Account name for branding: @speaksure.in (Nikita 23 practice PDF, `edits/nikita23/pdf/make_pdf.py`).
+
+## Nikita 24 quiz "Mujhe isme mat ghasito!" (`edits/nikita24`, 1 take, 30 Dec)
+
+Nikita 21 layout reused (yellow question card above her head, 4 options stacked under her chin, each lights blue on her
+letter, answer never shown, natural pauses from "Option A" via NATURAL_FROM). `build.py prep|overlay|compose [--preview]` +
+`mix.py n` (master -0.5 dB -> -14.0 LUFS); 15.2 s H.264 CRF 15 = 39 MiB. She doesn't read the options aloud, so we write them.
+- RULE (user): in a 4-option quiz exactly ONE option is grammatically correct, the other three are grammatically WRONG (not
+  just unnatural): A Don't dragged me into this. / B Doesn't drag me into this. / C Don't drag me into this. ✓ / D Not drag me
+  in this. Options stay on one line (box 820 px, nowrap).
