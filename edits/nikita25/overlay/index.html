@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:A;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:A;src:url(fonts/mukta-devanagari-800-normal.woff2);unicode-range:U+0900-097F}
+@font-face{font-family:J;font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:J;font-weight:600;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:J;font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2);unicode-range:U+0900-097F}
+@font-face{font-family:J;font-weight:600;src:url(fonts/mukta-devanagari-600-normal.woff2);unicode-range:U+0900-097F}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:J}
+.clip{position:absolute;inset:0}.p{position:absolute;inset:0}.p>*{position:absolute}
+.c{left:0;right:0;margin:0 auto;width:fit-content;text-align:center;white-space:nowrap}
+.an{font-family:A;color:#fff;text-transform:uppercase;-webkit-text-stroke:12px #111111;paint-order:stroke fill;letter-spacing:1px}
+.tab{width:270px;padding:14px 0;border-radius:22px;text-align:center;font:800 34px/1 J;background:rgba(255,255,255,.92);color:#111111;opacity:.55;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.tab.on{background:#5BC0FF;opacity:1}.tab.done{opacity:.92}
+.dk{display:inline-block;padding:12px 26px;border-radius:20px;background:rgba(17,17,17,.86);color:#fff;font:800 40px/1.25 J}
+.card{background:#fff;border-radius:28px;box-shadow:0 18px 44px rgba(0,0,0,.3);padding:28px 34px;font:800 60px/1.25 J;color:#111111;white-space:normal;max-width:900px}
+.card b{background:#5BC0FF;border-radius:12px;padding:0 12px}
+.btn{display:inline-block;padding:14px 28px;border-radius:40px;color:#fff;font:800 34px/1 J;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+
+#root{width:2160px;height:3840px}#stage{transform:scale(2.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="43.733" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div class="clip" data-start="0" data-duration="43.733" data-track-index="1"><div class="p">
+<div class="c" style="top:262px;display:flex;gap:18px"><div id="t0" class="tab">💬 सही बात</div><div id="t1" class="tab">🎯 मुद्दा</div><div id="t2" class="tab">📍 जगह</div></div>
+<div id="hw" class="c an" style="top:350px;font-size:150px;line-height:1">POINT</div>
+<div id="pl0" class="c" style="top:530px"><span class="dk">1 word · 3 meanings 🤯</span></div>
+<div id="pl1" class="c" style="top:530px"><span class="dk">Spelling same · Pronunciation same</span></div>
+<div id="pl2" class="c" style="top:530px"><span class="dk">Meaning? Sentence पर depend 👀</span></div>
+<div id="pl3" class="c" style="top:530px"><span class="dk">चलिए 3 meanings देखते हैं 👇</span></div>
+<div id="m0" class="c an" style="top:350px;font-size:110px;line-height:1">POINT = <span style="color:#5BC0FF">सही बात</span></div>
+<div id="cd0" class="c card" style="top:1170px">You have a <b>point</b>.</div>
+<div id="h0_0" class="c" style="top:500px"><span class="dk">आपकी बात में दम है</span></div>
+<div id="h0_1" class="c" style="top:500px"><span class="dk">आपकी बात सही है ✓</span></div>
+<div id="m1" class="c an" style="top:350px;font-size:110px;line-height:1">POINT = <span style="color:#5BC0FF">मुद्दा</span></div>
+<div id="cd1" class="c card" style="top:1170px">Let's get straight to the <b>point</b>.</div>
+<div id="h1_0" class="c" style="top:500px"><span class="dk">मुद्दे की बात</span></div>
+<div id="m2" class="c an" style="top:350px;font-size:110px;line-height:1">POINT = <span style="color:#5BC0FF">जगह</span></div>
+<div id="cd2" class="c card" style="top:1170px">Let's meet at this <b>point</b>.</div>
+<div id="h2_0" class="c" style="top:500px"><span class="dk">जगह (place)</span></div>
+<div id="cta" class="c an" style="top:350px;font-size:110px;line-height:1">NEXT WORD? 🤔</div><div id="cta2" class="c card" style="top:1170px">अगला word <b>comment</b> करो 👇</div>
+<div id="nd" class="c" style="top:1430px"><span class="btn" style="background:#E1306C;font-size:32px">🔔 Follow karo for daily English</span></div><div id="fol" class="c" style="top:1430px"><span id="fb" class="btn" style="background:#E1306C">👉 Follow karo · roz ek English trick</span></div><div id="hand" style="left:760px;top:1450px;font-size:76px">👆</div>
+</div></div></div></div><script>
+window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.set("#nd, #fol, #hand", {opacity: 0}, 0);
+tl.fromTo("#hw", {scale: 1.12}, {scale: 1, duration: 0.5, ease: "back.out(2)"}, 0); tl.to("#hw", {opacity: 0, duration: 0.2}, 17.000);
+tl.to("#pl0", {opacity: 0, duration: 0.15}, 5.607);
+tl.set("#pl1", {opacity: 0}, 0); tl.fromTo("#pl1", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 5.757);
+tl.to("#pl1", {opacity: 0, duration: 0.15}, 10.437);
+tl.set("#pl2", {opacity: 0}, 0); tl.fromTo("#pl2", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 10.587);
+tl.to("#pl2", {opacity: 0, duration: 0.15}, 13.460);
+tl.set("#pl3", {opacity: 0}, 0); tl.fromTo("#pl3", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 13.610);
+tl.to("#pl3", {opacity: 0, duration: 0.15}, 17.050);
+tl.set("#m0, #cd0", {opacity: 0}, 0);
+tl.set("#t0", {attr: {class: "tab on"}, opacity: 1}, 17.200); tl.fromTo("#t0", {scale: 1.15}, {scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 17.200);
+tl.fromTo("#m0", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)", immediateRender: false}, 17.200);
+tl.fromTo("#cd0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 17.913);
+tl.to("#m0, #cd0", {opacity: 0, duration: 0.18}, 25.013);
+tl.set("#h0_0", {opacity: 0}, 0); tl.fromTo("#h0_0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 19.630);
+tl.to("#h0_0", {opacity: 0, duration: 0.15}, 23.530);
+tl.set("#h0_1", {opacity: 0}, 0); tl.fromTo("#h0_1", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 23.680);
+tl.to("#h0_1", {opacity: 0, duration: 0.15}, 25.043);
+tl.set("#m1, #cd1", {opacity: 0}, 0);
+tl.set("#t1", {attr: {class: "tab on"}, opacity: 1}, 25.193); tl.fromTo("#t1", {scale: 1.15}, {scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 25.193);
+tl.set("#t0", {attr: {class: "tab done"}}, 25.193);
+tl.fromTo("#m1", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)", immediateRender: false}, 25.193);
+tl.fromTo("#cd1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 25.917);
+tl.to("#m1, #cd1", {opacity: 0, duration: 0.18}, 30.297);
+tl.set("#h1_0", {opacity: 0}, 0); tl.fromTo("#h1_0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 28.490);
+tl.to("#h1_0", {opacity: 0, duration: 0.15}, 30.327);
+tl.set("#m2, #cd2", {opacity: 0}, 0);
+tl.set("#t2", {attr: {class: "tab on"}, opacity: 1}, 30.477); tl.fromTo("#t2", {scale: 1.15}, {scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false}, 30.477);
+tl.set("#t1", {attr: {class: "tab done"}}, 30.477);
+tl.fromTo("#m2", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)", immediateRender: false}, 30.477);
+tl.fromTo("#cd2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 31.070);
+tl.to("#m2, #cd2", {opacity: 0, duration: 0.18}, 34.723);
+tl.set("#h2_0", {opacity: 0}, 0); tl.fromTo("#h2_0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 33.420);
+tl.to("#h2_0", {opacity: 0, duration: 0.15}, 34.753);
+tl.set("#cta, #cta2", {opacity: 0}, 0); tl.set("#t2", {attr: {class: "tab done"}}, 34.903);
+tl.fromTo("#cta", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 34.903);
+tl.fromTo("#cta2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 35.203);
+tl.fromTo("#nd", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 30.577);
+tl.to("#nd", {opacity: 0, duration: 0.2}, 32.677);
+tl.fromTo("#fol", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 40.433);
+tl.fromTo("#hand", {opacity: 0, x: 120, y: 120}, {opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, 41.233);
+tl.to("#fb", {scale: 0.9, duration: 0.08, yoyo: true, repeat: 1}, 41.733);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow", backgroundColor: "#111111"}, 41.833);
+tl.to("#hand", {opacity: 0, duration: 0.3}, 42.233);
+window.__timelines["main"] = tl;</script></body></html>
