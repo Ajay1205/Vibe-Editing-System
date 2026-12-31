@@ -578,3 +578,12 @@ letter, answer never shown, natural pauses from "Option A" via NATURAL_FROM). `b
 - RULE (user): in a 4-option quiz exactly ONE option is grammatically correct, the other three are grammatically WRONG (not
   just unnatural): A Don't dragged me into this. / B Doesn't drag me into this. / C Don't drag me into this. ✓ / D Not drag me
   in this. Options stay on one line (box 820 px, nowrap).
+
+## Nikita 25 "POINT: 1 word, 3 meanings" (`edits/nikita25`, word series part 2 after LEVEL, 5 takes, 31 Dec)
+
+Intro / you have a point (आपकी बात में दम है, सही है) / get straight to the point (मुद्दे की बात) / meet at this point (जगह) /
+"next word comment karo". `build.py prep|overlay|compose [--preview]` + `mix.py n` (-14.0 LUFS); 43.7 s H.264 CRF 15 = 214 MiB.
+- Board (`board/make.py`) S1 series bold (LEVEL look) / S2 dictionary entry / S3 meaning tabs -> user: "s3". S3 = three tabs
+  on top from frame 1 (💬 सही बात · 🎯 मुद्दा · 📍 जगह, current one sky blue #5BC0FF), Anton "POINT = <meaning>" + dark Hindi
+  pill above her head, her sentence on a white card at chest with "point" on sky blue (her check shirt needs a card),
+  CTA "NEXT WORD? 🤔 / अगला word comment करो" + follow tap. She sits low: head ~615-960, cards at 1170.
