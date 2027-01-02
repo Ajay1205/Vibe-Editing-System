@@ -587,3 +587,14 @@ Intro / you have a point (आपकी बात में दम है, सह
   on top from frame 1 (💬 सही बात · 🎯 मुद्दा · 📍 जगह, current one sky blue #5BC0FF), Anton "POINT = <meaning>" + dark Hindi
   pill above her head, her sentence on a white card at chest with "point" on sky blue (her check shirt needs a card),
   CTA "NEXT WORD? 🤔 / अगला word comment करो" + follow tap. She sits low: head ~615-960, cards at 1170.
+
+## Nikita 26 "LEVEL: 1 word, 3 meanings" re-shoot (`edits/nikita26`, 7 takes, 2 Jan)
+
+Intro / "Level" / stress level (कितना ज़्यादा) / next level (अगला पड़ाव) / personal level (अपना नज़रिया) / recap / series line.
+`build.py prep|overlay|compose [--preview]` + `mix.py n` (-14.0 LUFS); 61.5 s H.264 CRF 15 = 256 MiB.
+- User: "refreshing editing, new colors, something like wh question of nikitas video" -> Nikita 6 flip-tile mechanic in new
+  palettes (board T1 sorbet / T2 midnight / T3 sunset) -> "T3": chocolate "?" squircles flip to tangerine / rose / butter
+  faces, Baloo 2 + Quicksand, "n/3 STRESS LEVEL" title, sentence on a cream card with "level" on the tile colour, her Hindi
+  translation then "level = ..." on a chocolate pill, recap + "Reel Series" card + follow tap.
+- User: "make Nikita's face a little brighter without altering quality" -> GRADE = curves all '0/0 0.25/0.30 0.5/0.56
+  0.75/0.79 1/1' + saturation 1.03 on her picture only (midtones lifted, highlights untouched; compared with the raw).
