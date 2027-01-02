@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="vendor/gsap.min.js"></script><style>@font-face{font-family:B;src:url(fonts/baloo.woff2) format("woff2");font-weight:400 800}
+@font-face{font-family:Q;src:url(fonts/quicksand.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:B;font-weight:400 800;src:url(fonts/mukta-devanagari-800-normal.woff2);unicode-range:U+0900-097F}
+@font-face{font-family:Q;font-weight:300 700;src:url(fonts/mukta-devanagari-600-normal.woff2);unicode-range:U+0900-097F}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}#root{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:Q}
+.clip{position:absolute;inset:0}.p{position:absolute;inset:0}.p>*{position:absolute}
+.c{left:0;right:0;margin:0 auto;width:fit-content;text-align:center;white-space:nowrap}
+.tl{position:relative;width:230px;height:200px}
+.face{position:absolute;inset:0;border-radius:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.q{background:#4A2A1C;border:5px solid rgba(255,255,255,.55);font:800 110px/1 B;color:#fff}
+.f{transform:scaleX(0)} .f i{font-style:normal;font-size:64px;line-height:1} .f s{text-decoration:none;font:800 32px/1 B;color:#4A2A1C}
+.ttl{font:800 80px/1 B;color:#fff;text-shadow:0 5px 0 #4A2A1C,0 10px 24px rgba(0,0,0,.35)}
+.num{padding:8px 20px;border-radius:24px;background:#4A2A1C;font:800 32px/1 B;color:#fff}
+.card{max-width:940px;padding:24px 34px;border-radius:32px;background:#FFFBF2;box-shadow:0 16px 40px rgba(0,0,0,.3);font:700 54px/1.28 Q;color:#4A2A1C;white-space:normal}
+.card b{font-family:B;font-weight:800;padding:0 16px;border-radius:18px}
+.sub{padding:10px 24px;border-radius:22px;background:rgba(74,42,28,.9);color:#fff;font:700 38px/1.25 Q}
+.sub b{color:#FFE49A;font-family:B;font-weight:800}
+.btn{display:inline-block;padding:14px 28px;border-radius:40px;color:#fff;font:800 34px/1 B;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+
+#root{width:2160px;height:3840px}#stage{transform:scale(2.0)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="61.533" data-width="2160" data-height="3840" data-fps="30"><div id="stage">
+<div class="clip" data-start="0" data-duration="61.533" data-track-index="1"><div class="p">
+<div class="c" style="top:430px;display:flex;gap:26px"><div class="tl" id="tile0"><div class="face q" id="q0">?</div><div class="face f" id="f0" style="background:#FFB36B"><i>📊</i><s>कितना ज़्यादा</s></div></div><div class="tl" id="tile1"><div class="face q" id="q1">?</div><div class="face f" id="f1" style="background:#FF8FA3"><i>🚀</i><s>अगला पड़ाव</s></div></div><div class="tl" id="tile2"><div class="face q" id="q2">?</div><div class="face f" id="f2" style="background:#FFE49A"><i>🙋</i><s>अपना नज़रिया</s></div></div></div>
+<div id="h0" class="c ttl" style="top:268px">1 WORD · <span style="color:#FFE49A">3 MEANINGS</span> 🤯</div>
+<div id="h1" class="c" style="top:256px;font:800 110px/1 B"><span style="background:#FF7A3D;padding:0 30px;border-radius:32px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.3)">LEVEL</span></div>
+<div id="hc0" class="c card" style="top:1240px">Spelling <b style="background:#FFB36B">same</b> · Pronunciation <b style="background:#FFE49A">same</b></div>
+<div id="hc1" class="c card" style="top:1240px">एक ही word · <b style="background:#FF8FA3">3 meanings</b> 👇</div>
+<div id="m0" class="c" style="top:262px;display:flex;gap:16px;align-items:center"><span class="num">1/3</span><span class="ttl">STRESS LEVEL</span></div>
+<div id="cd0" class="c card" style="top:1230px">My stress <b style=background:#FFB36B>level</b> is very high these days.</div>
+<div id="tr0" class="c sub" style="top:1450px">इन दिनों मेरा stress बहुत ज़्यादा है</div>
+<div id="mn0" class="c sub" style="top:1450px">level = amount / degree · <b>कितना ज़्यादा</b></div>
+<div id="m1" class="c" style="top:262px;display:flex;gap:16px;align-items:center"><span class="num">2/3</span><span class="ttl">NEXT LEVEL</span></div>
+<div id="cd1" class="c card" style="top:1230px">I think I'm ready for the next <b style=background:#FF8FA3>level</b>.</div>
+<div id="tr1" class="c sub" style="top:1450px">मैं अगले stage के लिए ready हूँ</div>
+<div id="mn1" class="c sub" style="top:1450px">level = <b>अगला पड़ाव</b></div>
+<div id="m2" class="c" style="top:262px;display:flex;gap:16px;align-items:center"><span class="num">3/3</span><span class="ttl">PERSONAL LEVEL</span></div>
+<div id="cd2" class="c card" style="top:1230px">On a personal <b style=background:#FFE49A>level</b>, I agree with you.</div>
+<div id="tr2" class="c sub" style="top:1450px">personally मैं आपसे agree करती हूँ</div>
+<div id="mn2" class="c sub" style="top:1450px">level = आपका <b>अपना नज़रिया</b></div>
+<div id="rc" class="c ttl" style="top:262px">LEVEL = 3 MEANINGS ✅</div>
+<div id="rcc" class="c card" style="top:1240px">Same spelling, <b style="background:#FF8FA3">meaning अलग</b> · Save करो 📌</div>
+<div id="se" class="c card" style="top:1240px">ऐसे words की <b style="background:#FFB36B">Reel Series</b> आ रही है 🔔</div>
+<div id="nd" class="c" style="top:1450px"><span class="btn" style="background:#E1306C;font-size:32px">🔔 Follow karo for daily English</span></div><div id="fol" class="c" style="top:1450px"><span id="fb" class="btn" style="background:#E1306C">👉 Follow karo · roz ek English trick</span></div><div id="hand" style="left:760px;top:1470px;font-size:76px">👆</div>
+</div></div></div></div><script>
+window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+tl.set("#nd, #fol, #hand", {opacity: 0}, 0);
+tl.fromTo("#h0", {scale: 1.1}, {scale: 1, duration: 0.45, ease: "back.out(2)"}, 0);
+tl.to("#h0", {opacity: 0, duration: 0.2}, 10.293); tl.set("#h1", {opacity: 0}, 0);
+tl.fromTo("#h1", {opacity: 0, scale: 0.4, rotation: -8}, {opacity: 1, scale: 1, rotation: -3, duration: 0.5, ease: "back.out(2.6)", immediateRender: false}, 10.493);
+tl.to("#h1", {opacity: 0, duration: 0.2}, 14.107);
+tl.set("#hc0", {opacity: 0}, 0); tl.fromTo("#hc0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 5.880);
+tl.to("#hc0", {opacity: 0, duration: 0.15}, 11.030);
+tl.set("#hc1", {opacity: 0}, 0); tl.fromTo("#hc1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 11.180);
+tl.to("#hc1", {opacity: 0, duration: 0.15}, 14.157);
+tl.to("#tile0, #tile1, #tile2", {y: -14, duration: 0.18, yoyo: true, repeat: 1, stagger: 0.08, ease: "power2.out"}, 11.180);
+tl.set("#m0, #cd0, #tr0, #mn0", {opacity: 0}, 0);
+tl.to("#q0", {scaleX: 0, duration: 0.14, ease: "power2.in"}, 14.307);
+tl.to("#f0", {scaleX: 1, duration: 0.2, ease: "back.out(2)"}, 14.447);
+tl.fromTo("#tile0", {scale: 1}, {scale: 1.12, rotation: -3, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 14.307);
+tl.to("#tile0", {scale: 0.94, rotation: 0, duration: 0.3, ease: "power2.out"}, 25.767);
+tl.fromTo("#m0", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 14.307);
+tl.fromTo("#cd0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 15.147);
+tl.fromTo("#tr0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, immediateRender: false}, 17.743); tl.to("#tr0", {opacity: 0, duration: 0.15}, 20.443);
+tl.fromTo("#mn0", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 20.593);
+tl.to("#m0, #cd0, #mn0", {opacity: 0, duration: 0.18}, 25.687);
+tl.set("#m1, #cd1, #tr1, #mn1", {opacity: 0}, 0);
+tl.to("#q1", {scaleX: 0, duration: 0.14, ease: "power2.in"}, 25.867);
+tl.to("#f1", {scaleX: 1, duration: 0.2, ease: "back.out(2)"}, 26.007);
+tl.fromTo("#tile1", {scale: 1}, {scale: 1.12, rotation: -3, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 25.867);
+tl.to("#tile1", {scale: 0.94, rotation: 0, duration: 0.3, ease: "power2.out"}, 35.940);
+tl.fromTo("#m1", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 25.867);
+tl.fromTo("#cd1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 26.833);
+tl.fromTo("#tr1", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, immediateRender: false}, 29.213); tl.to("#tr1", {opacity: 0, duration: 0.15}, 32.237);
+tl.fromTo("#mn1", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 32.387);
+tl.to("#m1, #cd1, #mn1", {opacity: 0, duration: 0.18}, 35.860);
+tl.set("#m2, #cd2, #tr2, #mn2", {opacity: 0}, 0);
+tl.to("#q2", {scaleX: 0, duration: 0.14, ease: "power2.in"}, 36.040);
+tl.to("#f2", {scaleX: 1, duration: 0.2, ease: "back.out(2)"}, 36.180);
+tl.fromTo("#tile2", {scale: 1}, {scale: 1.12, rotation: -3, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 36.040);
+tl.to("#tile2", {scale: 0.94, rotation: 0, duration: 0.3, ease: "power2.out"}, 44.520);
+tl.fromTo("#m2", {opacity: 0, y: -16}, {opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 36.040);
+tl.fromTo("#cd2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 36.677);
+tl.fromTo("#tr2", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.3, immediateRender: false}, 38.957); tl.to("#tr2", {opacity: 0, duration: 0.15}, 41.277);
+tl.fromTo("#mn2", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 41.427);
+tl.to("#m2, #cd2, #mn2", {opacity: 0, duration: 0.18}, 44.440);
+tl.set("#rc, #rcc, #se", {opacity: 0}, 0);
+tl.fromTo("#rc", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 44.620);
+tl.to("#tile0, #tile1, #tile2", {scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.12, ease: "power2.out"}, 44.820);
+tl.fromTo("#rcc", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 45.020); tl.to("#rcc", {opacity: 0, duration: 0.15}, 52.470);
+tl.fromTo("#se", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false}, 52.620);
+tl.fromTo("#nd", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false}, 36.140);
+tl.to("#nd", {opacity: 0, duration: 0.2}, 38.240);
+tl.fromTo("#fol", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 53.620);
+tl.fromTo("#hand", {opacity: 0, x: 120, y: 120}, {opacity: 1, x: 0, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, 58.833);
+tl.to("#fb", {scale: 0.9, duration: 0.08, yoyo: true, repeat: 1}, 59.333);
+tl.set("#fb", {textContent: "Following ✓ · see you tomorrow", backgroundColor: "#4A2A1C"}, 59.433);
+tl.to("#hand", {opacity: 0, duration: 0.3}, 59.833);
+window.__timelines["main"] = tl;</script></body></html>
